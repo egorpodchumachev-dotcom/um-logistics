@@ -796,11 +796,11 @@
     const cx = 37.62, cy = 55.75, bins = {};
     for (const p of pts) {
       const ang = (Math.atan2(p[1] - cy, (p[0] - cx) * Math.cos(cy * Math.PI / 180)) * 180 / Math.PI + 360) % 360;
-      const b = Math.floor(ang / 10);
+      const b = Math.floor(ang / 15);
       if (!(b in bins)) bins[b] = p;
     }
     const list = Object.values(bins);
-    list.push([37.843217, 55.774448]);
+    list.push([37.843217, 55.774448], [37.732907, 55.879035]);
     return list;
   }
   function addressVariants(addr, hint) {
@@ -842,7 +842,7 @@
         return;
       }
       const lon = parseFloat(gdata[0].lon), lat = parseFloat(gdata[0].lat);
-      const cands = nearestMkadPoints(lon, lat, 8).concat(mkadCandidates());
+      const cands = nearestMkadPoints(lon, lat, 16).concat(mkadCandidates());
       if (!cands.length) throw new Error('no mkad');
       const body = {
         sources: cands.map(mk => ({ lat: mk[1], lon: mk[0] })),
