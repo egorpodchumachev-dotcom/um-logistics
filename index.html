@@ -791,6 +791,18 @@
     scored.sort((a, b) => a.d - b.d);
     return scored.slice(0, count || 6).map(x => x.p);
   }
+  function mkadCandidates() {
+    const pts = window.MKAD_POINTS || [];
+    const cx = 37.62, cy = 55.75, bins = {};
+    for (const p of pts) {
+      const ang = (Math.atan2(p[1] - cy, (p[0] - cx) * Math.cos(cy * Math.PI / 180)) * 180 / Math.PI + 360) % 360;
+      const b = Math.floor(ang / 10);
+      if (!(b in bins)) bins[b] = p;
+    }
+    const list = Object.values(bins);
+    list.push([37.843217, 55.774448]);
+    return list;
+  }
   function addressVariants(addr, hint) {
     const out = [];
     const push = (s) => { s = (s || '').trim(); if (s && out.indexOf(s) === -1) out.push(s); };
@@ -830,7 +842,7 @@
         return;
       }
       const lon = parseFloat(gdata[0].lon), lat = parseFloat(gdata[0].lat);
-      const cands = nearestMkadPoints(lon, lat, 8);
+      const cands = nearestMkadPoints(lon, lat, 8).concat(mkadCandidates());
       if (!cands.length) throw new Error('no mkad');
       const body = {
         sources: cands.map(mk => ({ lat: mk[1], lon: mk[0] })),
