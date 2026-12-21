@@ -547,8 +547,8 @@
     </div>
     <form class="form-card" id="calcForm" action="https://api.web3forms.com/submit" method="POST">
       <h3>Заявка на перевозку</h3>
-      <div class="fhint">Заполните поля — заявка сразу уйдёт менеджеру на logistics@universalmotors.ru.</div>
-      <input type="hidden" name="access_key" value="4603c82e28175be8395ed028dc226129">
+      <div class="fhint">Заполните поля — отправим заявку менеджеру на logistics@universalmotors.ru.</div>
+      <input type="hidden" name="access_key" value="">
       <input type="hidden" name="subject" id="formSubject" value="Заявка на грузоперевозку с сайта">
       <input type="hidden" name="from_name" value="Сайт Юниверсал Моторс — Логистика">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -632,6 +632,7 @@
   const form = document.getElementById('calcForm');
   const status = document.getElementById('formStatus');
   const formBtn = document.getElementById('formBtn');
+  const WEB3_KEY = '';
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
@@ -644,8 +645,21 @@
       status.textContent = 'Заполните имя и телефон — без них не сможем связаться.';
       return;
     }
+    if (!WEB3_KEY) {
+      const subject = 'Заявка на грузоперевозку — ' + name;
+      const body = 'Здравствуйте!\n\nЗаявка на грузоперевозку:\n\n'
+        + 'Имя: ' + name + '\n'
+        + 'Телефон: ' + phone + '\n'
+        + 'Откуда: ' + (from || '—') + '\n'
+        + 'Куда: ' + (to || '—') + '\n'
+        + 'Груз и даты: ' + (cargo || '—') + '\n\n'
+        + 'Отправлено с сайта Юниверсал Моторс.';
+      status.textContent = 'Открываю почтовую программу…';
+      window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      return;
+    }
     const payload = {
-      access_key: '4603c82e28175be8395ed028dc226129',
+      access_key: WEB3_KEY,
       subject: 'Заявка на грузоперевозку — ' + name,
       from_name: 'Сайт logistika.universalmotors.ru',
       'Имя': name,
