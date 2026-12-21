@@ -172,6 +172,14 @@
   .field input:focus, .field textarea:focus { border-color: var(--red); }
   .field input.invalid, .field textarea.invalid { border-color: var(--red); background: #fff4f4; }
   .field textarea { min-height: 82px; resize: vertical; }
+  .addr-field { position: relative; }
+  .addr-suggest { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid #bbb; box-shadow: 0 8px 20px rgba(0,0,0,.14); z-index: 80; max-height: 248px; overflow-y: auto; }
+  .addr-suggest.open { display: block; }
+  .addr-item { padding: 10px 13px; cursor: pointer; border-bottom: 1px solid #eee; }
+  .addr-item:last-child { border-bottom: 0; }
+  .addr-item:hover, .addr-item.active { background: #f3f3f3; }
+  .addr-item .t { display: block; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .addr-item .s { display: block; font-size: 11px; color: #777; margin-top: 2px; }
   .form-card button { margin-top: 16px; width: 100%; height: 52px; border: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
   .form-card button:hover { background: var(--red); }
   .form-card button:disabled { opacity: .6; cursor: default; }
@@ -556,8 +564,8 @@
       <div class="form-grid">
         <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="Имя" type="text" placeholder="Как к вам обращаться" required></div>
         <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="Телефон" type="tel" inputmode="tel" autocomplete="tel" placeholder="+79999999999" title="Формат: +79999999999" required></div>
-        <div class="field"><label for="f-from">Откуда</label><input id="f-from" name="Откуда" type="text" placeholder="Город / адрес забора"></div>
-        <div class="field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки"></div>
+        <div class="field addr-field"><label for="f-from">Откуда</label><input id="f-from" name="Откуда" type="text" placeholder="Город / адрес забора" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="fromSuggest" role="listbox"></div></div>
+        <div class="field addr-field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="toSuggest" role="listbox"></div></div>
         <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="Груз и даты" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
       </div>
       <button type="submit" id="formBtn">Отправить заявку</button>
@@ -649,6 +657,72 @@
   phoneInput.addEventListener('blur', () => {
     const p = normalizePhone(phoneInput.value);
     if (p) { phoneInput.value = p; phoneInput.classList.remove('invalid'); }
+  });
+
+  // Подсказки адресов (Яндекс.Карты)
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  [{ input: document.getElementById('f-from'), box: document.getElementById('fromSuggest') },
+   { input: document.getElementById('f-to'), box: document.getElementById('toSuggest') }].forEach(({ input, box }) => {
+    let timer = null, items = [], active = -1, seq = 0;
+    const close = () => {
+      box.classList.remove('open'); box.innerHTML = '';
+      input.setAttribute('aria-expanded', 'false');
+      items = []; active = -1;
+    };
+    const select = (it) => {
+      input.value = it.title + (it.sub ? ', ' + it.sub : '');
+      input.classList.remove('invalid');
+      close();
+    };
+    const draw = () => {
+      box.innerHTML = items.map((it, i) =>
+        '<div class="addr-item' + (i === active ? ' active' : '') + '" role="option" data-i="' + i + '">'
+        + '<span class="t">' + escapeHtml(it.title) + '</span>'
+        + '<span class="s">' + escapeHtml(it.sub) + '</span></div>').join('');
+      box.classList.toggle('open', items.length > 0);
+      input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    };
+    const fetchSuggest = async (q) => {
+      const my = ++seq;
+      try {
+        const res = await fetch('https://suggest-maps.yandex.ru/suggest-geo?part=' + encodeURIComponent(q) + '&v=9&lang=ru_RU&results=5');
+        if (!res.ok) throw new Error('suggest');
+        const text = await res.text();
+        const a = text.indexOf('('), b = text.lastIndexOf(')');
+        const data = JSON.parse(text.slice(a + 1, b));
+        if (my !== seq) return;
+        items = (data.results || []).filter(r => r && r.title && r.title.text).slice(0, 5)
+          .map(r => ({ title: r.title.text, sub: (r.subtitle && r.subtitle.text) || '' }));
+        active = -1;
+        if (document.activeElement === input && input.value.trim().length >= 3) draw(); else close();
+      } catch (err) {
+        if (my === seq) close();
+      }
+    };
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length < 3) { close(); return; }
+      timer = setTimeout(() => fetchSuggest(q), 280);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; draw(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); select(items[active]); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    input.addEventListener('focus', () => { if (items.length) draw(); });
+    input.addEventListener('blur', () => setTimeout(close, 150));
+    box.addEventListener('mousedown', (e) => {
+      const el = e.target.closest('.addr-item');
+      if (!el) return;
+      e.preventDefault();
+      const it = items[+el.dataset.i];
+      if (it) select(it);
+    });
   });
 
   form.addEventListener('submit', async (e) => {
