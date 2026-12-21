@@ -173,8 +173,10 @@
   .field textarea { min-height: 82px; resize: vertical; }
   .form-card button { margin-top: 16px; width: 100%; height: 52px; border: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
   .form-card button:hover { background: var(--red); }
+  .form-card button:disabled { opacity: .6; cursor: default; }
   .form-card .note { margin-top: 11px; font-size: 10.5px; line-height: 1.5; color: #8a8a8a; }
   .form-status { margin-top: 9px; font-size: 12px; font-weight: 700; color: var(--red); min-height: 18px; }
+  .form-status.ok { color: #1a7f37; }
 
   /* CONTACTS */
   .contacts { padding: 78px 0 80px; }
@@ -543,19 +545,23 @@
       <a class="rcall" href="tel:+74950681005">+7 (495) 068-10-05</a>
       <a class="rmail" href="mailto:logistics@universalmotors.ru">logistics@universalmotors.ru</a>
     </div>
-    <form class="form-card" id="calcForm" novalidate>
+    <form class="form-card" id="calcForm" action="https://api.web3forms.com/submit" method="POST">
       <h3>Заявка на перевозку</h3>
-      <div class="fhint">Заполните поля — откроем письмо с готовой заявкой на logistics@universalmotors.ru.</div>
+      <div class="fhint">Заполните поля — заявка сразу уйдёт менеджеру на logistics@universalmotors.ru.</div>
+      <input type="hidden" name="access_key" value="4603c82e28175be8395ed028dc226129">
+      <input type="hidden" name="subject" id="formSubject" value="Заявка на грузоперевозку с сайта">
+      <input type="hidden" name="from_name" value="Сайт Юниверсал Моторс — Логистика">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="form-grid">
-        <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
-        <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required></div>
-        <div class="field"><label for="f-from">Откуда</label><input id="f-from" name="from" type="text" placeholder="Город / адрес забора"></div>
-        <div class="field"><label for="f-to">Куда</label><input id="f-to" name="to" type="text" placeholder="Город / адрес доставки"></div>
-        <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="cargo" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
+        <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="Имя" type="text" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required></div>
+        <div class="field"><label for="f-from">Откуда</label><input id="f-from" name="Откуда" type="text" placeholder="Город / адрес забора"></div>
+        <div class="field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки"></div>
+        <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="Груз и даты" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
       </div>
-      <button type="submit">Отправить заявку</button>
-      <div class="form-status" id="formStatus"></div>
-      <div class="note">Заявка откроется в вашей почтовой программе письмом на logistics@universalmotors.ru. Отправляя заявку, вы соглашаетесь с <a href="privacy.html" style="text-decoration:underline">политикой конфиденциальности</a>.</div>
+      <button type="submit" id="formBtn">Отправить заявку</button>
+      <div class="form-status" id="formStatus" role="status"></div>
+      <div class="note">Отправляя заявку, вы соглашаетесь с <a href="privacy.html" style="text-decoration:underline">политикой конфиденциальности</a>. Данные передаются только менеджеру отдела логистики.</div>
     </form>
   </div>
 </section>
@@ -625,27 +631,55 @@
 
   const form = document.getElementById('calcForm');
   const status = document.getElementById('formStatus');
-  form.addEventListener('submit', (e) => {
+  const formBtn = document.getElementById('formBtn');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = form.name.value.trim();
-    const phone = form.phone.value.trim();
-    const from = form.from.value.trim();
-    const to = form.to.value.trim();
-    const cargo = form.cargo.value.trim();
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const from = document.getElementById('f-from').value.trim();
+    const to = document.getElementById('f-to').value.trim();
+    const cargo = document.getElementById('f-cargo').value.trim();
+    status.className = 'form-status';
     if (!name || !phone) {
       status.textContent = 'Заполните имя и телефон — без них не сможем связаться.';
       return;
     }
-    const subject = 'Заявка на грузоперевозку — ' + name;
-    const body = 'Здравствуйте!\n\nЗаявка на грузоперевозку:\n\n'
-      + 'Имя: ' + name + '\n'
-      + 'Телефон: ' + phone + '\n'
-      + 'Откуда: ' + (from || '—') + '\n'
-      + 'Куда: ' + (to || '—') + '\n'
-      + 'Груз и даты: ' + (cargo || '—') + '\n\n'
-      + 'Отправлено с сайта Юниверсал Моторс.';
-    status.textContent = 'Открываю почтовую программу…';
-    window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const payload = {
+      access_key: '4603c82e28175be8395ed028dc226129',
+      subject: 'Заявка на грузоперевозку — ' + name,
+      from_name: 'Сайт logistika.universalmotors.ru',
+      'Имя': name,
+      'Телефон': phone,
+      'Откуда': from || '—',
+      'Куда': to || '—',
+      'Груз и даты': cargo || '—',
+      botcheck: false
+    };
+    formBtn.disabled = true;
+    const btnText = formBtn.textContent;
+    formBtn.textContent = 'Отправляем…';
+    status.textContent = 'Отправляем заявку…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data && data.success === true) {
+        status.className = 'form-status ok';
+        status.textContent = 'Спасибо! Заявка отправлена — менеджер свяжется с вами в рабочее время.';
+        form.reset();
+      } else {
+        throw new Error(data && data.message ? data.message : 'send failed');
+      }
+    } catch (err) {
+      status.className = 'form-status';
+      status.innerHTML = 'Не удалось отправить заявку. Позвоните нам: <a href="tel:+74950681005" style="text-decoration:underline">+7 (495) 068-10-05</a> или напишите на <a href="mailto:logistics@universalmotors.ru" style="text-decoration:underline">logistics@universalmotors.ru</a>.';
+    } finally {
+      formBtn.disabled = false;
+      formBtn.textContent = btnText;
+    }
   });
 </script>
 </body>
