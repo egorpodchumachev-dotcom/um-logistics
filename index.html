@@ -194,6 +194,8 @@
   .calc-addr-grid label { display: block; margin-bottom: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #777; }
   .calc-addr-grid input { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 10px 11px; font-size: 13px; color: var(--ink); background: #fff; outline: none; }
   .calc-addr-grid input:focus { border-color: var(--red); }
+  .calc-suggest-wrap { position: relative; }
+  .calc-suggest-wrap .addr-suggest { top: 100%; margin-top: 4px; }
   .calc-main-btn { margin-top: 10px; width: 100%; height: 44px; border: 0; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
   .calc-main-btn:hover { background: var(--red); }
   .calc-main-btn:disabled { opacity: .6; cursor: default; }
@@ -597,8 +599,8 @@
         <div class="calc-card-title">Калькулятор доставки от МКАД</div>
         <div class="calc-card-sub">Введите адрес — посчитаем километраж от МКАД и стоимость доставки.</div>
         <div class="calc-addr-grid">
-          <div class="full"><label for="calcCity">Город *</label><input id="calcCity" type="text" placeholder="Например, Королёв" autocomplete="off"></div>
-          <div class="full"><label for="calcStreet">Улица *</label><input id="calcStreet" type="text" placeholder="Например, улица Пашенной" autocomplete="off"></div>
+          <div class="full"><label for="calcCity">Город *</label><div class="calc-suggest-wrap"><input id="calcCity" type="text" placeholder="Например, Королёв" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="calcCitySuggest" role="listbox"></div></div></div>
+          <div class="full"><label for="calcStreet">Улица *</label><div class="calc-suggest-wrap"><input id="calcStreet" type="text" placeholder="Например, улица Пашенной" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="calcStreetSuggest" role="listbox"></div></div></div>
           <div><label for="calcHouse">Дом</label><input id="calcHouse" type="text" placeholder="22" autocomplete="off"></div>
           <div><label for="calcBuilding">Строение</label><input id="calcBuilding" type="text" placeholder="1" autocomplete="off"></div>
         </div>
@@ -785,6 +787,75 @@
     });
   });
 
+  // Подсказки для полей калькулятора: город и улица (Яндекс.Подсказки)
+  function attachCalcSuggest(input, box, getQuery, minLen, onPick) {
+    let timer = null, items = [], active = -1, seq = 0;
+    const close = () => { box.classList.remove('open'); box.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); items = []; active = -1; };
+    const pick = (it) => {
+      input.value = it.title || '';
+      if (onPick) onPick(it);
+      close();
+    };
+    const draw = () => {
+      box.innerHTML = items.map((it, i) =>
+        '<div class="addr-item' + (i === active ? ' active' : '') + '" role="option" data-i="' + i + '">'
+        + '<span class="t">' + escapeHtml(it.title) + '</span>'
+        + '<span class="s">' + escapeHtml(it.sub) + '</span></div>').join('');
+      box.classList.toggle('open', items.length > 0);
+      input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    };
+    const fetchSug = async (q) => {
+      const my = ++seq;
+      try {
+        const res = await fetch('https://suggest-maps.yandex.ru/suggest-geo?part=' + encodeURIComponent(q) + '&v=9&lang=ru_RU&results=5');
+        if (!res.ok) throw new Error('suggest');
+        const text = await res.text();
+        const a = text.indexOf('('), b = text.lastIndexOf(')');
+        const data = JSON.parse(text.slice(a + 1, b));
+        if (my !== seq) return;
+        items = (data.results || []).filter(r => r && r.title && r.title.text && !(r.tags && r.tags.indexOf('country') !== -1)).slice(0, 5)
+          .map(r => ({ title: r.title.text, sub: (r.subtitle && r.subtitle.text) || '' }));
+        active = -1;
+        if (document.activeElement === input && getQuery().length >= minLen) draw(); else close();
+      } catch (err) {
+        if (my === seq) close();
+      }
+    };
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = getQuery();
+      if (q.length < minLen) { close(); return; }
+      timer = setTimeout(() => fetchSug(q), 260);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; draw(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(items[active]); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    input.addEventListener('focus', () => { if (items.length) draw(); });
+    input.addEventListener('blur', () => setTimeout(close, 150));
+    box.addEventListener('mousedown', (e) => {
+      const el = e.target.closest('.addr-item');
+      if (!el) return;
+      e.preventDefault();
+      const it = items[+el.dataset.i];
+      if (it) pick(it);
+    });
+  }
+  attachCalcSuggest(calcCity, document.getElementById('calcCitySuggest'), () => calcCity.value.trim(), 2, () => setTimeout(() => calcStreet.focus(), 60));
+  attachCalcSuggest(calcStreet, document.getElementById('calcStreetSuggest'), () => {
+    const c = calcCity.value.trim(), s = calcStreet.value.trim();
+    return (c ? c + ' ' : '') + s;
+  }, 3, (it) => {
+    const m = (it.title || '').match(/^(.*?),\s*(\d+[^\s,]*)$/);
+    if (m) {
+      calcStreet.value = m[1];
+      if (!calcHouse.value.trim()) calcHouse.value = m[2];
+    }
+  });
+
   // Калькулятор доставки от МКАД: Nominatim + Valhalla, платные участки исключены
   const CALC_BASE = 990;
   function nearestMkadPoints(lon, lat, count) {
@@ -802,13 +873,31 @@
   }
   function addressVariants(city, street, house, building) {
     const out = [];
-    const push = (s) => { s = (s || '').trim(); if (s && out.indexOf(s) === -1) out.push(s); };
+    const push = (s) => { s = (s || '').trim().replace(/\s+/g, ' '); if (s && out.indexOf(s) === -1) out.push(s); };
     const stripPrefix = (s) => (s || '').replace(/(СНТ|снт|ДНП|днп|ТСЖ|тсж|ТСН|тсн|КП|кп|садовое товарищество|садоводческое товарищество)\s+/g, '');
-    const c = (city || '').trim(), st = stripPrefix(street), h = (house || '').trim(), b = (building || '').trim();
+    const norm = (s) => (s || '')
+      .replace(/(^|\s)г\.?\s+/gi, '$1')
+      .replace(/(^|\s)город\s+/gi, '$1')
+      .replace(/(^|\s)ул\.?\s+/gi, '$1улица ')
+      .replace(/(^|\s)пр-?т\.?\s+/gi, '$1проспект ')
+      .replace(/(^|\s)пер\.?\s+/gi, '$1переулок ')
+      .replace(/(^|\s)наб\.?\s+/gi, '$1набережная ')
+      .replace(/(^|\s)б-?р\.?\s+/gi, '$1бульвар ')
+      .replace(/(^|\s)ш\.?\s+/gi, '$1шоссе ')
+      .replace(/(^|\s)мкр\.?\s+/gi, '$1микрорайон ')
+      .replace(/(^|\s)стр\.?\s+/gi, '$1строение ');
+    const c = norm(city).trim();
+    const st = stripPrefix(norm(street)).trim();
+    const h = (house || '').trim(), b = (building || '').trim();
+    const withB = h ? h + (b ? ' строение ' + b : '') : b;
+    const withC = h + (b ? 'с' + b : '');
+    push([c, st, withB].filter(Boolean).join(', '));
     push([c, st, h, b].filter(Boolean).join(', '));
+    push([c, st, withC].filter(Boolean).join(', '));
     push([c, st, h].filter(Boolean).join(', '));
     push([c, st].filter(Boolean).join(', '));
     push([c, (street || '').trim(), h, b].filter(Boolean).join(', '));
+    out.slice().forEach(s => push(s.replace(/ё/g, 'е')));
     return out;
   }
   async function calcDelivery() {
