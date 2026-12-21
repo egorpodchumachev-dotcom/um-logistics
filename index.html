@@ -186,6 +186,16 @@
   .form-card .note { margin-top: 11px; font-size: 10.5px; line-height: 1.5; color: #8a8a8a; }
   .form-status { margin-top: 9px; font-size: 12px; font-weight: 700; color: var(--red); min-height: 18px; }
   .form-status.ok { color: #1a7f37; }
+  .calc-box { margin-top: 14px; border: 1px solid #dedede; background: #f7f7f7; padding: 13px 14px; }
+  .calc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .calc-head b { font-size: 10.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #333; }
+  .form-card .calc-btn { width: auto; flex: 0 0 auto; height: 34px; margin-top: 0; padding: 0 14px; border: 1px solid #141414; background: #141414; color: #fff; font-size: 10px; letter-spacing: .9px; }
+  .form-card .calc-btn:hover { background: var(--red); border-color: var(--red); }
+  .form-card .calc-btn:disabled { opacity: .55; cursor: default; }
+  .calc-result { margin-top: 9px; font-size: 12.5px; line-height: 1.45; color: #555; }
+  .calc-result b { color: #141414; }
+  .calc-result .price { color: var(--red); font-size: 18px; font-weight: 800; white-space: nowrap; }
+  .calc-note { margin-top: 5px; font-size: 10px; color: #999; line-height: 1.4; }
 
   /* CONTACTS */
   .contacts { padding: 78px 0 80px; }
@@ -594,6 +604,13 @@
         <div class="field addr-field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="toSuggest" role="listbox"></div></div>
         <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="Груз и даты" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
       </div>
+      <div class="calc-box" id="calcBox">
+        <div class="calc-head">
+          <b>Калькулятор доставки от МКАД</b>
+          <button type="button" class="calc-btn" id="calcBtn">Рассчитать</button>
+        </div>
+        <div class="calc-result" id="calcResult">Укажите адрес в поле «Куда» — покажем расстояние от МКАД и стоимость доставки.</div>
+      </div>
       <button type="submit" id="formBtn">Отправить заявку</button>
       <div class="form-status" id="formStatus" role="status"></div>
       <div class="note">Отправляя заявку, вы соглашаетесь с <a href="privacy.html" style="text-decoration:underline">политикой конфиденциальности</a>. Данные передаются только менеджеру отдела логистики.</div>
@@ -658,6 +675,7 @@
   </div>
 </footer>
 
+<script src="assets/mkad-points.js"></script>
 <script>
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
@@ -668,6 +686,10 @@
   const status = document.getElementById('formStatus');
   const formBtn = document.getElementById('formBtn');
   const phoneInput = document.getElementById('f-phone');
+  const toInput = document.getElementById('f-to');
+  const calcBtn = document.getElementById('calcBtn');
+  const calcResult = document.getElementById('calcResult');
+  let calcSummary = '';
   const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
 
   function normalizePhone(raw) {
@@ -701,6 +723,7 @@
       input.value = it.title + (it.sub ? ', ' + it.sub : '');
       input.classList.remove('invalid');
       close();
+      if (input === toInput) { calcSummary = ''; setTimeout(calcDelivery, 80); }
     };
     const draw = () => {
       box.innerHTML = items.map((it, i) =>
@@ -751,6 +774,70 @@
     });
   });
 
+  // Калькулятор доставки от МКАД: OSM Nominatim + OSRM (бесплатно, без ключа)
+  const CALC_BASE = 990, CALC_PER_KM = 55;
+  function nearestMkadPoint(lon, lat) {
+    const pts = window.MKAD_POINTS || [];
+    if (!pts.length) return null;
+    const k = Math.cos(lat * Math.PI / 180);
+    let best = Infinity, bx = lon, by = lat;
+    for (let i = 0; i < pts.length; i++) {
+      const dx = (pts[i][0] - lon) * k, dy = pts[i][1] - lat;
+      const d = dx * dx + dy * dy;
+      if (d < best) { best = d; bx = pts[i][0]; by = pts[i][1]; }
+    }
+    return [bx, by];
+  }
+  async function calcDelivery() {
+    const addr = toInput.value.trim();
+    calcSummary = '';
+    if (addr.length < 5) {
+      calcResult.textContent = 'Укажите адрес в поле «Куда» — например, «Тула, проспект Ленина, 10».';
+      return;
+    }
+    calcBtn.disabled = true;
+    calcResult.textContent = 'Считаем маршрут от МКАД…';
+    try {
+      const gurl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(addr);
+      const gres = await fetch(gurl, { headers: { 'Accept': 'application/json' } });
+      if (!gres.ok) throw new Error('geocode');
+      const gdata = await gres.json();
+      if (!gdata || !gdata.length) {
+        calcResult.textContent = 'Адрес не найден. Уточните город, улицу и номер дома.';
+        return;
+      }
+      const lon = parseFloat(gdata[0].lon), lat = parseFloat(gdata[0].lat);
+      const mk = nearestMkadPoint(lon, lat);
+      if (!mk) throw new Error('no mkad');
+      const rurl = 'https://router.project-osrm.org/route/v1/driving/' + mk[0] + ',' + mk[1] + ';' + lon + ',' + lat + '?overview=false&alternatives=3&steps=false';
+      const rres = await fetch(rurl);
+      if (!rres.ok) throw new Error('route');
+      const rdata = await rres.json();
+      if (!rdata.routes || !rdata.routes.length) {
+        calcResult.textContent = 'Не удалось построить маршрут. Попробуйте уточнить адрес или позвоните менеджеру.';
+        return;
+      }
+      let route = rdata.routes[0];
+      for (const r of rdata.routes) if (r.distance < route.distance) route = r;
+      const km = Math.round(route.distance / 100) / 10;
+      const cost = Math.round(CALC_BASE + CALC_PER_KM * km);
+      calcSummary = km.toLocaleString('ru-RU') + ' км от МКАД · ' + cost.toLocaleString('ru-RU') + ' ₽';
+      calcResult.innerHTML = 'От МКАД до адреса: <b>' + km.toLocaleString('ru-RU') + ' км</b> · доставка: <span class="price">' + cost.toLocaleString('ru-RU') + ' ₽</span>'
+        + '<div class="calc-note">990 ₽ + 55 ₽/км. Маршрут по OpenStreetMap (OSRM), выбирается вариант с меньшим километражем; платные участки не исключаются.</div>';
+    } catch (err) {
+      calcResult.textContent = 'Не удалось рассчитать. Проверьте подключение к интернету или позвоните менеджеру.';
+    } finally {
+      calcBtn.disabled = false;
+    }
+  }
+  calcBtn.addEventListener('click', calcDelivery);
+  toInput.addEventListener('input', () => {
+    if (calcSummary) {
+      calcSummary = '';
+      calcResult.textContent = 'Укажите адрес в поле «Куда» — покажем расстояние от МКАД и стоимость доставки.';
+    }
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
@@ -776,7 +863,8 @@
         + 'Телефон: ' + phone + '\n'
         + 'Откуда: ' + (from || '—') + '\n'
         + 'Куда: ' + (to || '—') + '\n'
-        + 'Груз и даты: ' + (cargo || '—') + '\n\n'
+        + 'Груз и даты: ' + (cargo || '—') + '\n'
+        + 'Доставка от МКАД: ' + (calcSummary || 'не рассчитана') + '\n\n'
         + 'Отправлено с сайта Юниверсал Моторс.';
       status.textContent = 'Открываю почтовую программу…';
       window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -791,6 +879,7 @@
       'Откуда': from || '—',
       'Куда': to || '—',
       'Груз и даты': cargo || '—',
+      ...(calcSummary ? { 'Доставка от МКАД': calcSummary } : {}),
       botcheck: false
     };
     formBtn.disabled = true;
