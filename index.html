@@ -189,9 +189,11 @@
   .calc-card { margin-top: 26px; background: #fff; color: var(--ink); padding: 20px 20px 18px; max-width: 440px; }
   .calc-card-title { font-size: 11px; font-weight: 850; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink); }
   .calc-card-sub { margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: #777; }
-  .calc-field { position: relative; margin-top: 12px; }
-  .calc-field input { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 11px 12px; font-size: 13.5px; color: var(--ink); background: #fff; outline: none; }
-  .calc-field input:focus { border-color: var(--red); }
+  .calc-addr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .calc-addr-grid .full { grid-column: 1 / -1; }
+  .calc-addr-grid label { display: block; margin-bottom: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #777; }
+  .calc-addr-grid input { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 10px 11px; font-size: 13px; color: var(--ink); background: #fff; outline: none; }
+  .calc-addr-grid input:focus { border-color: var(--red); }
   .calc-main-btn { margin-top: 10px; width: 100%; height: 44px; border: 0; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
   .calc-main-btn:hover { background: var(--red); }
   .calc-main-btn:disabled { opacity: .6; cursor: default; }
@@ -594,9 +596,11 @@
       <div class="calc-card" id="calcCard">
         <div class="calc-card-title">Калькулятор доставки от МКАД</div>
         <div class="calc-card-sub">Введите адрес — посчитаем километраж от МКАД и стоимость доставки.</div>
-        <div class="calc-field addr-field">
-          <input id="calcAddr" type="text" placeholder="Город, улица, дом" autocomplete="off" aria-autocomplete="list" aria-expanded="false">
-          <div class="addr-suggest" id="calcSuggest" role="listbox"></div>
+        <div class="calc-addr-grid">
+          <div class="full"><label for="calcCity">Город *</label><input id="calcCity" type="text" placeholder="Например, Королёв" autocomplete="off"></div>
+          <div class="full"><label for="calcStreet">Улица *</label><input id="calcStreet" type="text" placeholder="Например, улица Пашенной" autocomplete="off"></div>
+          <div><label for="calcHouse">Дом</label><input id="calcHouse" type="text" placeholder="22" autocomplete="off"></div>
+          <div><label for="calcBuilding">Строение</label><input id="calcBuilding" type="text" placeholder="1" autocomplete="off"></div>
         </div>
         <button type="button" class="calc-main-btn" id="calcBtn">Рассчитать доставку</button>
         <div class="calc-result" id="calcResult">Укажите адрес доставки — покажем расстояние от МКАД и стоимость.</div>
@@ -692,10 +696,12 @@
   const formBtn = document.getElementById('formBtn');
   const phoneInput = document.getElementById('f-phone');
   const toInput = document.getElementById('f-to');
-  const calcAddr = document.getElementById('calcAddr');
+  const calcCity = document.getElementById('calcCity');
+  const calcStreet = document.getElementById('calcStreet');
+  const calcHouse = document.getElementById('calcHouse');
+  const calcBuilding = document.getElementById('calcBuilding');
   const calcBtn = document.getElementById('calcBtn');
   const calcResult = document.getElementById('calcResult');
-  let calcAddrHint = { title: '', sub: '' };
   const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
 
   function normalizePhone(raw) {
@@ -718,8 +724,7 @@
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
   [{ input: document.getElementById('f-from'), box: document.getElementById('fromSuggest') },
-   { input: toInput, box: document.getElementById('toSuggest') },
-   { input: calcAddr, box: document.getElementById('calcSuggest') }].forEach(({ input, box }) => {
+   { input: toInput, box: document.getElementById('toSuggest') }].forEach(({ input, box }) => {
     let timer = null, items = [], active = -1, seq = 0;
     const close = () => {
       box.classList.remove('open'); box.innerHTML = '';
@@ -730,7 +735,6 @@
       input.value = it.title + (it.sub ? ', ' + it.sub : '');
       input.classList.remove('invalid');
       close();
-      if (input === calcAddr) { calcAddrHint = { title: it.title, sub: it.sub }; setTimeout(calcDelivery, 80); }
     };
     const draw = () => {
       box.innerHTML = items.map((it, i) =>
@@ -796,39 +800,47 @@
     list.push([37.843217, 55.774448], [37.732907, 55.879035]);
     return list;
   }
-  function addressVariants(addr, hint) {
+  function addressVariants(city, street, house, building) {
     const out = [];
     const push = (s) => { s = (s || '').trim(); if (s && out.indexOf(s) === -1) out.push(s); };
     const stripPrefix = (s) => (s || '').replace(/(СНТ|снт|ДНП|днп|ТСЖ|тсж|ТСН|тсн|КП|кп|садовое товарищество|садоводческое товарищество)\s+/g, '');
-    const clean = stripPrefix(addr.replace(/,\s*(микрорайон|мкр\.?|район|жилой комплекс|жк|посёлок|поселок|деревня|село|снт)[^,]*/gi, ''));
-    const subParts = ((hint && hint.sub) || '').split(',').map(s => s.trim()).filter(Boolean);
-    const city = subParts.find(p => !/^(микрорайон|мкр|район|жилой комплекс|жк|посёлок|поселок|деревня|село|область|московская область|городской округ)/i.test(p));
-    const hintTitle = stripPrefix(hint && hint.title);
-    if (hintTitle && city) push(city + ', ' + hintTitle);
-    push(clean);
-    push(addr);
-    const parts = clean.split(',').map(s => s.trim()).filter(Boolean);
-    if (parts.length >= 2) push(parts[parts.length - 1] + ', ' + parts.slice(0, -1).join(', '));
+    const c = (city || '').trim(), st = stripPrefix(street), h = (house || '').trim(), b = (building || '').trim();
+    push([c, st, h, b].filter(Boolean).join(', '));
+    push([c, st, h].filter(Boolean).join(', '));
+    push([c, st].filter(Boolean).join(', '));
+    push([c, (street || '').trim(), h, b].filter(Boolean).join(', '));
     return out;
   }
   async function calcDelivery() {
-    const addr = calcAddr.value.trim();
-    if (addr.length < 5) {
-      calcResult.textContent = 'Укажите адрес доставки — например, «Тула, проспект Ленина, 10».';
+    const city = calcCity.value.trim();
+    const street = calcStreet.value.trim();
+    const house = calcHouse.value.trim();
+    const building = calcBuilding.value.trim();
+    if (!city || !street) {
+      calcResult.textContent = 'Укажите город и улицу доставки.';
       return;
     }
     calcBtn.disabled = true;
     calcResult.textContent = 'Считаем маршрут от МКАД…';
     try {
-      const variants = addressVariants(addr, calcAddrHint);
+      const variants = addressVariants(city, street, house, building);
       let gdata = null;
       for (let i = 0; i < variants.length; i++) {
         if (i > 0) await new Promise(r => setTimeout(r, 1100));
         const gurl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(variants[i]);
-        const gres = await fetch(gurl, { headers: { 'Accept': 'application/json' } });
-        if (!gres.ok) continue;
-        const j = await gres.json();
-        if (j && j.length) { gdata = j; break; }
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const gres = await fetch(gurl, { headers: { 'Accept': 'application/json' }, signal: ctrl.signal });
+          if (gres.ok) {
+            const j = await gres.json();
+            if (j && j.length) { gdata = j; break; }
+          }
+        } catch (e) {
+          /* пробуем следующий вариант */
+        } finally {
+          clearTimeout(tm);
+        }
       }
       if (!gdata) {
         calcResult.textContent = 'Адрес не найден. Уточните город, улицу и номер дома.';
@@ -892,9 +904,10 @@
     }
   }
   calcBtn.addEventListener('click', calcDelivery);
-  calcAddr.addEventListener('input', () => {
-    calcAddrHint = { title: '', sub: '' };
-    calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
+  [calcCity, calcStreet, calcHouse, calcBuilding].forEach(el => {
+    el.addEventListener('input', () => {
+      calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
+    });
   });
 
   form.addEventListener('submit', async (e) => {
