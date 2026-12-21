@@ -255,31 +255,31 @@
     .intl-list { grid-template-columns: 1fr; }
   }
 </style>
-<style id="font-pt-sans">
-  @font-face { font-family: 'PTSansHead'; src: url('assets/fonts/PT_Sans-Web-BoldItalic.ttf') format('truetype'); font-style: italic; font-weight: 700; font-display: swap; }
+<style id="font-strict">
+  @font-face { font-family: 'PTSansStrict'; src: url('assets/fonts/PT_Sans-Web-Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
   .hero h1, .hero-facts b, .sec-head h2, .service .no, .principle .pn, .principle h3,
   .fleet-intro h3, .truck-row .idx, .truck-row .spec, .rent-card h3, .faq-list summary::after,
   .intl h2, .intl-list b, .step .num, .request h2, .request .rcall, .form-card h3 {
-    font-family: 'PTSansHead', 'PT Sans', Arial, sans-serif;
-    font-style: italic;
+    font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif;
+    font-style: normal;
     font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
+    letter-spacing: .02em;
+    text-transform: uppercase;
   }
-  .hero h1 { font-size: clamp(34px, 6.8vw, 84px); line-height: .98; letter-spacing: -.015em; }
-  .hero-facts b { font-size: 25px; line-height: 1.1; }
-  .sec-head h2, .intl h2, .request h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.04; }
-  .service .no { font-size: 22px; }
-  .principle .pn { font-size: 19px; }
-  .principle h3 { font-size: 25px; line-height: 1.1; }
-  .fleet-intro h3 { font-size: 34px; line-height: 1.05; }
-  .truck-row .idx { font-size: 21px; }
-  .truck-row .spec { font-size: 19px; line-height: 1.1; }
-  .rent-card h3 { font-size: 27px; line-height: 1.08; }
-  .intl-list b { font-size: 21px; }
-  .step .num { font-size: 44px; line-height: 1; }
-  .request .rcall { font-size: 31px; line-height: 1.05; }
-  .form-card h3 { font-size: 26px; line-height: 1.1; }
+  .hero h1 { font-size: clamp(32px, 6vw, 76px); line-height: .96; letter-spacing: .01em; }
+  .hero-facts b { font-size: 22px; line-height: 1.1; letter-spacing: .02em; }
+  .sec-head h2, .intl h2, .request h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.05; letter-spacing: .02em; }
+  .service .no { font-size: 20px; letter-spacing: .04em; }
+  .principle .pn { font-size: 17px; letter-spacing: .04em; }
+  .principle h3 { font-size: 22px; line-height: 1.1; }
+  .fleet-intro h3 { font-size: 30px; line-height: 1.08; }
+  .truck-row .idx { font-size: 19px; letter-spacing: .04em; }
+  .truck-row .spec { font-size: 17px; line-height: 1.12; letter-spacing: .02em; }
+  .rent-card h3 { font-size: 24px; line-height: 1.1; }
+  .intl-list b { font-size: 19px; }
+  .step .num { font-size: 40px; line-height: 1; letter-spacing: .02em; }
+  .request .rcall { font-size: 28px; line-height: 1.05; letter-spacing: .02em; }
+  .form-card h3 { font-size: 23px; line-height: 1.12; letter-spacing: .03em; }
 </style>
 </head>
 <body>
