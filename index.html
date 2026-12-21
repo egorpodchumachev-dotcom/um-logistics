@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС</title>
 <meta name="description" content="Отдел логистики «Юниверсал Моторс»: грузоперевозки по Москве, регионам России и ЕАЭС, аренда авто с водителем, мотоэвакуация и доставка мототехники по России. Свой автопарк: Sprinter, Atego, ISUZU, MAN.">
-<link rel="icon" href="assets/logo-logistics.png">
+<link rel="icon" href="assets/logo-original.png">
 <link rel="canonical" href="https://logistika.universalmotors.ru/">
 <meta name="theme-color" content="#E9001C">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:title" content="Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС">
 <meta property="og:description" content="Грузоперевозки по Москве, России и ЕАЭС, аренда автомобилей с водителем, мотоэвакуация и доставка мототехники в любую точку России.">
 <meta property="og:url" content="https://logistika.universalmotors.ru/">
-<meta property="og:image" content="https://logistika.universalmotors.ru/assets/logo-logistics.png">
+<meta property="og:image" content="https://logistika.universalmotors.ru/assets/logo-original.png">
 <style>
   @font-face { font-family: 'Bebas'; src: url('assets/fonts/BebasNeue-Regular.ttf'); font-display: swap; }
   @font-face { font-family: 'Mont'; src: url('assets/fonts/Montserrat.ttf'); font-weight: 100 900; font-display: swap; }
@@ -30,24 +30,24 @@
   .topline { height: 5px; background: var(--red); }
 
   /* HEADER */
-  .head { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  .head { position: sticky; top: 0; z-index: 60; background: #000; border-bottom: 1px solid #242424; }
   .head-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 82px; }
   .brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-  .brand img { height: 56px; width: auto; }
-  .brand .sep { width: 1px; height: 34px; background: var(--line); }
-  .brand .sub { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.45; color: #444; text-transform: uppercase; }
+  .brand img { height: 64px; width: auto; }
+  .brand .sep { width: 1px; height: 34px; background: #333; }
+  .brand .sub { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.45; color: #f2f2f2; text-transform: uppercase; }
   .nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
-  .nav a { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #222; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav a { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .nav a:hover { color: var(--red); border-color: var(--red); }
   .head-cta { display: flex; align-items: center; gap: 16px; margin-left: 4px; }
-  .head-tel { font-size: 14px; font-weight: 850; white-space: nowrap; }
+  .head-tel { font-size: 14px; font-weight: 850; white-space: nowrap; color: #fff; }
   .head-tel:hover { color: var(--red); }
   .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border: 1px solid transparent; cursor: pointer; transition: background .18s, color .18s, border-color .18s; white-space: nowrap; }
   .btn-red { background: var(--red); color: #fff; }
   .btn-red:hover { background: var(--red-dark); }
   .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
   .btn-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
-  .burger { display: none; background: none; border: 1px solid var(--ink); height: 42px; padding: 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
+  .burger { display: none; background: transparent; border: 1px solid #fff; color: #fff; height: 42px; padding: 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
 
   /* HERO */
   .hero { position: relative; background: #101010; color: #fff; overflow: hidden; min-height: 600px; display: flex; }
@@ -201,8 +201,8 @@
     .burger { display: inline-flex; align-items: center; }
     .head-cta .btn { display: none; }
     .head-in { height: 74px; }
-    .nav.open { display: flex; position: absolute; top: 74px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 28px 18px; border-bottom: 1px solid var(--line); }
-    .nav.open a { width: 100%; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .nav.open { display: flex; position: absolute; top: 74px; left: 0; right: 0; background: #0b0b0b; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 28px 18px; border-bottom: 1px solid #262626; }
+    .nav.open a { width: 100%; padding: 13px 0; border-bottom: 1px solid #262626; color: #fff; }
     .services { grid-template-columns: repeat(2, 1fr); }
     .fleet-grid { grid-template-columns: 1fr; gap: 28px; }
     .intl-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -252,7 +252,7 @@
 <header class="head">
   <div class="wrap head-in">
     <a class="brand" href="#top" aria-label="Юниверсал Моторс">
-      <img src="assets/logo-logistics.png" alt="Юниверсал Моторс — Логистика">
+      <img src="assets/logo-original.png" alt="Юниверсал Моторс — Логистика">
       <span class="sep"></span>
       <span class="sub">Юниверсал<br>Моторс</span>
     </a>
@@ -590,7 +590,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <img class="flogo" src="assets/logo-logistics.png" alt="Юниверсал Моторс — Логистика">
+        <img class="flogo" src="assets/logo-original.png" alt="Юниверсал Моторс — Логистика">
         <p>Отдел логистики «Юниверсал Моторс»: грузоперевозки по Москве, области и регионам России, международные рейсы по ЕАЭС.</p>
       </div>
       <div>
