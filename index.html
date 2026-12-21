@@ -198,7 +198,6 @@
   .calc-result { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #555; }
   .calc-result b { color: #141414; }
   .calc-result .price { color: var(--red); font-size: 18px; font-weight: 800; white-space: nowrap; }
-  .calc-note { margin-top: 5px; font-size: 10px; color: #999; line-height: 1.4; }
 
   /* CONTACTS */
   .contacts { padding: 78px 0 80px; }
@@ -782,8 +781,8 @@
     });
   });
 
-  // Калькулятор доставки от МКАД: OSM Nominatim + OSRM (бесплатно, без ключа)
-  const CALC_BASE = 990, CALC_PER_KM = 55;
+  // Калькулятор доставки от МКАД: Nominatim + Valhalla, платные участки исключены
+  const CALC_BASE = 990;
   function nearestMkadPoints(lon, lat, count) {
     const pts = window.MKAD_POINTS || [];
     if (!pts.length) return [];
@@ -829,26 +828,37 @@
         return;
       }
       const lon = parseFloat(gdata[0].lon), lat = parseFloat(gdata[0].lat);
-      const cands = nearestMkadPoints(lon, lat, 6);
+      const cands = nearestMkadPoints(lon, lat, 8);
       if (!cands.length) throw new Error('no mkad');
-      const results = await Promise.all(cands.map(mk => {
-        const rurl = 'https://router.project-osrm.org/route/v1/driving/' + mk[0] + ',' + mk[1] + ';' + lon + ',' + lat + '?overview=false&alternatives=3&steps=false';
-        return fetch(rurl).then(r => r.ok ? r.json() : null).catch(() => null);
-      }));
-      const allRoutes = [];
-      for (const rdata of results) if (rdata && rdata.routes) for (const r of rdata.routes) allRoutes.push(r);
-      if (!allRoutes.length) {
+      const body = {
+        sources: cands.map(mk => ({ lat: mk[1], lon: mk[0] })),
+        targets: [{ lat: lat, lon: lon }],
+        costing: 'auto',
+        costing_options: { auto: { use_tolls: 0 } },
+        units: 'kilometers'
+      };
+      const rres = await fetch('https://valhalla1.openstreetmap.de/sources_to_targets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!rres.ok) throw new Error('route');
+      const rdata = await rres.json();
+      let bestKm = Infinity;
+      for (const row of (rdata.sources_to_targets || [])) {
+        for (const cell of row) {
+          if (cell && typeof cell.distance === 'number' && cell.distance < bestKm) bestKm = cell.distance;
+        }
+      }
+      if (!isFinite(bestKm)) {
         calcResult.textContent = 'Не удалось построить маршрут. Попробуйте уточнить адрес или позвоните менеджеру.';
         return;
       }
-      let route = allRoutes[0];
-      for (const r of allRoutes) if (r.distance < route.distance) route = r;
-      const kmRaw = route.distance / 1000;
+      const kmRaw = bestKm;
       const km = Math.round(kmRaw * 10) / 10;
       const rate = kmRaw > 350 ? 85 : 55;
       const cost = Math.round(CALC_BASE + rate * km);
-      calcResult.innerHTML = 'От МКАД до адреса: <b>' + km.toLocaleString('ru-RU') + ' км</b> · доставка: <span class="price">' + cost.toLocaleString('ru-RU') + ' ₽</span>'
-        + '<div class="calc-note">990 ₽ + ' + rate + ' ₽/км' + (rate === 85 ? ' (свыше 350 км)' : ' (до 350 км)') + '. Маршрут по OpenStreetMap (OSRM), выбирается вариант с меньшим километражем; платные участки не исключаются.</div>';
+      calcResult.innerHTML = 'От МКАД до адреса: <b>' + km.toLocaleString('ru-RU') + ' км</b> · доставка: <span class="price">' + cost.toLocaleString('ru-RU') + ' ₽</span>';
     } catch (err) {
       calcResult.textContent = 'Не удалось рассчитать. Проверьте подключение к интернету или позвоните менеджеру.';
     } finally {
