@@ -84,6 +84,12 @@
   .service h3 { margin-top: 26px; font-size: 19px; line-height: 1.22; font-weight: 850; letter-spacing: -.2px; }
   .service p { margin-top: 10px; font-size: 13.5px; line-height: 1.56; color: #555; }
   .service .meta { display: inline-block; margin-top: 16px; font-size: 9.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #8c8c8c; }
+  .service.wide { grid-column: 1 / -1; min-height: 0; padding: 24px 24px 26px; display: grid; grid-template-columns: 120px 1fr; column-gap: 18px; align-items: start; }
+  .service.wide .no { grid-column: 1; grid-row: 1 / span 3; }
+  .service.wide h3, .service.wide p, .service.wide .meta { grid-column: 2; }
+  .service.wide h3 { margin-top: 0; }
+  .service.wide p { margin-top: 8px; max-width: 900px; }
+  .service.wide .meta { margin-top: 10px; }
 
   /* PRINCIPLES */
   .principles { background: var(--dark); color: #fff; padding: 54px 0; }
@@ -222,6 +228,7 @@
     .services { grid-template-columns: 1fr; }
     .rent-grid { grid-template-columns: 1fr; }
     .service { min-height: 0; }
+    .service.wide { grid-template-columns: 70px 1fr; padding: 20px 18px; }
     .service h3 { margin-top: 18px; }
     .principles-grid { grid-template-columns: 1fr; gap: 22px; }
     .principle { padding: 0; border-left: 0; }
@@ -329,23 +336,11 @@
         <p>Рейсы по ЕАЭС и обратно: Армения, Беларусь, Казахстан. Документы, маршрут и сопровождение груза.</p>
         <div class="meta">ЕАЭС и импорт</div>
       </article>
-      <article class="service">
+      <article class="service wide">
         <div class="no">07</div>
-        <h3>Мотоэвакуация</h3>
-        <p>Эвакуация и перевозка мотоциклов, скутеров, квадроциклов и другой мототехники. Аккуратная погрузка и надёжное крепление в кузове.</p>
-        <div class="meta">мотоциклы и мототехника</div>
-      </article>
-      <article class="service">
-        <div class="no">08</div>
-        <h3>Погрузка и выгрузка</h3>
-        <p>Поможем с погрузкой и выгрузкой груза силами водителя — если нет своей бригады грузчиков или нужна аккуратная работа с техникой.</p>
-        <div class="meta">силами водителя</div>
-      </article>
-      <article class="service">
-        <div class="no">09</div>
-        <h3>Доставка мототехники</h3>
-        <p>Доставляем мотоциклы, скутеры и другую мототехнику в любую точку России — от двери до двери, с креплением и сопровождением.</p>
-        <div class="meta">по всей России</div>
+        <h3>Мотоэвакуация и доставка мототехники</h3>
+        <p>Эвакуация и перевозка мотоциклов, скутеров, квадроциклов и другой мототехники: погрузка и выгрузка силами водителя, надёжное крепление в кузове и доставка в любую точку России — от двери до двери.</p>
+        <div class="meta">погрузка силами водителя · по всей России</div>
       </article>
     </div>
   </div>
