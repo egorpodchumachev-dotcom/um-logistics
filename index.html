@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС</title>
+<meta name="description" content="Отдел логистики «Юниверсал Моторс»: экспресс-доставка по Москве и области, перевозки по регионам России и ЕАЭС. Свой автопарк: Sprinter, Atego, ISUZU, MAN.">
+<link rel="icon" href="assets/logo-logistics.png">
+<style>
+  @font-face { font-family: 'Bebas'; src: url('assets/fonts/BebasNeue-Regular.ttf'); font-display: swap; }
+  @font-face { font-family: 'Mont'; src: url('assets/fonts/Montserrat.ttf'); font-weight: 100 900; font-display: swap; }
+  :root { --red:#E9001C; --red-dark:#C10017; --ink:#111; --dark:#111; --paper:#fff; --soft:#f4f3f0; --muted:#666; --line:#dcdcdc; --maxw:1240px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Mont', Arial, sans-serif; color: var(--ink); background: #fff; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font-family: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  .service, .principle, .step, .contact-col, .field, .truck-row > div { min-width: 0; }
+  .topline { height: 5px; background: var(--red); }
+
+  /* HEADER */
+  .head { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  .head-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 82px; }
+  .brand { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .brand img { height: 56px; width: auto; }
+  .brand .sep { width: 1px; height: 34px; background: var(--line); }
+  .brand .sub { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.45; color: #444; text-transform: uppercase; }
+  .nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  .nav a { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #222; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav a:hover { color: var(--red); border-color: var(--red); }
+  .head-cta { display: flex; align-items: center; gap: 16px; margin-left: 4px; }
+  .head-tel { font-size: 14px; font-weight: 850; white-space: nowrap; }
+  .head-tel:hover { color: var(--red); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border: 1px solid transparent; cursor: pointer; transition: background .18s, color .18s, border-color .18s; white-space: nowrap; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--red-dark); }
+  .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; }
+  .btn-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .burger { display: none; background: none; border: 1px solid var(--ink); height: 42px; padding: 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
+
+  /* HERO */
+  .hero { position: relative; background: #101010; color: #fff; overflow: hidden; min-height: 600px; display: flex; }
+  .hero::before { content: ""; position: absolute; top: -25%; bottom: -25%; right: 6%; width: 36%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 26px); transform: skewX(-12deg); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 10px; background: var(--red); }
+  .hero-in { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; padding-top: 78px; padding-bottom: 68px; }
+  .hero-copy { max-width: 720px; min-width: 0; }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.9px; text-transform: uppercase; color: #d7d7d7; }
+  .kicker .dot { width: 9px; height: 9px; background: var(--red); display: inline-block; }
+  .hero h1 { margin-top: 22px; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: clamp(30px, 9vw, 104px); line-height: .86; letter-spacing: .4px; text-transform: uppercase; }
+  .hero h1 .red { color: var(--red); }
+  .lead { margin-top: 24px; max-width: 590px; font-size: 17px; line-height: 1.6; color: #d8d8d8; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .hero-actions .btn { height: 54px; padding: 0 28px; }
+  .hero-facts { display: flex; gap: 36px; margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.22); }
+  .hero-facts div { max-width: 210px; }
+  .hero-facts b { display: block; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .7px; line-height: 1.05; color: #fff; }
+  .hero-facts span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: #c2c2c2; }
+
+  /* SECTION HEADS */
+  .section { padding: 88px 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .sec-head .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .sec-head h2 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: clamp(44px, 4.8vw, 66px); line-height: .9; letter-spacing: .6px; text-transform: uppercase; }
+  .sec-head p { max-width: 420px; font-size: 14px; line-height: 1.55; color: var(--muted); padding-bottom: 4px; }
+
+  /* SERVICES */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); }
+  .service { position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 24px 28px; min-height: 230px; transition: background .18s; }
+  .service::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  .service:hover { background: #faf9f7; }
+  .service:hover::before { transform: scaleX(1); }
+  .service .no { font-family: 'Bebas', Impact, sans-serif; font-size: 21px; letter-spacing: 1.2px; color: var(--red); }
+  .service h3 { margin-top: 26px; font-size: 19px; line-height: 1.22; font-weight: 850; letter-spacing: -.2px; }
+  .service p { margin-top: 10px; font-size: 13.5px; line-height: 1.56; color: #555; }
+  .service .meta { display: inline-block; margin-top: 16px; font-size: 9.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #8c8c8c; }
+
+  /* PRINCIPLES */
+  .principles { background: var(--dark); color: #fff; padding: 54px 0; }
+  .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .principle { padding: 4px 32px; border-left: 1px solid #2c2c2c; }
+  .principle:first-child { padding-left: 0; border-left: 0; }
+  .principle .pn { font-family: 'Bebas', Impact, sans-serif; font-size: 18px; letter-spacing: 1.2px; color: var(--red); }
+  .principle h3 { margin-top: 10px; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 29px; letter-spacing: .5px; line-height: 1; text-transform: uppercase; }
+  .principle p { margin-top: 9px; font-size: 13px; line-height: 1.55; color: #c4c4c4; }
+
+  /* FLEET */
+  .fleet-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 56px; align-items: start; margin-top: 44px; }
+  .fleet-intro h3 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: .95; letter-spacing: .4px; text-transform: uppercase; }
+  .fleet-intro > p { margin-top: 14px; color: #555; font-size: 14px; line-height: 1.6; }
+  .fleet-list .truck-row:first-of-type { margin-top: 0; }
+  .truck-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .truck-row:first-of-type { border-top: 1px solid var(--ink); }
+  .truck-row .idx { font-family: 'Bebas', Impact, sans-serif; font-size: 22px; color: var(--red); letter-spacing: 1px; }
+  .truck-row h4 { font-size: 17px; font-weight: 850; line-height: 1.2; }
+  .truck-row p { margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: #666; }
+  .truck-row .spec { text-align: right; font-family: 'Bebas', Impact, sans-serif; font-size: 21px; letter-spacing: .6px; line-height: 1.05; white-space: nowrap; }
+  .truck-row .spec small { display: block; font-family: 'Mont', Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-top: 3px; }
+  .fleet-note { margin-top: 18px; font-size: 11.5px; line-height: 1.55; color: #888; }
+
+  /* INTERNATIONAL */
+  .intl { background: var(--red); color: #fff; padding: 64px 0; }
+  .intl-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .intl .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 12px; }
+  .intl h2 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 66px); line-height: .9; letter-spacing: .6px; text-transform: uppercase; }
+  .intl p { margin-top: 16px; max-width: 560px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.9); }
+  .intl-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; border-top: 1px solid rgba(255,255,255,.35); }
+  .intl-list div { border-bottom: 1px solid rgba(255,255,255,.35); padding: 14px 0 12px; font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .intl-list b { display: block; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .6px; margin-bottom: 2px; }
+
+  /* PROCESS */
+  .process { background: var(--soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px; }
+  .step { padding: 22px 24px 8px 0; margin-right: 24px; border-right: 1px solid #d2d0cb; }
+  .step:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .step .num { font-family: 'Bebas', Impact, sans-serif; font-size: 54px; line-height: .9; color: var(--red); letter-spacing: 1px; }
+  .step h3 { margin-top: 18px; font-size: 16.5px; font-weight: 850; }
+  .step p { margin-top: 8px; font-size: 13px; line-height: 1.55; color: #555; }
+
+  /* REQUEST */
+  .request { background: var(--red); color: #fff; padding: 80px 0; }
+  .request-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; align-items: start; }
+  .request .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 14px; }
+  .request h2 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: clamp(44px, 5.2vw, 72px); line-height: .88; letter-spacing: .6px; text-transform: uppercase; }
+  .request .rtext { margin-top: 20px; max-width: 430px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.9); }
+  .request .rcall { display: block; margin-top: 28px; font-family: 'Bebas', Impact, sans-serif; font-size: 38px; letter-spacing: .8px; color: #fff; line-height: 1; }
+  .request .rmail { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; }
+  .form-card { background: #fff; color: var(--ink); padding: 28px 28px 24px; }
+  .form-card h3 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 27px; letter-spacing: .4px; text-transform: uppercase; line-height: 1; }
+  .form-card .fhint { margin-top: 6px; font-size: 12px; color: #777; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 14px; margin-top: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #666; }
+  .field input, .field textarea { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 12px 13px; font-size: 14px; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; }
+  .field input:focus, .field textarea:focus { border-color: var(--red); }
+  .field textarea { min-height: 82px; resize: vertical; }
+  .form-card button { margin-top: 16px; width: 100%; height: 52px; border: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
+  .form-card button:hover { background: var(--red); }
+  .form-card .note { margin-top: 11px; font-size: 10.5px; line-height: 1.5; color: #8a8a8a; }
+  .form-status { margin-top: 9px; font-size: 12px; font-weight: 700; color: var(--red); min-height: 18px; }
+
+  /* CONTACTS */
+  .contacts { padding: 78px 0 80px; }
+  .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 38px; }
+  .contact-col { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .contact-col h3 { font-size: 10.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); }
+  .contact-col .big { display: inline-block; margin-top: 14px; font-size: 21px; font-weight: 850; line-height: 1.25; }
+  .contact-col a.big:hover { color: var(--red); }
+  .contact-col p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #444; }
+  .contact-col .small { font-size: 12px; line-height: 1.6; color: #666; }
+
+  /* FOOTER */
+  .footer { background: #0c0c0c; color: #b5b5b5; padding: 50px 0 26px; }
+  .footer-top { display: grid; grid-template-columns: 1.2fr .6fr .8fr; gap: 40px; padding-bottom: 34px; border-bottom: 1px solid #282828; }
+  .footer .flogo { height: 84px; width: auto; }
+  .footer p { margin-top: 16px; max-width: 380px; font-size: 12.5px; line-height: 1.6; color: #8d8d8d; }
+  .footer h4 { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+  .footer a { display: block; font-size: 13px; color: #b5b5b5; margin-bottom: 8px; }
+  .footer a:hover { color: #fff; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; font-size: 10.5px; letter-spacing: .4px; color: #6f6f6f; text-transform: uppercase; flex-wrap: wrap; }
+
+  @media (max-width: 1120px) {
+    .nav { display: none; }
+    .burger { display: inline-flex; align-items: center; }
+    .head-cta .btn { display: none; }
+    .head-in { height: 74px; }
+    .nav.open { display: flex; position: absolute; top: 74px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 28px 18px; border-bottom: 1px solid var(--line); }
+    .nav.open a { width: 100%; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .fleet-grid { grid-template-columns: 1fr; gap: 28px; }
+    .intl-grid { grid-template-columns: 1fr; gap: 28px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .request-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .brand .sub, .brand .sep { display: none; }
+    .brand { gap: 8px; }
+    .brand img { height: 44px; }
+    .head-in { gap: 8px; }
+    .head-tel { font-size: 11.5px; }
+    .burger { height: 38px; padding: 0 10px; font-size: 10px; }
+    .hero { min-height: 0; }
+    .hero::before { right: -20%; width: 70%; opacity: .7; }
+    .hero-in { padding-top: 54px; padding-bottom: 44px; }
+    .request .rcall { font-size: 31px; }
+    .hero-facts { flex-direction: column; gap: 16px; margin-top: 32px; }
+    .hero-facts div { max-width: none; }
+    .section { padding: 60px 0; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .services { grid-template-columns: 1fr; }
+    .service { min-height: 0; }
+    .service h3 { margin-top: 18px; }
+    .principles-grid { grid-template-columns: 1fr; gap: 22px; }
+    .principle { padding: 0; border-left: 0; }
+    .truck-row { grid-template-columns: 36px 1fr; }
+    .truck-row .spec { grid-column: 2; text-align: left; font-size: 18px; margin-top: 4px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: 0; margin-right: 0; padding: 18px 0 8px; border-bottom: 1px solid #d2d0cb; }
+    .step:last-child { border-bottom: 0; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 22px 18px 20px; }
+    .contacts-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .intl-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Юниверсал Моторс">
+      <img src="assets/logo-logistics.png" alt="Юниверсал Моторс — Логистика">
+      <span class="sep"></span>
+      <span class="sub">Юниверсал<br>Моторс</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#fleet">Автопарк</a>
+      <a href="#intl">Международные</a>
+      <a href="#process">Как работаем</a>
+      <a href="#request">Заявка</a>
+    </nav>
+    <div class="head-cta">
+      <a class="head-tel" href="tel:+74950681005">+7 (495) 068-10-05</a>
+      <a class="btn btn-red" href="#request">Рассчитать</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Меню">Меню</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="kicker"><span class="dot"></span> Юниверсал Моторс · Отдел логистики · с 2015 года</div>
+      <h1>Грузоперевозки<br><span class="red">без простоев</span></h1>
+      <p class="lead">Экспресс-доставка по Москве и области, перевозки по регионам России и международные рейсы по ЕАЭС. Свой автопарк: Sprinter, Atego, ISUZU, MAN — подбираем машину под груз.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#request">Оставить заявку</a>
+        <a class="btn btn-ghost" href="#fleet">Смотреть автопарк</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>15 автомобилей</b><span>собственный парк, гидроборты до 1 т</span></div>
+        <div><b>Москва и регионы</b><span>Тула, Владимир, Тверь, Калуга, Рязань и др.</span></div>
+        <div><b>Россия · ЕАЭС</b><span>международные перевозки и экспедирование</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 / Услуги</div>
+        <h2>Что мы делаем</h2>
+      </div>
+      <p>От экспресс-доставки по городу до международных рейсов. Принимаем заявки по звонку или на почту, считаем стоимость под ваш маршрут.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="no">01</div>
+        <h3>Экспресс-доставка</h3>
+        <p>Срочные отправления по Москве и области — от небольших партий до паллет. Оперативная подача машины на адрес.</p>
+        <div class="meta">город и область</div>
+      </article>
+      <article class="service">
+        <div class="no">02</div>
+        <h3>Доставка оптовым клиентам</h3>
+        <p>Перевозка крупных партий и паллет на склады, в торговые сети и распределительные центры.</p>
+        <div class="meta">от 1 до 6 тонн</div>
+      </article>
+      <article class="service">
+        <div class="no">03</div>
+        <h3>Развозка по розничным точкам</h3>
+        <p>Доставка со склада по магазинам и точкам продаж с учётом графика и требований получателя.</p>
+        <div class="meta">со склада до двери</div>
+      </article>
+      <article class="service">
+        <div class="no">04</div>
+        <h3>Экспедирование грузов</h3>
+        <p>Сопровождение в транспортных компаниях, контроль погрузки, оформление и передача документов.</p>
+        <div class="meta">под ключ</div>
+      </article>
+      <article class="service">
+        <div class="no">05</div>
+        <h3>Хранение и переезды</h3>
+        <p>Временное размещение груза на складе, домашние переезды, переезды офисов и складов — подбираем машину под объём.</p>
+        <div class="meta">хранение и переезды</div>
+      </article>
+      <article class="service">
+        <div class="no">06</div>
+        <h3>Международные перевозки</h3>
+        <p>Рейсы по ЕАЭС и обратно: Армения, Беларусь, Казахстан. Документы, маршрут и сопровождение груза.</p>
+        <div class="meta">ЕАЭС и импорт</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="principles">
+  <div class="wrap principles-grid">
+    <div class="principle">
+      <div class="pn">01</div>
+      <h3>С 2015 года</h3>
+      <p>Работаем с розничными и оптовыми клиентами, доставляем товар со склада в точки продаж и на распределительные центры.</p>
+    </div>
+    <div class="principle">
+      <div class="pn">02</div>
+      <h3>Свой автопарк</h3>
+      <p>15 автомобилей: Sprinter, Atego 818, ISUZU и MAN. Гидроборт до 1 т, ремни, крепления, боковые и напольные кольца. По запросу — крупнотоннажный транспорт.</p>
+    </div>
+    <div class="principle">
+      <div class="pn">03</div>
+      <h3>Прозрачные условия</h3>
+      <p>Стоимость фиксируем до рейса. Оплата с НДС и без, для постоянных клиентов — отсрочка до 30 дней. Пропуск в Садовое кольцо.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fleet">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 / Автопарк</div>
+        <h2>Машины под задачу</h2>
+      </div>
+      <p>Фургоны разного класса — от лёгкого Sprinter до 6-тонных Atego и MAN с гидробортом. Поможем выбрать машину под объём и вес.</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-intro">
+        <h3>Парк из 15 автомобилей</h3>
+        <p>Все машины обслужены и готовы к выезду. Кузов — цельнометаллический или тентованный, по задаче подбираем подходящий объём.</p>
+        <p class="fleet-note">В парке 15 автомобилей, включая машины класса Sprinter. Все оборудованы ремнями, креплениями, боковыми и напольными кольцами. По запросу предоставляем крупнотоннажный транспорт.</p>
+        <p class="fleet-note">Характеристики и доступность уточняйте у дежурного менеджера.</p>
+      </div>
+      <div class="fleet-list">
+        <div class="truck-row">
+          <div class="idx">01</div>
+          <div><h4>Mercedes-Benz Sprinter</h4><p>Лёгкий фургон: город, область, срочная доставка небольших партий.</p></div>
+          <div class="spec">до 1 т</div>
+        </div>
+        <div class="truck-row">
+          <div class="idx">02</div>
+          <div><h4>Mercedes-Benz Atego 818</h4><p>Городские и межгородские перевозки, удобен для работы с паллетами.</p></div>
+          <div class="spec">42 м³<small>до 6 т · гидроборт</small></div>
+        </div>
+        <div class="truck-row">
+          <div class="idx">03</div>
+          <div><h4>ISUZU</h4><p>Развозка без тяжёлой техники, боковая и верхняя загрузка. Оптимален по бюджету для ежедневных рейсов.</p></div>
+          <div class="spec">36 м³<small>до 5 т</small></div>
+        </div>
+        <div class="truck-row">
+          <div class="idx">04</div>
+          <div><h4>MAN</h4><p>Максимальный объём для «лёгкого, но габаритного» груза.</p></div>
+          <div class="spec">45 м³<small>до 6 т · гидроборт</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intl" id="intl">
+  <div class="wrap intl-grid">
+    <div>
+      <div class="eyebrow">03 / Международные перевозки</div>
+      <h2>ЕАЭС и обратно —<br>без лишних перегрузок</h2>
+      <p>Организуем международные рейсы автомобильным транспортом: подбираем машину, готовим документы и сопровождаем груз по маршруту. Работаем с направлениями через Армению, Беларусь и Казахстан.</p>
+    </div>
+    <div class="intl-list">
+      <div><b>Армения</b>Ереван и обратно, сборные и отдельные машины</div>
+      <div><b>Беларусь</b>Минск и другие города, регулярные рейсы</div>
+      <div><b>Казахстан</b>доставка до склада получателя</div>
+      <div><b>ЕАЭС</b>документы, экспедирование, сопровождение</div>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">04 / Как работаем</div>
+        <h2>Четыре шага до рейса</h2>
+      </div>
+      <p>Короткая заявка, быстрый расчёт и машина на погрузке. Без лишней бюрократии и долгих согласований.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Заявка</h3>
+        <p>Присылаете маршрут, параметры груза и даты. Позвоните дежурному менеджеру или заполните форму.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Расчёт</h3>
+        <p>Подбираем машину, считаем стоимость и срок. Фиксируем условия в заявке.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Подача машины</h3>
+        <p>Автомобиль приходит на адрес, проверяем груз и крепление, оформляем документы.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Доставка</h3>
+        <p>Ведём рейс, остаёмся на связи с отправителем и получателем, передаём закрывающие документы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="request" id="request">
+  <div class="wrap request-grid">
+    <div>
+      <div class="eyebrow">05 / Заявка</div>
+      <h2>Рассчитаем<br>перевозку</h2>
+      <p class="rtext">Опишите груз, маршрут и даты — дежурный менеджер уточнит детали и пришлёт стоимость. Для срочных заявок лучше позвонить.</p>
+      <a class="rcall" href="tel:+74950681005">+7 (495) 068-10-05</a>
+      <a class="rmail" href="mailto:logistics@universalmotors.ru">logistics@universalmotors.ru</a>
+    </div>
+    <form class="form-card" id="calcForm" novalidate>
+      <h3>Заявка на перевозку</h3>
+      <div class="fhint">Заполните поля — откроем письмо с готовой заявкой на logistics@universalmotors.ru.</div>
+      <div class="form-grid">
+        <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
+        <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required></div>
+        <div class="field"><label for="f-from">Откуда</label><input id="f-from" name="from" type="text" placeholder="Город / адрес забора"></div>
+        <div class="field"><label for="f-to">Куда</label><input id="f-to" name="to" type="text" placeholder="Город / адрес доставки"></div>
+        <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="cargo" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
+      </div>
+      <button type="submit">Отправить заявку</button>
+      <div class="form-status" id="formStatus"></div>
+      <div class="note">Заявка откроется в вашей почтовой программе письмом на logistics@universalmotors.ru. Отправляя заявку, вы соглашаетесь с <a href="privacy.html" style="text-decoration:underline">политикой конфиденциальности</a>.</div>
+    </form>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 / Контакты</div>
+        <h2>Связаться с менеджером</h2>
+      </div>
+      <p>Приём и расчёт заявок — по звонку дежурному менеджеру или письмом на почту.</p>
+    </div>
+    <div class="contacts-grid">
+      <div class="contact-col">
+        <h3>Отдел логистики</h3>
+        <a class="big" href="tel:+74950681005">+7 (495) 068-10-05</a>
+        <p><a href="mailto:logistics@universalmotors.ru" style="border-bottom:1px solid #bbb">logistics@universalmotors.ru</a></p>
+        <p class="small">Для заявки укажите маршрут, вес и объём груза, дату погрузки и адреса. Ответим в рабочее время.</p>
+      </div>
+      <div class="contact-col">
+        <h3>География</h3>
+        <p class="big">Москва и Московская область,<br>регионы России, ЕАЭС</p>
+        <p>Тула, Владимир, Тверь, Калуга, Рязань и другие направления. Международные рейсы — Армения, Беларусь, Казахстан.</p>
+        <p class="small">Работаем с юридическими лицами, ИП и физическими лицами: домашние переезды, переезды офисов и складов, развозка по точкам и другие задачи. Оплата с НДС и без, для постоянных клиентов — отсрочка до 30 дней.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <img class="flogo" src="assets/logo-logistics.png" alt="Юниверсал Моторс — Логистика">
+        <p>Отдел логистики «Юниверсал Моторс»: грузоперевозки по Москве, области и регионам России, международные рейсы по ЕАЭС.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="#services">Услуги</a>
+        <a href="#fleet">Автопарк</a>
+        <a href="#intl">Международные перевозки</a>
+        <a href="#request">Оставить заявку</a>
+        <a href="privacy.html">Политика конфиденциальности</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+74950681005">+7 (495) 068-10-05</a>
+        <a href="mailto:logistics@universalmotors.ru">logistics@universalmotors.ru</a>
+        <p style="margin-top:12px;color:#8d8d8d">Приём заявок — по звонку или на почту</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Юниверсал Моторс · Отдел логистики</span>
+      <span>Грузоперевозки по России и ЕАЭС</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') nav.classList.remove('open'); });
+
+  const form = document.getElementById('calcForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const from = form.from.value.trim();
+    const to = form.to.value.trim();
+    const cargo = form.cargo.value.trim();
+    if (!name || !phone) {
+      status.textContent = 'Заполните имя и телефон — без них не сможем связаться.';
+      return;
+    }
+    const subject = 'Заявка на грузоперевозку — ' + name;
+    const body = 'Здравствуйте!\n\nЗаявка на грузоперевозку:\n\n'
+      + 'Имя: ' + name + '\n'
+      + 'Телефон: ' + phone + '\n'
+      + 'Откуда: ' + (from || '—') + '\n'
+      + 'Куда: ' + (to || '—') + '\n'
+      + 'Груз и даты: ' + (cargo || '—') + '\n\n'
+      + 'Отправлено с сайта Юниверсал Моторс.';
+    status.textContent = 'Открываю почтовую программу…';
+    window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
