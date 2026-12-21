@@ -792,14 +792,7 @@
     return scored.slice(0, count || 6).map(x => x.p);
   }
   function mkadCandidates() {
-    const pts = window.MKAD_POINTS || [];
-    const cx = 37.62, cy = 55.75, bins = {};
-    for (const p of pts) {
-      const ang = (Math.atan2(p[1] - cy, (p[0] - cx) * Math.cos(cy * Math.PI / 180)) * 180 / Math.PI + 360) % 360;
-      const b = Math.floor(ang / 15);
-      if (!(b in bins)) bins[b] = p;
-    }
-    const list = Object.values(bins);
+    const list = (window.MKAD_EXITS || []).slice();
     list.push([37.843217, 55.774448], [37.732907, 55.879035]);
     return list;
   }
@@ -844,8 +837,27 @@
       const lon = parseFloat(gdata[0].lon), lat = parseFloat(gdata[0].lat);
       const cands = nearestMkadPoints(lon, lat, 16).concat(mkadCandidates());
       if (!cands.length) throw new Error('no mkad');
+      // быстрый отбор кандидатов по всем съездам МКАД через OSRM, затем точный расчёт без платных дорог через Valhalla
+      const osrmChunks = [];
+      for (let i = 0; i < cands.length; i += 50) osrmChunks.push(cands.slice(i, i + 50));
+      const osrmResults = await Promise.all(osrmChunks.map(ch => {
+        const coords = ch.map(p => p[0] + ',' + p[1]).concat([lon + ',' + lat]).join(';');
+        const url = 'https://router.project-osrm.org/table/v1/driving/' + coords + '?annotations=distance';
+        return fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+      }));
+      const ranked = [];
+      osrmResults.forEach((tbl, ci) => {
+        if (!tbl || !tbl.distances) return;
+        const ch = osrmChunks[ci];
+        tbl.distances.forEach((row, idx) => {
+          const d = row[row.length - 1];
+          if (typeof d === 'number' && idx < ch.length) ranked.push({ d: d, p: ch[idx] });
+        });
+      });
+      ranked.sort((a, b) => a.d - b.d);
+      const top = ranked.length ? ranked.slice(0, 8).map(x => x.p) : nearestMkadPoints(lon, lat, 8);
       const body = {
-        sources: cands.map(mk => ({ lat: mk[1], lon: mk[0] })),
+        sources: top.map(mk => ({ lat: mk[1], lon: mk[0] })),
         targets: [{ lat: lat, lon: lon }],
         costing: 'auto',
         costing_options: { auto: { use_tolls: 0 } },
