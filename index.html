@@ -794,10 +794,12 @@
   function addressVariants(addr, hint) {
     const out = [];
     const push = (s) => { s = (s || '').trim(); if (s && out.indexOf(s) === -1) out.push(s); };
-    const clean = addr.replace(/,\s*(микрорайон|мкр\.?|район|жилой комплекс|жк|посёлок|поселок|деревня|село|снт)[^,]*/gi, '');
+    const stripPrefix = (s) => (s || '').replace(/(СНТ|снт|ДНП|днп|ТСЖ|тсж|ТСН|тсн|КП|кп|садовое товарищество|садоводческое товарищество)\s+/g, '');
+    const clean = stripPrefix(addr.replace(/,\s*(микрорайон|мкр\.?|район|жилой комплекс|жк|посёлок|поселок|деревня|село|снт)[^,]*/gi, ''));
     const subParts = ((hint && hint.sub) || '').split(',').map(s => s.trim()).filter(Boolean);
     const city = subParts.find(p => !/^(микрорайон|мкр|район|жилой комплекс|жк|посёлок|поселок|деревня|село|область|московская область|городской округ)/i.test(p));
-    if (hint && hint.title && city) push(city + ', ' + hint.title);
+    const hintTitle = stripPrefix(hint && hint.title);
+    if (hintTitle && city) push(city + ', ' + hintTitle);
     push(clean);
     push(addr);
     const parts = clean.split(',').map(s => s.trim()).filter(Boolean);
