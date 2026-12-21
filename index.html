@@ -170,6 +170,7 @@
   .field label { font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #666; }
   .field input, .field textarea { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 12px 13px; font-size: 14px; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; }
   .field input:focus, .field textarea:focus { border-color: var(--red); }
+  .field input.invalid, .field textarea.invalid { border-color: var(--red); background: #fff4f4; }
   .field textarea { min-height: 82px; resize: vertical; }
   .form-card button { margin-top: 16px; width: 100%; height: 52px; border: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
   .form-card button:hover { background: var(--red); }
@@ -554,7 +555,7 @@
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="form-grid">
         <div class="field"><label for="f-name">Имя *</label><input id="f-name" name="Имя" type="text" placeholder="Как к вам обращаться" required></div>
-        <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required></div>
+        <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="Телефон" type="tel" inputmode="tel" autocomplete="tel" placeholder="+79999999999" title="Формат: +79999999999" required></div>
         <div class="field"><label for="f-from">Откуда</label><input id="f-from" name="Откуда" type="text" placeholder="Город / адрес забора"></div>
         <div class="field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки"></div>
         <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="Груз и даты" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
@@ -632,17 +633,40 @@
   const form = document.getElementById('calcForm');
   const status = document.getElementById('formStatus');
   const formBtn = document.getElementById('formBtn');
+  const phoneInput = document.getElementById('f-phone');
   const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
+
+  function normalizePhone(raw) {
+    let d = (raw || '').replace(/\D/g, '');
+    if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+    if (d.length === 10 && d[0] === '9') d = '7' + d;
+    return /^7\d{10}$/.test(d) ? '+' + d : '';
+  }
+  phoneInput.addEventListener('input', () => {
+    phoneInput.classList.remove('invalid');
+    if (status.textContent.indexOf('телефон') !== -1) status.textContent = '';
+  });
+  phoneInput.addEventListener('blur', () => {
+    const p = normalizePhone(phoneInput.value);
+    if (p) { phoneInput.value = p; phoneInput.classList.remove('invalid'); }
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
-    const phone = document.getElementById('f-phone').value.trim();
+    const phone = normalizePhone(phoneInput.value);
     const from = document.getElementById('f-from').value.trim();
     const to = document.getElementById('f-to').value.trim();
     const cargo = document.getElementById('f-cargo').value.trim();
     status.className = 'form-status';
-    if (!name || !phone) {
-      status.textContent = 'Заполните имя и телефон — без них не сможем связаться.';
+    if (!name) {
+      status.textContent = 'Укажите имя — без него не сможем связаться.';
+      return;
+    }
+    if (!phone) {
+      phoneInput.classList.add('invalid');
+      phoneInput.focus();
+      status.textContent = 'Укажите телефон полностью в формате +79999999999 — заявка не отправлена.';
       return;
     }
     if (!WEB3_KEY) {
