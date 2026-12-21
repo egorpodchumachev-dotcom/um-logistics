@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /README.txt
+
+Sitemap: https://logistika.universalmotors.ru/sitemap.xml

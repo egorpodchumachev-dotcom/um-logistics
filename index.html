@@ -6,6 +6,15 @@
 <title>Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС</title>
 <meta name="description" content="Отдел логистики «Юниверсал Моторс»: экспресс-доставка по Москве и области, перевозки по регионам России и ЕАЭС. Свой автопарк: Sprinter, Atego, ISUZU, MAN.">
 <link rel="icon" href="assets/logo-logistics.png">
+<link rel="canonical" href="https://logistika.universalmotors.ru/">
+<meta name="theme-color" content="#E9001C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Юниверсал Моторс — Логистика">
+<meta property="og:title" content="Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС">
+<meta property="og:description" content="Экспресс-доставка по Москве и области, перевозки по России и ЕАЭС, аренда автомобилей с водителем. Свой автопарк: Sprinter, Atego, ISUZU, MAN.">
+<meta property="og:url" content="https://logistika.universalmotors.ru/">
+<meta property="og:image" content="https://logistika.universalmotors.ru/assets/logo-logistics.png">
 <style>
   @font-face { font-family: 'Bebas'; src: url('assets/fonts/BebasNeue-Regular.ttf'); font-display: swap; }
   @font-face { font-family: 'Mont'; src: url('assets/fonts/Montserrat.ttf'); font-weight: 100 900; font-display: swap; }
@@ -99,6 +108,26 @@
   .truck-row .spec small { display: block; font-family: 'Mont', Arial, sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-top: 3px; }
   .fleet-note { margin-top: 18px; font-size: 11.5px; line-height: 1.55; color: #888; }
 
+  /* RENT */
+  .rent { background: var(--soft); }
+  .rent-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 42px; }
+  .rent-card { display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 24px 28px; background: #fff; }
+  .rent-card h3 { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: .4px; text-transform: uppercase; }
+  .rent-card p { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: #555; }
+  .rent-card .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; margin-bottom: 18px; }
+  .rent-card .chip { border: 1px solid var(--line); padding: 6px 10px; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #444; }
+  .rent-card .price { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--red); }
+  .rent-note { margin-top: 18px; font-size: 12.5px; line-height: 1.6; color: #666; max-width: 880px; }
+
+  /* FAQ */
+  .faq-list { margin-top: 0; }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 2px; font-size: 16px; font-weight: 850; line-height: 1.35; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; flex-shrink: 0; color: var(--red); font-family: 'Bebas', Impact, sans-serif; font-size: 28px; line-height: 1; font-weight: 400; }
+  .faq-list details[open] summary::after { content: "–"; }
+  .faq-list details p { padding: 0 2px 18px; max-width: 860px; font-size: 14px; line-height: 1.6; color: #555; }
+
   /* INTERNATIONAL */
   .intl { background: var(--red); color: #fff; padding: 64px 0; }
   .intl-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
@@ -191,6 +220,7 @@
     .section { padding: 60px 0; }
     .sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
     .services { grid-template-columns: 1fr; }
+    .rent-grid { grid-template-columns: 1fr; }
     .service { min-height: 0; }
     .service h3 { margin-top: 18px; }
     .principles-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -365,10 +395,43 @@
   </div>
 </section>
 
+<section class="section rent" id="rent">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 / Аренда транспорта</div>
+        <h2>Аренда автомобилей с водителем</h2>
+      </div>
+      <p>Нужна машина на сутки, неделю или месяц? Предоставим автомобиль с водителем под ваши задачи — от развозки по городу до междугородних рейсов.</p>
+    </div>
+    <div class="rent-grid">
+      <article class="rent-card">
+        <h3>Mercedes-Benz Atego 818</h3>
+        <p>Городские и межгородские перевозки. Удобен для работы с паллетами, есть гидроборт.</p>
+        <div class="chips"><span class="chip">42 м³</span><span class="chip">до 6 т</span><span class="chip">гидроборт</span></div>
+        <div class="price">Сутки · неделя · месяц</div>
+      </article>
+      <article class="rent-card">
+        <h3>ISUZU</h3>
+        <p>Ежедневная развозка без тяжёлой техники. Боковая и верхняя загрузка.</p>
+        <div class="chips"><span class="chip">36 м³</span><span class="chip">до 5 т</span><span class="chip">боковая и верхняя загрузка</span></div>
+        <div class="price">Сутки · неделя · месяц</div>
+      </article>
+      <article class="rent-card">
+        <h3>MAN</h3>
+        <p>Максимальный объём для «лёгкого, но габаритного» груза, с гидробортом.</p>
+        <div class="chips"><span class="chip">45 м³</span><span class="chip">до 6 т</span><span class="chip">гидроборт</span></div>
+        <div class="price">Сутки · неделя · месяц</div>
+      </article>
+    </div>
+    <p class="rent-note">Тарифы на сутки, неделю и месяц, залог и лимит пробега рассчитываем индивидуально по заявке. Возможна оплата с НДС и без НДС.</p>
+  </div>
+</section>
+
 <section class="intl" id="intl">
   <div class="wrap intl-grid">
     <div>
-      <div class="eyebrow">03 / Международные перевозки</div>
+      <div class="eyebrow">04 / Международные перевозки</div>
       <h2>ЕАЭС и обратно —<br>без лишних перегрузок</h2>
       <p>Организуем международные рейсы автомобильным транспортом: подбираем машину, готовим документы и сопровождаем груз по маршруту. Работаем с направлениями через Армению, Беларусь и Казахстан.</p>
     </div>
@@ -385,7 +448,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow">04 / Как работаем</div>
+        <div class="eyebrow">05 / Как работаем</div>
         <h2>Четыре шага до рейса</h2>
       </div>
       <p>Короткая заявка, быстрый расчёт и машина на погрузке. Без лишней бюрократии и долгих согласований.</p>
@@ -415,10 +478,48 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 / Вопросы</div>
+        <h2>Частые вопросы</h2>
+      </div>
+      <p>Коротко о том, что чаще всего спрашивают перед заявкой. Если ответа нет — позвоните или напишите.</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Как быстро рассчитаете стоимость перевозки?</summary>
+        <p>После получения маршрута, параметров груза и даты погрузки менеджер свяжется с вами и назовёт стоимость и срок. Для срочных заявок лучше позвонить по телефону +7 (495) 068-10-05.</p>
+      </details>
+      <details>
+        <summary>Можно ли перевезти небольшой груз или часть машины?</summary>
+        <p>Да. Подбираем транспорт под объём: для небольших партий подойдёт лёгкий фургон, для крупных — Atego, ISUZU или MAN. Возможны сборные отправления.</p>
+      </details>
+      <details>
+        <summary>Работаете с физическими лицами?</summary>
+        <p>Да. Помимо юридических лиц и ИП, перевозим грузы физических лиц: домашние переезды, переезды офисов и складов, доставку мебели и техники.</p>
+      </details>
+      <details>
+        <summary>Есть ли гидроборт и какая загрузка?</summary>
+        <p>У Mercedes-Benz Atego 818 и MAN — гидроборт до 1 тонны. У ISUZU — боковая и верхняя загрузка. Все машины оборудованы ремнями, креплениями, боковыми и напольными кольцами.</p>
+      </details>
+      <details>
+        <summary>Есть ли крупнотоннажный транспорт?</summary>
+        <p>Да, по запросу предоставляем крупнотоннажный транспорт — уточните параметры груза и маршрут, и мы подберём подходящую машину.</p>
+      </details>
+      <details>
+        <summary>Как можно оплатить?</summary>
+        <p>Работаем с НДС и без НДС. Для постоянных клиентов возможна отсрочка платежа до 30 дней. Подробные условия фиксируем в заявке и договоре.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="request" id="request">
   <div class="wrap request-grid">
     <div>
-      <div class="eyebrow">05 / Заявка</div>
+      <div class="eyebrow">07 / Заявка</div>
       <h2>Рассчитаем<br>перевозку</h2>
       <p class="rtext">Опишите груз, маршрут и даты — дежурный менеджер уточнит детали и пришлёт стоимость. Для срочных заявок лучше позвонить.</p>
       <a class="rcall" href="tel:+74950681005">+7 (495) 068-10-05</a>
@@ -445,7 +546,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow">06 / Контакты</div>
+        <div class="eyebrow">08 / Контакты</div>
         <h2>Связаться с менеджером</h2>
       </div>
       <p>Приём и расчёт заявок — по звонку дежурному менеджеру или письмом на почту.</p>
@@ -478,8 +579,10 @@
         <h4>Разделы</h4>
         <a href="#services">Услуги</a>
         <a href="#fleet">Автопарк</a>
+        <a href="#rent">Аренда с водителем</a>
         <a href="#intl">Международные перевозки</a>
         <a href="#request">Оставить заявку</a>
+        <a href="#faq">Частые вопросы</a>
         <a href="privacy.html">Политика конфиденциальности</a>
       </div>
       <div>
