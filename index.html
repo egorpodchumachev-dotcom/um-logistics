@@ -696,6 +696,7 @@
   const calcAddr = document.getElementById('calcAddr');
   const calcBtn = document.getElementById('calcBtn');
   const calcResult = document.getElementById('calcResult');
+  let calcAddrHint = { title: '', sub: '' };
   const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
 
   function normalizePhone(raw) {
@@ -730,7 +731,7 @@
       input.value = it.title + (it.sub ? ', ' + it.sub : '');
       input.classList.remove('invalid');
       close();
-      if (input === calcAddr) setTimeout(calcDelivery, 80);
+      if (input === calcAddr) { calcAddrHint = { title: it.title, sub: it.sub }; setTimeout(calcDelivery, 80); }
     };
     const draw = () => {
       box.innerHTML = items.map((it, i) =>
@@ -795,6 +796,19 @@
     }
     return [bx, by];
   }
+  function addressVariants(addr, hint) {
+    const out = [];
+    const push = (s) => { s = (s || '').trim(); if (s && out.indexOf(s) === -1) out.push(s); };
+    const clean = addr.replace(/,\s*(микрорайон|мкр\.?|район|жилой комплекс|жк|посёлок|поселок|деревня|село|снт)[^,]*/gi, '');
+    const subParts = ((hint && hint.sub) || '').split(',').map(s => s.trim()).filter(Boolean);
+    const city = subParts.find(p => !/^(микрорайон|мкр|район|жилой комплекс|жк|посёлок|поселок|деревня|село|область|московская область|городской округ)/i.test(p));
+    if (hint && hint.title && city) push(city + ', ' + hint.title);
+    push(clean);
+    push(addr);
+    const parts = clean.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length >= 2) push(parts[parts.length - 1] + ', ' + parts.slice(0, -1).join(', '));
+    return out;
+  }
   async function calcDelivery() {
     const addr = calcAddr.value.trim();
     if (addr.length < 5) {
@@ -804,11 +818,17 @@
     calcBtn.disabled = true;
     calcResult.textContent = 'Считаем маршрут от МКАД…';
     try {
-      const gurl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(addr);
-      const gres = await fetch(gurl, { headers: { 'Accept': 'application/json' } });
-      if (!gres.ok) throw new Error('geocode');
-      const gdata = await gres.json();
-      if (!gdata || !gdata.length) {
+      const variants = addressVariants(addr, calcAddrHint);
+      let gdata = null;
+      for (let i = 0; i < variants.length; i++) {
+        if (i > 0) await new Promise(r => setTimeout(r, 1100));
+        const gurl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(variants[i]);
+        const gres = await fetch(gurl, { headers: { 'Accept': 'application/json' } });
+        if (!gres.ok) continue;
+        const j = await gres.json();
+        if (j && j.length) { gdata = j; break; }
+      }
+      if (!gdata) {
         calcResult.textContent = 'Адрес не найден. Уточните город, улицу и номер дома.';
         return;
       }
@@ -839,6 +859,7 @@
   }
   calcBtn.addEventListener('click', calcDelivery);
   calcAddr.addEventListener('input', () => {
+    calcAddrHint = { title: '', sub: '' };
     calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
   });
 
