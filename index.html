@@ -194,6 +194,7 @@
   .calc-addr-grid label { display: block; margin-bottom: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #777; }
   .calc-addr-grid input { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 10px 11px; font-size: 13px; color: var(--ink); background: #fff; outline: none; }
   .calc-addr-grid input:focus { border-color: var(--red); }
+  .calc-addr-grid .calc-hint { grid-column: 1 / -1; margin-top: -2px; font-size: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #999; line-height: 1.35; }
   .calc-suggest-wrap { position: relative; }
   .calc-suggest-wrap .addr-suggest { top: 100%; margin-top: 4px; }
   .calc-main-btn { margin-top: 10px; width: 100%; height: 44px; border: 0; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
@@ -600,7 +601,8 @@
         <div class="calc-card-sub">Введите адрес — посчитаем километраж от МКАД и стоимость доставки.</div>
         <div class="calc-addr-grid">
           <div class="full"><label for="calcCity">Город *</label><div class="calc-suggest-wrap"><input id="calcCity" type="text" placeholder="Например, Королёв" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="calcCitySuggest" role="listbox"></div></div></div>
-          <div class="full"><label for="calcStreet">Улица *</label><div class="calc-suggest-wrap"><input id="calcStreet" type="text" placeholder="Например, улица Пашенной" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="calcStreetSuggest" role="listbox"></div></div></div>
+          <div class="full"><label for="calcStreet">Улица / СНТ / пгт *</label><div class="calc-suggest-wrap"><input id="calcStreet" type="text" placeholder="Улица, СНТ, пгт, посёлок, деревня, село" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="calcStreetSuggest" role="listbox"></div></div></div>
+          <div class="full calc-hint">Можно вводить улицу, СНТ, пгт, посёлок, деревню, село — подсказки найдут и населённые пункты.</div>
           <div><label for="calcHouse">Дом</label><input id="calcHouse" type="text" placeholder="22" autocomplete="off"></div>
           <div><label for="calcBuilding">Строение</label><input id="calcBuilding" type="text" placeholder="1" autocomplete="off"></div>
         </div>
@@ -897,6 +899,11 @@
     push([c, st, h].filter(Boolean).join(', '));
     push([c, st].filter(Boolean).join(', '));
     push([c, (street || '').trim(), h, b].filter(Boolean).join(', '));
+    // населённые пункты без города: СНТ, пгт, посёлок, деревня, село
+    push([st, withB].filter(Boolean).join(', '));
+    push([st, h].filter(Boolean).join(', '));
+    push(st);
+    push(stripPrefix(street));
     out.slice().forEach(s => push(s.replace(/ё/g, 'е')));
     return out;
   }
@@ -905,8 +912,12 @@
     const street = calcStreet.value.trim();
     const house = calcHouse.value.trim();
     const building = calcBuilding.value.trim();
-    if (!city || !street) {
-      calcResult.textContent = 'Укажите город и улицу доставки.';
+    if (!city && !street) {
+      calcResult.textContent = 'Укажите город и улицу или населённый пункт.';
+      return;
+    }
+    if (!street) {
+      calcResult.textContent = 'Укажите улицу, СНТ, пгт, посёлок или деревню.';
       return;
     }
     calcBtn.disabled = true;
