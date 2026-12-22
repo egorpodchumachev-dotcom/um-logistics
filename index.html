@@ -1400,10 +1400,18 @@
   async function geocode(q) {
     const clean = q.trim().replace(/\s+/g, ' ');
     const variants = [clean];
+    const add = (v) => { v = (v || '').trim().replace(/\s+/g, ' '); if (v && variants.indexOf(v) === -1) variants.push(v); };
+    // Nominatim не находит адрес, если в строке указан микрорайон/мкр/район — пробуем без него
+    const parts = clean.split(',').map(x => x.trim()).filter(Boolean);
+    const districtPrefixes = ['микрорайон', 'мкр', 'мкр-н', 'район', 'р-н', 'жилой комплекс', 'жк', 'квартал', 'поселение', 'городской округ'];
+    const noDistrict = parts.filter(p => { const lp = p.toLowerCase(); return !districtPrefixes.some(d => lp === d || lp.startsWith(d + ' ') || lp.startsWith(d + '.')); }).join(', ');
+    if (noDistrict !== clean) add(noDistrict);
     const noRu = clean.replace(/,\s*Россия\s*$/i, '');
-    if (noRu !== clean) variants.push(noRu);
+    add(noRu);
+    if (noDistrict !== clean) add(noDistrict.replace(/,\s*Россия\s*$/i, ''));
     const yo = clean.replace(/ё/g, 'е');
-    if (yo !== clean) variants.push(yo);
+    add(yo);
+    if (noDistrict !== clean) add(noDistrict.replace(/ё/g, 'е'));
     for (let i = 0; i < variants.length; i++) {
       if (i) await sleep(1000);
       const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 9000);
