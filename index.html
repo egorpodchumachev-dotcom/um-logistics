@@ -307,7 +307,15 @@
   .footer h4 { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
   .footer a { display: block; font-size: 13px; color: #b5b5b5; margin-bottom: 8px; }
   .footer a:hover { color: #fff; }
-  .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; font-size: 10.5px; letter-spacing: .4px; color: #6f6f6f; text-transform: uppercase; flex-wrap: wrap; }
+  .footer-legal { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; padding: 24px 0 22px; border-bottom: 1px solid #282828; }
+.footer-legal p { margin-top: 0; max-width: none; font-size: 12px; line-height: 1.65; color: #8d8d8d; }
+.footer-legal h4 { margin-bottom: 10px; }
+.footer-legal strong { color: #d8d8d8; font-weight: 700; }
+.footer-legal a { display: inline; margin: 0; font-size: 12px; color: #b5b5b5; text-decoration: underline; text-underline-offset: 2px; }
+.footer-legal a:hover { color: #fff; }
+.footer-legal .sep { color: #555; margin: 0 5px; }
+@media (max-width: 700px) { .footer-legal { grid-template-columns: 1fr; gap: 18px; } }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; font-size: 10.5px; letter-spacing: .4px; color: #6f6f6f; text-transform: uppercase; flex-wrap: wrap; }
 
   @media (max-width: 1120px) {
     .nav { display: none; }
@@ -541,7 +549,7 @@
           <button type="button" data-pay="Перевод">Перевод</button>
           <button type="button" data-pay="Онлайн">Онлайн</button>
         </div>
-        <label class="consent wz-consent" for="wzConsent"><input type="checkbox" id="wzConsent"><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой</a> *</span></label>
+        <label class="consent wz-consent" for="wzConsent"><input type="checkbox" id="wzConsent"><span>Я ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">политикой обработки персональных данных</a> и даю <a href="consent.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">согласие на обработку персональных данных</a> *</span></label>
         <div class="wz-hint">Заявка сразу уйдёт менеджеру на logistics@universalmotors.ru.</div>
       </div>
 
@@ -864,7 +872,7 @@
         <div class="field"><label for="f-moto">Мотоэвакуация</label><select id="f-moto" name="Мотоэвакуация"><option value="Нет">Нет</option><option value="Да">Да</option></select></div>
         <div class="field full"><label for="f-cargo">Комментарий</label><textarea id="f-cargo" name="Комментарий" placeholder="Адреса, особенности груза, пожелания"></textarea></div>
       </div>
-      <label class="consent" for="formConsent"><input type="checkbox" id="formConsent" required><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> *</span></label>
+      <label class="consent" for="formConsent"><input type="checkbox" id="formConsent" required><span>Я ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">политикой обработки персональных данных</a> и даю <a href="consent.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">согласие на обработку персональных данных</a> *</span></label>
       <button type="submit" id="formBtn">Отправить заявку</button>
       <div class="form-status" id="formStatus" role="status"></div>
       <div class="note">Данные передаются только менеджеру отдела логистики.</div>
@@ -913,7 +921,8 @@
         <a href="#intl">Международные перевозки</a>
         <a href="#request">Оставить заявку</a>
         <a href="#faq">Частые вопросы</a>
-        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="privacy.html">Политика обработки ПДн</a>
+        <a href="consent.html">Согласие на обработку ПДн</a>
       </div>
       <div>
         <h4>Контакты</h4>
@@ -922,8 +931,19 @@
         <p style="margin-top:12px;color:#8d8d8d">Приём заявок — по звонку или на почту</p>
       </div>
     </div>
+    <div class="footer-legal">
+      <div>
+        <h4>Наши реквизиты</h4>
+        <p><strong>ООО «ПСИ-ДЕПО»</strong><br>ИНН 7715910057<span class="sep">·</span>КПП 772801001<br>ОГРН 1127746206213<br>117292, г. Москва, пр-кт Нахимовский, д. 52/27, эт. 1, комн. б, оф. 38</p>
+      </div>
+      <div>
+        <h4>Персональные данные</h4>
+        <p>152-ФЗ: <a href="privacy.html">Политика обработки персональных данных</a> и <a href="consent.html">Согласие на обработку персональных данных</a>.</p>
+        <p>Информация на сайте носит информационный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+      </div>
+    </div>
     <div class="footer-bottom">
-      <span>© 2026 Юниверсал Моторс · Отдел логистики</span>
+      <span>© 2026 ООО «ПСИ-ДЕПО» · Отдел логистики «Юниверсал Моторс»</span>
       <span>Грузоперевозки по России и ЕАЭС</span>
     </div>
   </div>
