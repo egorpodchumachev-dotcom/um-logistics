@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мотоэвакуация и доставка мототехники — Юниверсал Моторс</title>
-<meta name="description" content="Мотоэвакуация по Москве и России: забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги из салона, гаража, сервиса или транспортной компании. Свой Sprinter, погрузка водителем. Экспедирование через Деловые Линии со скидкой 15%.">
+<title>Мотоэвакуация по Москве, области и ближним регионам — Юниверсал Моторс</title>
+<meta name="description" content="Мотоэвакуация по Москве, области и ближним регионам: забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы, багги и мотобуксировщики из салона, гаража, сервиса или транспортной компании. Свой Sprinter, погрузка водителем. Экспедирование через ТК «Деловые Линии» со скидкой 15%.">
 <link rel="icon" href="assets/logo-original.png">
 <link rel="canonical" href="https://logistika.universalmotors.ru/">
 <meta name="theme-color" content="#E9001C">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Юниверсал Моторс — Логистика">
-<meta property="og:title" content="Мотоэвакуация и доставка мототехники — Юниверсал Моторс">
-<meta property="og:description" content="Мотоэвакуация по Москве и России: салон, гараж, сервис, транспортная компания → любая точка. Свой Sprinter, погрузка водителем. Деловые Линии — скидка 15% на экспедирование.">
+<meta property="og:title" content="Мотоэвакуация по Москве, области и ближним регионам — Юниверсал Моторс">
+<meta property="og:description" content="Мотоэвакуация по Москве, области и ближним регионам: салон, гараж, сервис, транспортная компания → любая точка. Свой Sprinter, погрузка водителем. ТК «Деловые Линии» — скидка 15% на экспедирование.">
 <meta property="og:url" content="https://logistika.universalmotors.ru/">
 <meta property="og:image" content="https://logistika.universalmotors.ru/assets/logo-original.png">
 <style>
@@ -53,8 +53,8 @@
   .hero { position: relative; background: #101010; color: #fff; overflow: hidden; min-height: 600px; display: flex; }
   .hero::before { content: ""; position: absolute; top: -25%; bottom: -25%; right: 6%; width: 36%; background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 26px); transform: skewX(-12deg); pointer-events: none; }
   .hero::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 10px; background: var(--red); }
-  .hero-in { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; padding-top: 78px; padding-bottom: 68px; }
-  .hero-copy { max-width: 720px; min-width: 0; }
+  .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 44px; align-items: center; width: 100%; padding-top: 72px; padding-bottom: 64px; }
+  .hero-copy { max-width: none; min-width: 0; }
   .kicker { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.9px; text-transform: uppercase; color: #d7d7d7; }
   .kicker .dot { width: 9px; height: 9px; background: var(--red); display: inline-block; }
   .hero h1 { margin-top: 22px; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: clamp(30px, 9vw, 104px); line-height: .86; letter-spacing: .4px; text-transform: uppercase; }
@@ -215,6 +215,61 @@
   .calc-result b { color: #141414; }
   .calc-result .price { color: var(--red); font-size: 18px; font-weight: 800; white-space: nowrap; }
 
+  /* HERO MOTOCALC WIZARD */
+  .wz-card { background: #fff; color: var(--ink); padding: 20px 20px 16px; border-top: 4px solid var(--red); box-shadow: 0 24px 60px rgba(0,0,0,.38); width: 100%; max-width: 440px; justify-self: end; }
+  .wz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .wz-title { font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif; font-size: 19px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
+  .wz-sub { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #5b5b5b; }
+  .wz-badge { background: var(--ink); color: #fff; padding: 4px 7px; font-size: 8.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; white-space: nowrap; }
+  .wz-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 14px 0 12px; }
+  .wz-step { border-top: 3px solid #ddd; padding-top: 5px; }
+  .wz-step b { display: block; font-size: 10px; line-height: 1; color: #aaa; }
+  .wz-step span { display: block; margin-top: 3px; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #767676; }
+  .wz-step.done { border-color: var(--ink); }
+  .wz-step.done b, .wz-step.done span { color: var(--ink); }
+  .wz-step.active { border-color: var(--red); }
+  .wz-step.active b, .wz-step.active span { color: var(--red); }
+  .wz-panel { display: none; min-height: 226px; }
+  .wz-panel.active { display: block; }
+  .wz-label { display: block; margin: 8px 0 4px; font-size: 9px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #666; }
+  .wz-input, .wz-select { width: 100%; height: 40px; padding: 0 10px; border: 1px solid #bbb; border-radius: 0; background: #fff; color: var(--ink); font-family: inherit; font-size: 13px; outline: none; }
+  .wz-input:focus, .wz-select:focus { border-color: var(--red); }
+  .wz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .wz-suggest-wrap { position: relative; }
+  .wz-suggest-wrap .addr-suggest { top: 100%; margin-top: 3px; max-height: 190px; }
+  .wz-hint { margin-top: 7px; font-size: 10px; line-height: 1.4; color: #6b6b6b; }
+  .wz-route { margin-top: 7px; font-size: 11px; font-weight: 700; color: var(--ink); min-height: 15px; }
+  .wz-route b { color: var(--red); }
+  .wz-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+  .wz-type { border: 1px solid #ccc; background: #fff; color: var(--ink); padding: 9px 4px; font-family: inherit; font-size: 9.5px; font-weight: 800; line-height: 1.15; letter-spacing: .3px; text-transform: uppercase; cursor: pointer; }
+  .wz-type:hover { border-color: var(--ink); }
+  .wz-type.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .wz-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .wz-toggle button { border: 1px solid #ccc; background: #fff; color: var(--ink); padding: 9px 8px; font-family: inherit; font-size: 10px; font-weight: 800; line-height: 1.2; text-transform: uppercase; cursor: pointer; }
+  .wz-toggle button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .wz-qty { display: inline-grid; grid-template-columns: 38px 52px 38px; align-items: stretch; border: 1px solid #bbb; }
+  .wz-qty button { border: 0; background: #f4f3f0; color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer; }
+  .wz-qty button:hover { background: var(--red); color: #fff; }
+  .wz-qty span { display: flex; align-items: center; justify-content: center; height: 38px; font-size: 14px; font-weight: 800; }
+  .wz-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .wz-qty-note { font-size: 10px; line-height: 1.35; color: #888; }
+  .wz-pricebox { background: var(--ink); color: #fff; padding: 16px 16px 14px; border-left: 5px solid var(--red); margin-top: 4px; }
+  .wz-price-label { font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #aaa; }
+  .wz-price { margin-top: 4px; font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif; font-size: 40px; line-height: 1; color: #fff; letter-spacing: .01em; }
+  .wz-price-note { margin-top: 7px; font-size: 10.5px; line-height: 1.4; color: #bdbdbd; }
+  .wz-pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+  .wz-pay button { border: 1px solid #ccc; background: #fff; color: var(--ink); padding: 8px 4px; font-family: inherit; font-size: 9.5px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+  .wz-pay button.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .wz-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+  .wz-back { border: 0; background: transparent; color: #666; font-family: inherit; font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; padding: 8px 0; }
+  .wz-back:hover { color: var(--red); }
+  .wz-back[hidden] { display: none; }
+  .wz-next { flex: 1; height: 44px; border: 0; background: var(--ink); color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; cursor: pointer; transition: background .18s; }
+  .wz-next:hover { background: var(--red); }
+  .wz-next:disabled { opacity: .55; cursor: default; }
+  .wz-status { margin-top: 7px; min-height: 14px; font-size: 10.5px; font-weight: 700; line-height: 1.35; color: var(--red); }
+  .wz-status.ok { color: #1a7f37; }
+
   /* CONTACTS */
   .contacts { padding: 78px 0 80px; }
   .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 38px; }
@@ -249,6 +304,8 @@
     .request-grid { grid-template-columns: 1fr; gap: 32px; }
     .partner-box { grid-template-columns: 160px 1fr; }
     .partner-box .btn { grid-column: 2; justify-self: start; }
+    .hero-in { grid-template-columns: 1fr; gap: 30px; padding-top: 48px; padding-bottom: 44px; }
+    .wz-card { max-width: 480px; justify-self: start; }
   }
   @media (max-width: 760px) {
     .wrap { padding: 0 18px; }
@@ -287,6 +344,11 @@
     .partner-box { grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; }
     .partner-pct { font-size: 68px; }
     .partner-box .btn { grid-column: auto; justify-self: start; }
+    .hero-in { gap: 24px; padding-top: 38px; padding-bottom: 36px; }
+    .wz-card { max-width: none; padding: 16px 14px 13px; }
+    .wz-types { grid-template-columns: repeat(2, 1fr); }
+    .wz-panel { min-height: 0; }
+    .hero-facts { gap: 12px; margin-top: 26px; }
   }
 </style>
 <style id="font-strict">
@@ -300,7 +362,7 @@
     letter-spacing: .02em;
     text-transform: uppercase;
   }
-  .hero h1 { font-size: clamp(32px, 6vw, 76px); line-height: .96; letter-spacing: .01em; }
+  .hero h1 { font-size: clamp(28px, 4.3vw, 60px); line-height: .98; letter-spacing: .01em; }
   .hero-facts b { font-size: 22px; line-height: 1.1; letter-spacing: .02em; }
   .sec-head h2, .intl h2, .request h2 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.05; letter-spacing: .02em; }
   .service .no { font-size: 20px; letter-spacing: .04em; }
@@ -346,8 +408,8 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="kicker"><span class="dot"></span> Юниверсал Моторс · Отдел логистики · с 2015 года</div>
-      <h1>Мотоэвакуация<br><span class="red">без простоев</span></h1>
-      <p class="lead">Забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области и всей России. Погрузка и крепление силами водителя.</p>
+      <h1>Мотоэвакуация<br><span class="red">по Москве, области<br>и ближним регионам</span></h1>
+      <p class="lead">Забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы, багги и мотобуксировщики откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно по Москве, области и ближним регионам. Погрузка и крепление силами водителя.</p>
       <div class="hero-actions">
         <a class="btn btn-red" href="#request">Оставить заявку</a>
         <a class="btn btn-ghost" href="#fleet">Смотреть автопарк</a>
@@ -355,8 +417,88 @@
       <div class="hero-facts">
         <div><b>Свой Sprinter</b><span>погрузка водителем · крепление в кузове</span></div>
         <div><b>Откуда угодно</b><span>салон, гараж, сервис, транспортная компания</span></div>
-        <div><b>Скидка 15%</b><span>на экспедирование через Деловые Линии</span></div>
+        <div><b>Скидка 15%</b><span>на экспедирование через ТК «Деловые Линии»</span></div>
       </div>
+    </div>
+
+    <div class="wz-card" id="motoWizard">
+      <div class="wz-head">
+        <div>
+          <div class="wz-title">Рассчитать и заказать</div>
+          <div class="wz-sub">Мотоэвакуация · Москва, область, регионы</div>
+        </div>
+        <div class="wz-badge">Тест</div>
+      </div>
+      <div class="wz-steps" id="wzSteps">
+        <div class="wz-step active" data-step="1"><b>1</b><span>Маршрут</span></div>
+        <div class="wz-step" data-step="2"><b>2</b><span>Груз</span></div>
+        <div class="wz-step" data-step="3"><b>3</b><span>Состояние</span></div>
+        <div class="wz-step" data-step="4"><b>4</b><span>Стоимость</span></div>
+      </div>
+
+      <div class="wz-panel active" data-step="1">
+        <label class="wz-label" for="wzFrom">Откуда забрать *</label>
+        <div class="wz-suggest-wrap"><input class="wz-input" id="wzFrom" type="text" placeholder="Город, улица, дом" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="wzFromSug" role="listbox"></div></div>
+        <label class="wz-label" for="wzTo">Куда везём *</label>
+        <div class="wz-suggest-wrap"><input class="wz-input" id="wzTo" type="text" placeholder="Город, улица, дом" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="wzToSug" role="listbox"></div></div>
+        <div class="wz-row">
+          <div><label class="wz-label" for="wzDate">Дата</label><input class="wz-input" id="wzDate" type="date"></div>
+          <div><label class="wz-label" for="wzTime">Время</label><input class="wz-input" id="wzTime" type="time" value="12:00"></div>
+        </div>
+        <div class="wz-hint">Километраж считаем по OpenStreetMap от внешней границы МКАД.</div>
+        <div class="wz-route" id="wzRouteInfo"></div>
+      </div>
+
+      <div class="wz-panel" data-step="2">
+        <label class="wz-label">Что забираем *</label>
+        <div class="wz-types" id="wzTypes">
+          <button type="button" class="wz-type" data-type="Мотоцикл">Мотоцикл</button>
+          <button type="button" class="wz-type" data-type="Снегоход">Снегоход</button>
+          <button type="button" class="wz-type" data-type="Квадроцикл">Квадроцикл</button>
+          <button type="button" class="wz-type" data-type="Багги">Багги</button>
+          <button type="button" class="wz-type" data-type="Снегоболотоход">Снегоболотоход</button>
+          <button type="button" class="wz-type" data-type="Мотобуксировщик">Мотобуксировщик</button>
+        </div>
+        <div class="wz-row">
+          <div><label class="wz-label" for="wzWidth">Ширина, м *</label><input class="wz-input" id="wzWidth" type="text" inputmode="decimal" placeholder="например, 1,0"></div>
+          <div><label class="wz-label" for="wzHeight">Высота, м *</label><input class="wz-input" id="wzHeight" type="text" inputmode="decimal" placeholder="например, 1,4"></div>
+        </div>
+        <div class="wz-hint">Примерные габариты техники — нужны, чтобы подобрать крепление и правильно посчитать.</div>
+      </div>
+
+      <div class="wz-panel" data-step="3">
+        <label class="wz-label">Состояние техники</label>
+        <div class="wz-toggle" id="wzCond">
+          <button type="button" data-cond="в сборе" class="active">В сборе</button>
+          <button type="button" data-cond="в заводской упаковке">В заводской упаковке</button>
+        </div>
+        <label class="wz-label">Количество, шт.</label>
+        <div class="wz-qty-row">
+          <div class="wz-qty"><button type="button" id="wzQtyMinus" aria-label="Уменьшить">−</button><span id="wzQtyVal">1</span><button type="button" id="wzQtyPlus" aria-label="Увеличить">+</button></div>
+          <div class="wz-qty-note">Сколько единиц техники везём</div>
+        </div>
+      </div>
+
+      <div class="wz-panel" data-step="4">
+        <div class="wz-pricebox">
+          <div class="wz-price-label">Итого</div>
+          <div class="wz-price" id="wzPrice">—</div>
+          <div class="wz-price-note" id="wzPriceNote">Подача по Москве и доставка включены</div>
+        </div>
+        <label class="wz-label">Как удобнее оплатить</label>
+        <div class="wz-pay" id="wzPay">
+          <button type="button" data-pay="Наличные" class="active">Наличные</button>
+          <button type="button" data-pay="Перевод">Перевод</button>
+          <button type="button" data-pay="Онлайн">Онлайн</button>
+        </div>
+        <div class="wz-hint">Точную стоимость и время подачи подтвердит менеджер.</div>
+      </div>
+
+      <div class="wz-foot">
+        <button type="button" class="wz-back" id="wzBack" hidden>Назад</button>
+        <button type="button" class="wz-next" id="wzNext">Дальше — груз</button>
+      </div>
+      <div class="wz-status" id="wzStatus"></div>
     </div>
   </div>
 </section>
@@ -368,7 +510,7 @@
         <div class="eyebrow">Услуги</div>
         <h2>Что мы делаем</h2>
       </div>
-      <p>Главное направление — мотоэвакуация и доставка мототехники по Москве и всей России. Также возим сборные и отдельные грузы, работаем с Деловыми Линиями и даём скидку 15% на экспедирование.</p>
+      <p>Главное направление — мотоэвакуация и доставка мототехники по Москве, области и ближним регионам. Также возим сборные и отдельные грузы, работаем с ТК «Деловые Линии» и даём скидку 15% на экспедирование.</p>
     </div>
     <div class="services">
       <article class="service">
@@ -392,8 +534,8 @@
       <article class="service">
         <div class="no">4</div>
         <h3>Экспедирование грузов</h3>
-        <p>Отправка через Деловые Линии со скидкой 15% от их тарифа — мы партнёры компании. Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку.</p>
-        <div class="meta">−15% · Деловые Линии</div>
+        <p>Отправка через ТК «Деловые Линии» со скидкой 15% от их тарифа — мы являемся партнёром компании. Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку.</p>
+        <div class="meta">−15% · ТК «Деловые Линии»</div>
       </article>
       <article class="service">
         <div class="no">5</div>
@@ -410,7 +552,7 @@
       <article class="service wide">
         <div class="no">7</div>
         <h3>Мотоэвакуация и доставка мототехники</h3>
-        <p>Забираем мототехнику откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области и всей России. Перевозим мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги. Погрузка и выгрузка силами водителя, надёжное крепление в кузове.</p>
+        <p>Забираем мототехнику откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области, ближним регионам и всей России. Перевозим мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы, багги и мотобуксировщики. Погрузка и выгрузка силами водителя, надёжное крепление в кузове.</p>
         <div class="meta">главное направление · салон · гараж · ТК → куда угодно</div>
       </article>
     </div>
@@ -422,9 +564,9 @@
     <div class="partner-box">
       <div class="partner-pct">−15%<small>скидка</small></div>
       <div class="partner-copy">
-        <div class="eyebrow">Партнёрство с Деловыми Линиями</div>
-        <h3>Экспедирование через Деловые Линии — на 15% дешевле</h3>
-        <p>Мы партнёры Деловых Линий и даём скидку 15% от цены, которую предлагают Деловые Линии. Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку — вам останется получить груз в пункте выдачи.</p>
+        <div class="eyebrow">Партнёрство с ТК «Деловые Линии»</div>
+        <h3>Экспедирование через ТК «Деловые Линии» — на 15% дешевле</h3>
+        <p>Мы являемся партнёром ТК «Деловые Линии» и даём скидку 15% от цены, которую предлагает ТК «Деловые Линии». Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку — вам останется получить груз в пункте выдачи.</p>
       </div>
       <a class="btn btn-red" href="#request">Оставить заявку</a>
     </div>
@@ -620,8 +762,8 @@
         <p>Работаем с НДС и без НДС. Для постоянных клиентов возможна отсрочка платежа до 30 дней. Подробные условия фиксируем в заявке и договоре.</p>
       </details>
       <details>
-        <summary>Есть ли скидка на отправку через Деловые Линии?</summary>
-        <p>Да, мы партнёры Деловых Линий и даём скидку 15% от цены, которую предлагают Деловые Линии. Берём на себя забор груза, документы, доставку на терминал и контроль отправки.</p>
+        <summary>Есть ли скидка на отправку через ТК «Деловые Линии»?</summary>
+        <p>Да, мы являемся партнёром ТК «Деловые Линии» и даём скидку 15% от цены, которую предлагает ТК «Деловые Линии». Берём на себя забор груза, документы, доставку на терминал и контроль отправки.</p>
       </details>
     </div>
   </div>
@@ -1153,6 +1295,296 @@
       formBtn.textContent = btnText;
     }
   });
+</script>
+<script>
+(function(){
+  const card = document.getElementById('motoWizard');
+  if (!card) return;
+  const panels = Array.from(card.querySelectorAll('.wz-panel'));
+  const stepsEls = Array.from(card.querySelectorAll('.wz-step'));
+  const nextBtn = document.getElementById('wzNext');
+  const backBtn = document.getElementById('wzBack');
+  const statusEl = document.getElementById('wzStatus');
+  const fromInput = document.getElementById('wzFrom');
+  const toInput = document.getElementById('wzTo');
+  const dateInput = document.getElementById('wzDate');
+  const timeInput = document.getElementById('wzTime');
+  const widthInput = document.getElementById('wzWidth');
+  const heightInput = document.getElementById('wzHeight');
+  const routeInfo = document.getElementById('wzRouteInfo');
+  const priceEl = document.getElementById('wzPrice');
+  const priceNote = document.getElementById('wzPriceNote');
+  const qtyVal = document.getElementById('wzQtyVal');
+  const today = new Date();
+  const ymd = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  dateInput.min = ymd;
+  if (!dateInput.value) dateInput.value = ymd;
+  let step = 1;
+  const state = { type: '', cond: 'в сборе', qty: 1, pay: 'Наличные', from: '', to: '', a: null, b: null, routeKm: null, outside: false, mkadKm: null, width: 0, height: 0, oversized: false, price: null };
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  function setStatus(msg, ok) { statusEl.textContent = msg || ''; statusEl.classList.toggle('ok', !!ok); }
+  function parseNum(v) { return parseFloat(String(v || '').replace(',', '.').replace(/[^\d.]/g, '')); }
+  function fmtKm(km) { return (Math.round(km * 10) / 10).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function fmtNum(n) { return String(n).replace('.', ','); }
+  function fmtRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+
+  function attachWzSuggest(input, box) {
+    let timer = null, items = [], active = -1, seq = 0;
+    const close = () => { box.classList.remove('open'); box.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); items = []; active = -1; };
+    const select = (it) => { input.value = it.full; input.classList.remove('invalid'); close(); setStatus(''); };
+    const draw = () => {
+      box.innerHTML = items.map((it, i) =>
+        '<div class="addr-item' + (i === active ? ' active' : '') + '" role="option" data-i="' + i + '">'
+        + '<span class="t">' + escapeHtml(it.title) + '</span>'
+        + '<span class="s">' + escapeHtml(it.sub) + '</span></div>').join('');
+      box.classList.toggle('open', items.length > 0);
+      input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    };
+    const fetchSug = async (q) => {
+      const my = ++seq;
+      try {
+        const res = await fetch('https://suggest-maps.yandex.ru/suggest-geo?part=' + encodeURIComponent(q) + '&v=9&lang=ru_RU&results=5');
+        if (!res.ok) throw new Error('suggest');
+        const text = await res.text();
+        const a = text.indexOf('('), b = text.lastIndexOf(')');
+        const data = JSON.parse(text.slice(a + 1, b));
+        if (my !== seq) return;
+        items = (data.results || []).filter(r => r && r.title && r.title.text && !(r.tags && r.tags.indexOf('country') !== -1)).slice(0, 5).map(r => {
+          const title = r.title.text, sub = (r.subtitle && r.subtitle.text) || '';
+          return { title, sub, full: title + (sub ? ', ' + sub : '') };
+        });
+        active = -1;
+        if (document.activeElement === input && input.value.trim().length >= 3) draw(); else close();
+      } catch (err) { if (my === seq) close(); }
+    };
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      state.routeKm = null; state.b = null; state.mkadKm = null; routeInfo.textContent = '';
+      const q = input.value.trim();
+      if (q.length < 3) { close(); return; }
+      timer = setTimeout(() => fetchSug(q), 260);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; draw(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); select(items[active]); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    input.addEventListener('focus', () => { if (items.length) draw(); });
+    input.addEventListener('blur', () => setTimeout(close, 150));
+    box.addEventListener('mousedown', (e) => {
+      const el = e.target.closest('.addr-item'); if (!el) return;
+      e.preventDefault(); const it = items[+el.dataset.i]; if (it) select(it);
+    });
+  }
+  attachWzSuggest(fromInput, document.getElementById('wzFromSug'));
+  attachWzSuggest(toInput, document.getElementById('wzToSug'));
+
+  card.querySelectorAll('#wzTypes .wz-type').forEach(btn => btn.addEventListener('click', () => {
+    card.querySelectorAll('#wzTypes .wz-type').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active'); state.type = btn.dataset.type; setStatus('');
+  }));
+  card.querySelectorAll('#wzCond button').forEach(btn => btn.addEventListener('click', () => {
+    card.querySelectorAll('#wzCond button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active'); state.cond = btn.dataset.cond; setStatus('');
+  }));
+  card.querySelectorAll('#wzPay button').forEach(btn => btn.addEventListener('click', () => {
+    card.querySelectorAll('#wzPay button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active'); state.pay = btn.dataset.pay;
+  }));
+  document.getElementById('wzQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); qtyVal.textContent = state.qty; });
+  document.getElementById('wzQtyPlus').addEventListener('click', () => { state.qty = Math.min(9, state.qty + 1); qtyVal.textContent = state.qty; });
+  [widthInput, heightInput, dateInput, timeInput].forEach(el => el.addEventListener('input', () => setStatus('')));
+
+  async function geocode(q) {
+    const clean = q.trim().replace(/\s+/g, ' ');
+    const variants = [clean];
+    const noRu = clean.replace(/,\s*Россия\s*$/i, '');
+    if (noRu !== clean) variants.push(noRu);
+    const yo = clean.replace(/ё/g, 'е');
+    if (yo !== clean) variants.push(yo);
+    for (let i = 0; i < variants.length; i++) {
+      if (i) await sleep(1000);
+      const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 9000);
+      try {
+        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(variants[i]);
+        const r = await fetch(url, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+        if (r.ok) { const j = await r.json(); if (j && j.length) return { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon) }; }
+      } catch (e) {} finally { clearTimeout(tm); }
+    }
+    return null;
+  }
+  async function osrmRouteKm(a, b) {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const url = 'https://router.project-osrm.org/route/v1/driving/' + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=false';
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error('osrm');
+      const j = await r.json();
+      if (!j.routes || !j.routes[0] || typeof j.routes[0].distance !== 'number') throw new Error('osrm');
+      return j.routes[0].distance / 1000;
+    } finally { clearTimeout(tm); }
+  }
+  function insideMkad(lon, lat) {
+    const pts = window.MKAD_POINTS || [];
+    if (!pts.length) return false;
+    const cx = 37.62, cy = 55.75, k = Math.cos(cy * Math.PI / 180);
+    const tb = Math.atan2(lat - cy, (lon - cx) * k);
+    const vals = pts.map(p => [Math.atan2(p[1] - cy, (p[0] - cx) * k), Math.hypot((p[0] - cx) * k, p[1] - cy)]).sort((x, y) => x[0] - y[0]);
+    const bs = vals.map(v => v[0]);
+    let i = 0; while (i < bs.length && bs[i] < tb) i++;
+    const v1 = vals[i % vals.length], v2 = vals[(i - 1 + vals.length) % vals.length];
+    const diff = (x, y) => (x - y + Math.PI) % (2 * Math.PI) - Math.PI;
+    const span = diff(v2[0], v1[0]);
+    let t = Math.abs(span) > 1e-9 ? diff(tb, v1[0]) / span : 0;
+    t = Math.max(0, Math.min(1, t));
+    const rb = v1[1] + (v2[1] - v1[1]) * t;
+    const tr = Math.hypot((lon - cx) * k, lat - cy);
+    return tr <= rb + 0.002;
+  }
+  function wzMkadCandidates(lon, lat, count) {
+    const pts = window.MKAD_POINTS || [];
+    const k = Math.cos(lat * Math.PI / 180);
+    const scored = pts.map(p => ({ p, d: ((p[0] - lon) * k) ** 2 + (p[1] - lat) ** 2 })).sort((a, b) => a.d - b.d);
+    return scored.slice(0, count || 6).map(x => x.p);
+  }
+  function wzMkadExits() {
+    const list = (window.MKAD_EXITS || []).slice();
+    list.push([37.843217, 55.774448], [37.732907, 55.879035]);
+    return list;
+  }
+  async function mkadKmTo(lat, lon) {
+    const cands = wzMkadCandidates(lon, lat, 16).concat(wzMkadExits());
+    if (!cands.length) throw new Error('no mkad');
+    const chunks = [];
+    for (let i = 0; i < cands.length; i += 50) chunks.push(cands.slice(i, i + 50));
+    const tables = await Promise.all(chunks.map(ch => {
+      const coords = ch.map(p => p[0] + ',' + p[1]).concat([lon + ',' + lat]).join(';');
+      return fetch('https://router.project-osrm.org/table/v1/driving/' + coords + '?annotations=distance').then(r => r.ok ? r.json() : null).catch(() => null);
+    }));
+    const ranked = [];
+    tables.forEach((tbl, ci) => {
+      if (!tbl || !tbl.distances) return;
+      const ch = chunks[ci];
+      tbl.distances.forEach((row, idx) => {
+        const d = row[row.length - 1];
+        if (typeof d === 'number' && idx < ch.length) ranked.push({ d, p: ch[idx] });
+      });
+    });
+    ranked.sort((a, b) => a.d - b.d);
+    const top = ranked.length ? ranked.slice(0, 8).map(x => x.p) : wzMkadCandidates(lon, lat, 8);
+    let bestKm = Infinity;
+    try {
+      const body = { sources: top.map(p => ({ lat: p[1], lon: p[0] })), targets: [{ lat, lon }], costing: 'auto', costing_options: { auto: { use_tolls: 0 } }, units: 'kilometers' };
+      const r = await fetch('https://valhalla1.openstreetmap.de/sources_to_targets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.ok) {
+        const data = await r.json();
+        for (const row of (data.sources_to_targets || [])) for (const cell of row) if (cell && typeof cell.distance === 'number' && cell.distance < bestKm) bestKm = cell.distance;
+      }
+    } catch (e) {}
+    if (!isFinite(bestKm) && ranked.length) bestKm = ranked[0].d / 1000;
+    if (!isFinite(bestKm)) throw new Error('route');
+    return bestKm;
+  }
+
+  function render() {
+    panels.forEach(p => p.classList.toggle('active', +p.dataset.step === step));
+    stepsEls.forEach(s => { const n = +s.dataset.step; s.classList.toggle('active', n === step); s.classList.toggle('done', n < step); });
+    backBtn.hidden = step === 1;
+    if (step === 1) nextBtn.textContent = 'Дальше — груз';
+    else if (step === 2) nextBtn.textContent = 'Дальше — состояние';
+    else if (step === 3) nextBtn.textContent = 'Показать стоимость';
+    else nextBtn.textContent = state.price ? ('Оставить заявку за ' + fmtRub(state.price)) : 'Показать стоимость';
+  }
+
+  async function step1Next() {
+    setStatus('');
+    const from = fromInput.value.trim(), to = toInput.value.trim();
+    if (!from) { fromInput.classList.add('invalid'); fromInput.focus(); setStatus('Укажите адрес, откуда забрать технику.'); return; }
+    if (!to) { toInput.classList.add('invalid'); toInput.focus(); setStatus('Укажите адрес, куда везём.'); return; }
+    if (!dateInput.value || !timeInput.value) { setStatus('Выберите дату и время.'); return; }
+    fromInput.classList.remove('invalid'); toInput.classList.remove('invalid');
+    nextBtn.disabled = true; nextBtn.textContent = 'Считаем маршрут…';
+    try {
+      const a = await geocode(from);
+      if (!a) throw new Error('Не нашли адрес отправления. Уточните город, улицу и дом или выберите вариант из подсказок.');
+      const b = await geocode(to);
+      if (!b) throw new Error('Не нашли адрес доставки. Уточните город, улицу и дом или выберите вариант из подсказок.');
+      let km = null;
+      try { km = await osrmRouteKm(a, b); } catch (e) {}
+      state.from = from; state.to = to; state.a = a; state.b = b; state.routeKm = km; state.outside = !insideMkad(b.lon, b.lat); state.mkadKm = null;
+      routeInfo.innerHTML = (km !== null ? 'Маршрут: <b>' + fmtKm(km) + ' км</b> по OSM' : 'Маршрут рассчитает менеджер') + (state.outside ? ' · доставка за МКАД' : ' · в пределах МКАД');
+      step = 2; render();
+    } catch (err) {
+      setStatus(err.message || 'Не удалось построить маршрут. Проверьте адреса или позвоните менеджеру.');
+    } finally {
+      nextBtn.disabled = false;
+      if (step !== 4) render(); else render();
+    }
+  }
+  function step2Next() {
+    setStatus('');
+    if (!state.type) { setStatus('Выберите, что забираем: мотоцикл, снегоход, квадроцикл и т.д.'); return; }
+    const w = parseNum(widthInput.value), h = parseNum(heightInput.value);
+    if (!(w > 0) || !(h > 0)) { setStatus('Укажите примерную ширину и высоту в метрах — например, 1,0 и 1,4.'); return; }
+    state.width = w; state.height = h;
+    step = 3; render();
+  }
+  async function step3Next() {
+    setStatus('');
+    nextBtn.disabled = true; nextBtn.textContent = 'Считаем стоимость…';
+    try {
+      if (state.outside && state.mkadKm === null) state.mkadKm = await mkadKmTo(state.b.lat, state.b.lon);
+      state.oversized = state.height > 1.8 || state.width > 1.4;
+      const base = state.oversized ? 10000 : 5000;
+      const rate = state.oversized ? 110 : 100;
+      let total = base;
+      if (state.outside) total = base + Math.round(rate * state.mkadKm);
+      state.price = Math.round(total);
+      priceEl.textContent = fmtRub(state.price);
+      priceNote.textContent = state.outside ? 'Подача по Москве и доставка за МКАД включены. Точную стоимость подтвердит менеджер.' : 'Подача и доставка в пределах МКАД включены. Точную стоимость подтвердит менеджер.';
+      step = 4; render();
+    } catch (err) {
+      setStatus('Не удалось рассчитать расстояние от МКАД. Попробуйте ещё раз или позвоните менеджеру.');
+    } finally {
+      nextBtn.disabled = false; render();
+    }
+  }
+  function prefillRequest() {
+    const dt = dateInput.value ? dateInput.value.split('-').reverse().join('.') : '';
+    const tm = timeInput.value || '';
+    document.getElementById('f-from').value = state.from;
+    document.getElementById('f-to').value = state.to;
+    document.getElementById('f-vehicle').value = 'Sprinter — до 1 т';
+    document.getElementById('f-cargoType').value = 'Мототехника';
+    document.getElementById('f-moto').value = 'Да';
+    document.getElementById('f-date').value = dateInput.value;
+    const hour = parseInt((tm.split(':')[0] || '12'), 10);
+    document.getElementById('f-time').value = hour < 12 ? 'Утро 9:00–12:00' : (hour < 17 ? 'День 12:00–17:00' : 'Вечер 17:00–20:00');
+    const summary = 'Расчёт с калькулятора: ' + state.type + ', ' + state.qty + ' шт., ' + state.cond
+      + '; ширина ' + fmtNum(state.width) + ' м, высота ' + fmtNum(state.height) + ' м'
+      + '; дата ' + dt + ' ' + tm
+      + '; маршрут ' + (state.routeKm !== null ? fmtKm(state.routeKm) + ' км' : '—')
+      + '; ' + (state.outside ? 'за МКАД ' + fmtKm(state.mkadKm) + ' км' : 'в пределах МКАД')
+      + '; итого ' + fmtRub(state.price) + '; оплата: ' + state.pay
+      + (state.oversized ? '; крупногабарит (>1,8 м высота или >1,4 м ширина)' : '');
+    document.getElementById('f-cargo').value = summary;
+    setStatus('Заявка перенесена в форму ниже — укажите имя и телефон.', true);
+    document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { try { document.getElementById('f-name').focus({ preventScroll: true }); } catch (e) {} }, 650);
+  }
+  nextBtn.addEventListener('click', async () => {
+    if (step === 1) await step1Next();
+    else if (step === 2) step2Next();
+    else if (step === 3) await step3Next();
+    else prefillRequest();
+  });
+  backBtn.addEventListener('click', () => {
+    if (step > 1) { step--; setStatus(''); render(); }
+  });
+  render();
+})();
 </script>
 </body>
 </html>
