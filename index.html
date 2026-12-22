@@ -1388,7 +1388,12 @@
         if (my !== seq) return;
         items = (data.results || []).filter(r => r && r.title && r.title.text && !(r.tags && r.tags.indexOf('country') !== -1)).slice(0, 5).map(r => {
           const title = r.title.text, sub = (r.subtitle && r.subtitle.text) || '';
-          const full = (r.text && r.text.trim()) || (title + (sub ? ', ' + sub : ''));
+          let full = (r.text && r.text.trim()) || (title + (sub ? ', ' + sub : ''));
+          // для организаций (ТЦ, салоны и т.п.) Яндекс отдаёт в text только название — берём адрес из subtitle
+          if (r.type === 'business' && sub) {
+            const addr = sub.split(' · ').slice(1).join(' · ').trim() || sub;
+            if (addr) full = addr;
+          }
           return { title, sub, full };
         });
         active = -1;
