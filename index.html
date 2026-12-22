@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС</title>
-<meta name="description" content="Отдел логистики «Юниверсал Моторс»: грузоперевозки по Москве, регионам России и ЕАЭС, аренда авто с водителем, мотоэвакуация и доставка мототехники по России. Свой автопарк: Sprinter, Atego, ISUZU, MAN.">
+<title>Мотоэвакуация и доставка мототехники — Юниверсал Моторс</title>
+<meta name="description" content="Мотоэвакуация по Москве и России: забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги из салона, гаража, сервиса или транспортной компании. Свой Sprinter, погрузка водителем. Экспедирование через Деловые Линии со скидкой 15%.">
 <link rel="icon" href="assets/logo-original.png">
 <link rel="canonical" href="https://logistika.universalmotors.ru/">
 <meta name="theme-color" content="#E9001C">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Юниверсал Моторс — Логистика">
-<meta property="og:title" content="Грузоперевозки Юниверсал Моторс — Москва, регионы, ЕАЭС">
-<meta property="og:description" content="Грузоперевозки по Москве, России и ЕАЭС, аренда автомобилей с водителем, мотоэвакуация и доставка мототехники в любую точку России.">
+<meta property="og:title" content="Мотоэвакуация и доставка мототехники — Юниверсал Моторс">
+<meta property="og:description" content="Мотоэвакуация по Москве и России: салон, гараж, сервис, транспортная компания → любая точка. Свой Sprinter, погрузка водителем. Деловые Линии — скидка 15% на экспедирование.">
 <meta property="og:url" content="https://logistika.universalmotors.ru/">
 <meta property="og:image" content="https://logistika.universalmotors.ru/assets/logo-original.png">
 <style>
@@ -90,6 +90,16 @@
   .service.wide h3 { margin-top: 0; }
   .service.wide p { margin-top: 8px; max-width: 900px; }
   .service.wide .meta { margin-top: 10px; }
+
+  /* PARTNER DISCOUNT */
+  .partner { padding: 0 0 88px; }
+  .partner-box { display: grid; grid-template-columns: 190px 1fr auto; gap: 32px; align-items: center; background: var(--ink); color: #fff; padding: 32px 36px; border-left: 10px solid var(--red); }
+  .partner-pct { font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 92px; line-height: .85; color: var(--red); letter-spacing: .5px; }
+  .partner-pct small { display: block; margin-top: 8px; font-family: 'Mont', Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+  .partner-copy .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+  .partner-copy h3 { font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; }
+  .partner-copy p { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: #cfcfcf; max-width: 690px; }
+  .partner-box .btn { white-space: nowrap; }
 
   /* PRINCIPLES */
   .principles { background: var(--dark); color: #fff; padding: 54px 0; }
@@ -237,6 +247,8 @@
     .intl-grid { grid-template-columns: 1fr; gap: 28px; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .request-grid { grid-template-columns: 1fr; gap: 32px; }
+    .partner-box { grid-template-columns: 160px 1fr; }
+    .partner-box .btn { grid-column: 2; justify-self: start; }
   }
   @media (max-width: 760px) {
     .wrap { padding: 0 18px; }
@@ -271,6 +283,10 @@
     .contacts-grid { grid-template-columns: 1fr; gap: 28px; }
     .footer-top { grid-template-columns: 1fr; gap: 28px; }
     .intl-list { grid-template-columns: 1fr; }
+    .partner { padding: 0 0 60px; }
+    .partner-box { grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; }
+    .partner-pct { font-size: 68px; }
+    .partner-box .btn { grid-column: auto; justify-self: start; }
   }
 </style>
 <style id="font-strict">
@@ -330,16 +346,16 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="kicker"><span class="dot"></span> Юниверсал Моторс · Отдел логистики · с 2015 года</div>
-      <h1>Грузоперевозки<br><span class="red">без простоев</span></h1>
-      <p class="lead">Экспресс-доставка по Москве и области, перевозки по регионам России и международные рейсы по ЕАЭС. Свой автопарк: Sprinter, Atego, ISUZU, MAN — подбираем машину под груз.</p>
+      <h1>Мотоэвакуация<br><span class="red">без простоев</span></h1>
+      <p class="lead">Забираем мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области и всей России. Погрузка и крепление силами водителя.</p>
       <div class="hero-actions">
         <a class="btn btn-red" href="#request">Оставить заявку</a>
         <a class="btn btn-ghost" href="#fleet">Смотреть автопарк</a>
       </div>
       <div class="hero-facts">
-        <div><b>Свой автопарк</b><span>гидроборты до 1 т, техника разного класса</span></div>
-        <div><b>Москва и регионы</b><span>Тула, Владимир, Тверь, Калуга, Рязань и др.</span></div>
-        <div><b>Россия · ЕАЭС</b><span>международные перевозки и экспедирование</span></div>
+        <div><b>Свой Sprinter</b><span>погрузка водителем · крепление в кузове</span></div>
+        <div><b>Откуда угодно</b><span>салон, гараж, сервис, транспортная компания</span></div>
+        <div><b>Скидка 15%</b><span>на экспедирование через Деловые Линии</span></div>
       </div>
     </div>
   </div>
@@ -352,7 +368,7 @@
         <div class="eyebrow">Услуги</div>
         <h2>Что мы делаем</h2>
       </div>
-      <p>От экспресс-доставки по городу до международных рейсов, мотоэвакуации и доставки мототехники по России. Принимаем заявки по звонку или на почту, считаем стоимость под ваш маршрут.</p>
+      <p>Главное направление — мотоэвакуация и доставка мототехники по Москве и всей России. Также возим сборные и отдельные грузы, работаем с Деловыми Линиями и даём скидку 15% на экспедирование.</p>
     </div>
     <div class="services">
       <article class="service">
@@ -376,8 +392,8 @@
       <article class="service">
         <div class="no">4</div>
         <h3>Экспедирование грузов</h3>
-        <p>Сопровождение в транспортных компаниях, контроль погрузки, оформление и передача документов.</p>
-        <div class="meta">под ключ</div>
+        <p>Отправка через Деловые Линии со скидкой 15% от их тарифа — мы партнёры компании. Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку.</p>
+        <div class="meta">−15% · Деловые Линии</div>
       </article>
       <article class="service">
         <div class="no">5</div>
@@ -394,9 +410,23 @@
       <article class="service wide">
         <div class="no">7</div>
         <h3>Мотоэвакуация и доставка мототехники</h3>
-        <p>Эвакуация и перевозка мотоциклов, скутеров, квадроциклов и другой мототехники: погрузка и выгрузка силами водителя, надёжное крепление в кузове и доставка в любую точку России — от двери до двери.</p>
-        <div class="meta">погрузка силами водителя · по всей России</div>
+        <p>Забираем мототехнику откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области и всей России. Перевозим мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги. Погрузка и выгрузка силами водителя, надёжное крепление в кузове.</p>
+        <div class="meta">главное направление · салон · гараж · ТК → куда угодно</div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="partner" id="partner">
+  <div class="wrap">
+    <div class="partner-box">
+      <div class="partner-pct">−15%<small>скидка</small></div>
+      <div class="partner-copy">
+        <div class="eyebrow">Партнёрство с Деловыми Линиями</div>
+        <h3>Экспедирование через Деловые Линии — на 15% дешевле</h3>
+        <p>Мы партнёры Деловых Линий и даём скидку 15% от цены, которую предлагают Деловые Линии. Заберём груз, оформим документы, доставим на терминал и проконтролируем отправку — вам останется получить груз в пункте выдачи.</p>
+      </div>
+      <a class="btn btn-red" href="#request">Оставить заявку</a>
     </div>
   </div>
 </section>
@@ -562,6 +592,10 @@
     </div>
     <div class="faq-list">
       <details open>
+        <summary>Что вы перевозите и откуда забираете мототехнику?</summary>
+        <p>Мотоциклы, снегоходы, квадроциклы, снегоболотоходы, трициклы и багги. Забираем откуда угодно — из салона, гаража, сервиса или транспортной компании — и доставляем куда угодно: по Москве, области и всей России. Погрузка и крепление силами водителя.</p>
+      </details>
+      <details>
         <summary>Как быстро рассчитаете стоимость перевозки?</summary>
         <p>После получения маршрута, параметров груза и даты погрузки менеджер свяжется с вами и назовёт стоимость и срок. Для срочных заявок лучше позвонить по телефону +7 (495) 068-10-05.</p>
       </details>
@@ -584,6 +618,10 @@
       <details>
         <summary>Как можно оплатить?</summary>
         <p>Работаем с НДС и без НДС. Для постоянных клиентов возможна отсрочка платежа до 30 дней. Подробные условия фиксируем в заявке и договоре.</p>
+      </details>
+      <details>
+        <summary>Есть ли скидка на отправку через Деловые Линии?</summary>
+        <p>Да, мы партнёры Деловых Линий и даём скидку 15% от цены, которую предлагают Деловые Линии. Берём на себя забор груза, документы, доставку на терминал и контроль отправки.</p>
       </details>
     </div>
   </div>
