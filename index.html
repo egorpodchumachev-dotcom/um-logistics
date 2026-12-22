@@ -386,6 +386,31 @@
   .request .rcall { font-size: 28px; line-height: 1.05; letter-spacing: .02em; }
   .form-card h3 { font-size: 23px; line-height: 1.12; letter-spacing: .03em; }
 </style>
+
+<style id="submit-fx-css">
+  .submit-fx { position: fixed; inset: 0; z-index: 99999; pointer-events: none; overflow: hidden; }
+  .fx-ghost { position: fixed; margin: 0 !important; max-width: none !important; transform-origin: center bottom; animation: fxFold .62s cubic-bezier(.5,.05,.75,.35) forwards; box-shadow: 0 30px 80px rgba(0,0,0,.35); pointer-events: none; }
+  .fx-ghost::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(233,0,28,.38); opacity: 0; animation: fxCrease .62s ease-in-out forwards; pointer-events: none; }
+  .fx-bike { position: fixed; width: 240px; height: 130px; opacity: 0; transform-origin: center bottom; animation: fxRide 1.35s cubic-bezier(.22,.65,.3,1) .46s forwards; filter: drop-shadow(0 14px 16px rgba(0,0,0,.22)); will-change: transform, opacity; }
+  .fx-bike svg { width: 100%; height: 100%; display: block; transform: scaleX(-1); }
+  .fx-bike::before { content: ""; position: absolute; left: 96%; right: auto; top: 56%; width: 90px; height: 5px; background: repeating-linear-gradient(90deg, rgba(233,0,28,.6) 0 16px, transparent 16px 28px); opacity: 0; animation: fxSpeed .28s linear infinite; }
+  @keyframes fxFold {
+    0% { transform: perspective(1400px) rotateX(0deg) scale(1); opacity: 1; filter: brightness(1); }
+    35% { transform: perspective(1400px) rotateX(-26deg) scale(.95,.88) translateY(-8px); opacity: 1; filter: brightness(1.05); }
+    70% { transform: perspective(1400px) rotateX(-68deg) scale(.58,.42) translateY(8px) translateX(-24px); opacity: .9; }
+    100% { transform: perspective(1400px) rotateX(-92deg) scale(.18,.10) translateY(16px) translateX(-54px); opacity: 0; }
+  }
+  @keyframes fxCrease { 0%,100% { opacity: 0; } 35%,65% { opacity: 1; } }
+  @keyframes fxRide {
+    0% { opacity: 0; transform: translateX(0) scale(.35) rotate(-8deg); }
+    14% { opacity: 1; transform: translateX(0) scale(1.08) rotate(0deg); }
+    24% { opacity: 1; transform: translateX(-8px) scale(1) rotate(-1deg); }
+    82% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(var(--ride, -100vw)) scale(.96) rotate(-2deg); }
+  }
+  @keyframes fxSpeed { 0% { opacity: 0; transform: translateX(0); } 30% { opacity: .8; } 100% { opacity: 0; transform: translateX(-26px); } }
+  @media (max-width: 700px), (prefers-reduced-motion: reduce) { .submit-fx { display: none; } }
+</style>
 </head>
 <body>
 
@@ -1297,6 +1322,7 @@
     const btnText = formBtn.textContent;
     formBtn.textContent = 'Отправляем…';
     status.textContent = 'Отправляем заявку…';
+    playSubmitAnimation(form);
     try {
       await postForm(payload);
       status.className = 'form-status ok';
@@ -1669,6 +1695,7 @@
       botcheck: false
     };
     nextBtn.disabled = true; nextBtn.textContent = 'Отправляем…';
+    playSubmitAnimation(card);
     try {
       await postForm(payload);
       state.sent = true;
@@ -1712,6 +1739,59 @@
     s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goStep(n); } });
   });
   render();
+})();
+</script>
+
+<script>
+(function(){
+  const BIKE_SVG = '<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<g stroke="#fff" stroke-width="3" stroke-linejoin="round">'
+    + '<circle cx="46" cy="104" r="25" fill="#111" stroke-width="5"/><circle cx="212" cy="104" r="25" fill="#111" stroke-width="5"/>'
+    + '<circle cx="46" cy="104" r="9" fill="#E9001C" stroke-width="2"/><circle cx="212" cy="104" r="9" fill="#E9001C" stroke-width="2"/>'
+    + '<polygon points="14,88 44,66 68,74 40,96" fill="#B80016"/>'
+    + '<polygon points="40,72 76,48 98,60 66,82" fill="#E9001C"/>'
+    + '<polygon points="62,52 104,46 116,58 72,64" fill="#111"/>'
+    + '<polygon points="104,48 136,30 170,42 162,64 112,66" fill="#E9001C"/>'
+    + '<polygon points="136,30 170,42 156,52 122,42" fill="#FF4D5E"/>'
+    + '<polygon points="112,66 162,64 152,96 118,96" fill="#1b1b1b"/>'
+    + '<polygon points="132,66 162,64 152,96 138,96" fill="#E9001C"/>'
+    + '<polygon points="170,42 190,44 218,88 206,94 180,56" fill="#111"/>'
+    + '<polygon points="164,34 188,28 194,36 172,44" fill="#111"/>'
+    + '<polygon points="188,28 200,20 206,26 194,36" fill="#E9001C"/>'
+    + '<polygon points="72,86 112,84 118,96 78,98" fill="#111"/>'
+    + '<polygon points="176,48 196,52 190,64 172,58" fill="#fff"/>'
+    + '</g></svg>';
+  window.playSubmitAnimation = function(card) {
+    return new Promise((resolve) => {
+      try {
+        if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth <= 700) { resolve(); return; }
+        document.querySelectorAll('.submit-fx').forEach(n => n.remove());
+        const rect = card.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 40) { resolve(); return; }
+        const fx = document.createElement('div'); fx.className = 'submit-fx';
+        const ghost = card.cloneNode(true);
+        const origFields = card.querySelectorAll('input,textarea,select');
+        const cloneFields = ghost.querySelectorAll('input,textarea,select');
+        cloneFields.forEach((el, i) => { const o = origFields[i]; if (!o) return; if (el.type === 'checkbox' || el.type === 'radio') el.checked = o.checked; else el.value = o.value; });
+        ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        ghost.classList.add('fx-ghost'); ghost.removeAttribute('id');
+        ghost.style.left = rect.left + 'px'; ghost.style.top = rect.top + 'px'; ghost.style.width = rect.width + 'px'; ghost.style.height = rect.height + 'px';
+        const prevVisibility = card.style.visibility;
+        card.style.visibility = 'hidden';
+        const bike = document.createElement('div'); bike.className = 'fx-bike'; bike.innerHTML = BIKE_SVG;
+        const startLeft = Math.max(10, Math.min(window.innerWidth - 250, rect.left + rect.width / 2 - 120));
+        const startTop = Math.max(10, Math.min(window.innerHeight - 140, rect.top + rect.height / 2 - 65));
+        bike.style.left = startLeft + 'px'; bike.style.top = startTop + 'px';
+        bike.style.setProperty('--ride', '-' + (startLeft + 290) + 'px');
+        fx.appendChild(ghost); fx.appendChild(bike); document.body.appendChild(fx);
+        setTimeout(() => {
+          try { fx.remove(); } catch (e) {}
+          card.style.visibility = prevVisibility || '';
+          resolve();
+        }, 2050);
+      } catch (e) { resolve(); }
+    });
+  };
 })();
 </script>
 </body>
