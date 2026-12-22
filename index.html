@@ -806,10 +806,9 @@
         <div class="calc-result" id="calcResult">Укажите адрес доставки — покажем расстояние от МКАД и стоимость.</div>
       </div>
     </div>
-    <form class="form-card" id="calcForm" action="https://api.web3forms.com/submit" method="POST">
+    <form class="form-card" id="calcForm" action="#" method="POST">
       <h3>Заявка на перевозку</h3>
       <div class="fhint">Заполните поля — заявка сразу уйдёт менеджеру на logistics@universalmotors.ru.</div>
-      <input type="hidden" name="access_key" value="85adc6a5-a505-44d1-9ace-1960f7bc6274">
       <input type="hidden" name="subject" id="formSubject" value="Заявка на грузоперевозку с сайта">
       <input type="hidden" name="from_name" value="Сайт Юниверсал Моторс — Логистика">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -913,7 +912,19 @@
   const calcBtn = document.getElementById('calcBtn');
   const calcResult = document.getElementById('calcResult');
   const calcConsent = document.getElementById('calcConsent');
-  const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwP0OiOQxiEDzC2BxrO5DvOfSvicfJpXyJmQFWSHj1YxJ2LyyiA-yQB7CjkzhuVlMnZ/exec';
+  async function postForm(payload) {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctrl.signal });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch (e) {}
+      if (!res.ok || !data || data.success !== true) throw new Error((data && data.error) ? data.error : 'send failed');
+      return data;
+    } finally { clearTimeout(tm); }
+  }
 
   function normalizePhone(raw) {
     let d = (raw || '').replace(/\D/g, '');
@@ -1261,29 +1272,7 @@
       status.textContent = 'Подтвердите согласие на обработку персональных данных — заявка не отправлена.';
       return;
     }
-    if (!WEB3_KEY) {
-      const subject = 'Заявка на грузоперевозку — ' + name;
-      const body = 'Здравствуйте!\n\nЗаявка на грузоперевозку:\n\n'
-        + 'Имя: ' + name + '\n'
-        + 'Телефон: ' + phone + '\n'
-        + 'Откуда: ' + (from || '—') + '\n'
-        + 'Куда: ' + (to || '—') + '\n'
-        + 'Машина: ' + vehicle + '\n'
-        + 'Тип груза: ' + cargoType + '\n'
-        + 'Вес, т: ' + (weight || '—') + '\n'
-        + 'Объём, м³: ' + (volume || '—') + '\n'
-        + 'Дата: ' + (date || '—') + ', время: ' + time + '\n'
-        + 'Гидроборт: ' + lift + '\n'
-        + 'Грузчики: ' + loaders + '\n'
-        + 'Мотоэвакуация: ' + moto + '\n'
-        + 'Комментарий: ' + (cargo || '—') + '\n\n'
-        + 'Отправлено с сайта Юниверсал Моторс.';
-      status.textContent = 'Открываю почтовую программу…';
-      window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      return;
-    }
     const payload = {
-      access_key: WEB3_KEY,
       subject: 'Заявка на грузоперевозку — ' + name,
       from_name: 'Сайт logistika.universalmotors.ru',
       'Имя': name,
@@ -1308,19 +1297,11 @@
     formBtn.textContent = 'Отправляем…';
     status.textContent = 'Отправляем заявку…';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data && data.success === true) {
-        status.className = 'form-status ok';
-        status.textContent = 'Спасибо! Заявка отправлена — менеджер свяжется с вами в рабочее время.';
-        form.reset();
-      } else {
-        throw new Error(data && data.message ? data.message : 'send failed');
-      }
+      await postForm(payload);
+      status.className = 'form-status ok';
+      status.textContent = 'Спасибо! Заявка отправлена — менеджер свяжется с вами в рабочее время.';
+      document.getElementById('formConsent').checked = false;
+      form.reset();
     } catch (err) {
       status.className = 'form-status';
       status.innerHTML = 'Не удалось отправить заявку. Позвоните нам: <a href="tel:+74950681005" style="text-decoration:underline">+7 (495) 068-10-05</a> или напишите на <a href="mailto:logistics@universalmotors.ru" style="text-decoration:underline">logistics@universalmotors.ru</a>.';
@@ -1661,7 +1642,6 @@
       + '; итого ' + fmtRub(state.price) + '; оплата: ' + state.pay
       + (state.oversized ? '; крупногабарит (>1,8 м высота или >1,4 м ширина)' : '');
     const payload = {
-      access_key: WEB3_KEY,
       subject: 'Заявка с калькулятора мотоэвакуации — ' + name,
       from_name: 'Сайт logistika.universalmotors.ru',
       'Источник': 'Калькулятор мотоэвакуации на главной',
@@ -1689,9 +1669,7 @@
     };
     nextBtn.disabled = true; nextBtn.textContent = 'Отправляем…';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === false) throw new Error('send');
+      await postForm(payload);
       state.sent = true;
       setStatus('Спасибо! Заявка отправлена — менеджер свяжется с вами в рабочее время.', true);
       render();
