@@ -826,7 +826,6 @@
           <div><label for="calcHouse">Дом</label><input id="calcHouse" type="text" placeholder="22" autocomplete="off"></div>
           <div><label for="calcBuilding">Строение</label><input id="calcBuilding" type="text" placeholder="1" autocomplete="off"></div>
         </div>
-        <label class="consent calc-consent" for="calcConsent"><input type="checkbox" id="calcConsent"><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой</a> *</span></label>
         <button type="button" class="calc-main-btn" id="calcBtn">Рассчитать доставку</button>
         <div class="calc-result" id="calcResult">Укажите адрес доставки — покажем расстояние от МКАД и стоимость.</div>
       </div>
@@ -936,7 +935,6 @@
   const calcBuilding = document.getElementById('calcBuilding');
   const calcBtn = document.getElementById('calcBtn');
   const calcResult = document.getElementById('calcResult');
-  const calcConsent = document.getElementById('calcConsent');
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwP0OiOQxiEDzC2BxrO5DvOfSvicfJpXyJmQFWSHj1YxJ2LyyiA-yQB7CjkzhuVlMnZ/exec';
   async function postForm(payload) {
     const ctrl = new AbortController();
@@ -1151,11 +1149,6 @@
     return out;
   }
   async function calcDelivery() {
-    if (!calcConsent.checked) {
-      calcResult.textContent = 'Подтвердите согласие на обработку персональных данных.';
-      calcConsent.focus();
-      return;
-    }
     const city = calcCity.value.trim();
     const street = calcStreet.value.trim();
     const house = calcHouse.value.trim();
@@ -1256,11 +1249,6 @@
     el.addEventListener('input', () => {
       calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
     });
-  });
-  calcConsent.addEventListener('change', () => {
-    if (calcConsent.checked && calcResult.textContent.indexOf('согласие') !== -1) {
-      calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
-    }
   });
 
   form.addEventListener('submit', async (e) => {
