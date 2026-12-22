@@ -221,17 +221,17 @@
   .wz-title { font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif; font-size: 19px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
   .wz-sub { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #5b5b5b; }
   .wz-badge { background: var(--ink); color: #fff; padding: 4px 7px; font-size: 8.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; white-space: nowrap; }
-  .wz-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 14px 0 12px; }
-  .wz-step { border-top: 3px solid #ddd; padding-top: 5px; cursor: pointer; user-select: none; transition: border-color .15s; }
-  .wz-step:hover { border-top-color: var(--red); }
-  .wz-step:hover span, .wz-step:hover b { color: var(--red); }
+  .wz-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 12px; }
+  .wz-step { cursor: pointer; user-select: none; display: flex; flex-direction: column; align-items: flex-start; }
+  .wz-step b { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--red); color: #fff; font-family: 'PTSansStrict', 'PT Sans', Arial, sans-serif; font-size: 14px; line-height: 1; border: 2px solid var(--red); border-radius: 0; box-sizing: border-box; transition: background .15s, border-color .15s, box-shadow .15s; }
+  .wz-step span { display: block; margin-top: 5px; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #767676; }
+  .wz-step:hover b { background: var(--red-dark); border-color: var(--red-dark); }
+  .wz-step:hover span { color: var(--red); }
   .wz-step:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-  .wz-step b { display: block; font-size: 10px; line-height: 1; color: #aaa; }
-  .wz-step span { display: block; margin-top: 3px; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #767676; }
-  .wz-step.done { border-color: var(--ink); }
-  .wz-step.done b, .wz-step.done span { color: var(--ink); }
-  .wz-step.active { border-color: var(--red); }
-  .wz-step.active b, .wz-step.active span { color: var(--red); }
+  .wz-step.done b { background: var(--red); border-color: var(--red); color: #fff; }
+  .wz-step.done span { color: var(--ink); }
+  .wz-step.active b { box-shadow: 0 0 0 3px rgba(233,0,28,.22); }
+  .wz-step.active span { color: var(--red); }
   .wz-panel { display: none; min-height: 226px; }
   .wz-panel.active { display: block; }
   .wz-label { display: block; margin: 8px 0 4px; font-size: 9px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #666; }
