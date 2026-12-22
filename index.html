@@ -168,7 +168,8 @@
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #666; }
-  .field input, .field textarea { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 12px 13px; font-size: 14px; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; }
+  .field input, .field textarea, .field select { width: 100%; border: 1px solid #bbb; border-radius: 0; padding: 12px 13px; font-size: 14px; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; }
+  .field select { padding: 10px 10px; height: 44px; font-family: inherit; }
   .field input:focus, .field textarea:focus { border-color: var(--red); }
   .field input.invalid, .field textarea.invalid { border-color: var(--red); background: #fff4f4; }
   .field textarea { min-height: 82px; resize: vertical; }
@@ -622,7 +623,16 @@
         <div class="field"><label for="f-phone">Телефон *</label><input id="f-phone" name="Телефон" type="tel" inputmode="tel" autocomplete="tel" placeholder="+79999999999" title="Формат: +79999999999" required></div>
         <div class="field addr-field"><label for="f-from">Откуда</label><input id="f-from" name="Откуда" type="text" placeholder="Город / адрес забора" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="fromSuggest" role="listbox"></div></div>
         <div class="field addr-field"><label for="f-to">Куда</label><input id="f-to" name="Куда" type="text" placeholder="Город / адрес доставки" autocomplete="off" aria-autocomplete="list" aria-expanded="false"><div class="addr-suggest" id="toSuggest" role="listbox"></div></div>
-        <div class="field full"><label for="f-cargo">Груз и даты</label><textarea id="f-cargo" name="Груз и даты" placeholder="Что везём, вес, объём, желаемая дата"></textarea></div>
+        <div class="field"><label for="f-vehicle">Какая машина нужна</label><select id="f-vehicle" name="Машина"><option value="Подберёт менеджер">Подберёт менеджер</option><option value="Sprinter — до 1 т">Sprinter — до 1 т</option><option value="Atego 818 — 42 м³, до 6 т, гидроборт">Atego 818 — 42 м³, до 6 т, гидроборт</option><option value="ISUZU — 36 м³, до 5 т">ISUZU — 36 м³, до 5 т</option><option value="MAN — 45 м³, до 6 т, гидроборт">MAN — 45 м³, до 6 т, гидроборт</option><option value="Крупнотоннажный — по запросу">Крупнотоннажный — по запросу</option></select></div>
+        <div class="field"><label for="f-cargoType">Тип груза</label><select id="f-cargoType" name="Тип груза"><option value="—">Не выбрано</option><option value="Продукты">Продукты</option><option value="Мебель, переезд">Мебель, переезд</option><option value="Стройматериалы">Стройматериалы</option><option value="Оборудование">Оборудование</option><option value="Мототехника">Мототехника</option><option value="Сборный груз">Сборный груз</option><option value="Другое">Другое</option></select></div>
+        <div class="field"><label for="f-weight">Вес, т</label><input id="f-weight" name="Вес, т" type="text" inputmode="decimal" placeholder="например, 1,5"></div>
+        <div class="field"><label for="f-volume">Объём, м³</label><input id="f-volume" name="Объём, м³" type="text" inputmode="decimal" placeholder="например, 12"></div>
+        <div class="field"><label for="f-date">Желаемая дата</label><input id="f-date" name="Дата" type="date"></div>
+        <div class="field"><label for="f-time">Желаемое время</label><select id="f-time" name="Время"><option value="Любое время">Любое время</option><option value="Утро 9:00–12:00">Утро 9:00–12:00</option><option value="День 12:00–17:00">День 12:00–17:00</option><option value="Вечер 17:00–20:00">Вечер 17:00–20:00</option></select></div>
+        <div class="field"><label for="f-lift">Гидроборт</label><select id="f-lift" name="Гидроборт"><option value="Не нужен">Не нужен</option><option value="Нужен">Нужен</option><option value="Не знаю, посоветуйте">Не знаю, посоветуйте</option></select></div>
+        <div class="field"><label for="f-loaders">Грузчики</label><select id="f-loaders" name="Грузчики"><option value="Не нужны">Не нужны</option><option value="1 человек">1 человек</option><option value="2 человека">2 человека</option><option value="Бригада 3+">Бригада 3+</option><option value="Не знаю, посоветуйте">Не знаю, посоветуйте</option></select></div>
+        <div class="field"><label for="f-moto">Мотоэвакуация</label><select id="f-moto" name="Мотоэвакуация"><option value="Нет">Нет</option><option value="Да">Да</option></select></div>
+        <div class="field full"><label for="f-cargo">Комментарий</label><textarea id="f-cargo" name="Комментарий" placeholder="Адреса, особенности груза, пожелания"></textarea></div>
       </div>
       <button type="submit" id="formBtn">Отправить заявку</button>
       <div class="form-status" id="formStatus" role="status"></div>
@@ -1017,6 +1027,16 @@
     const from = document.getElementById('f-from').value.trim();
     const to = document.getElementById('f-to').value.trim();
     const cargo = document.getElementById('f-cargo').value.trim();
+    const vehicle = document.getElementById('f-vehicle').value;
+    const cargoType = document.getElementById('f-cargoType').value;
+    const weight = document.getElementById('f-weight').value.trim();
+    const volume = document.getElementById('f-volume').value.trim();
+    const dateRaw = document.getElementById('f-date').value;
+    const date = dateRaw ? dateRaw.split('-').reverse().join('.') : '';
+    const time = document.getElementById('f-time').value;
+    const lift = document.getElementById('f-lift').value;
+    const loaders = document.getElementById('f-loaders').value;
+    const moto = document.getElementById('f-moto').value;
     status.className = 'form-status';
     if (!name) {
       status.textContent = 'Укажите имя — без него не сможем связаться.';
@@ -1035,7 +1055,15 @@
         + 'Телефон: ' + phone + '\n'
         + 'Откуда: ' + (from || '—') + '\n'
         + 'Куда: ' + (to || '—') + '\n'
-        + 'Груз и даты: ' + (cargo || '—') + '\n\n'
+        + 'Машина: ' + vehicle + '\n'
+        + 'Тип груза: ' + cargoType + '\n'
+        + 'Вес, т: ' + (weight || '—') + '\n'
+        + 'Объём, м³: ' + (volume || '—') + '\n'
+        + 'Дата: ' + (date || '—') + ', время: ' + time + '\n'
+        + 'Гидроборт: ' + lift + '\n'
+        + 'Грузчики: ' + loaders + '\n'
+        + 'Мотоэвакуация: ' + moto + '\n'
+        + 'Комментарий: ' + (cargo || '—') + '\n\n'
         + 'Отправлено с сайта Юниверсал Моторс.';
       status.textContent = 'Открываю почтовую программу…';
       window.location.href = 'mailto:logistics@universalmotors.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -1049,7 +1077,16 @@
       'Телефон': phone,
       'Откуда': from || '—',
       'Куда': to || '—',
-      'Груз и даты': cargo || '—',
+      'Машина': vehicle,
+      'Тип груза': cargoType,
+      'Вес, т': weight || '—',
+      'Объём, м³': volume || '—',
+      'Дата': date || '—',
+      'Время': time,
+      'Гидроборт': lift,
+      'Грузчики': loaders,
+      'Мотоэвакуация': moto,
+      'Комментарий': cargo || '—',
       botcheck: false
     };
     formBtn.disabled = true;
