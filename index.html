@@ -1388,7 +1388,8 @@
         if (my !== seq) return;
         items = (data.results || []).filter(r => r && r.title && r.title.text && !(r.tags && r.tags.indexOf('country') !== -1)).slice(0, 5).map(r => {
           const title = r.title.text, sub = (r.subtitle && r.subtitle.text) || '';
-          return { title, sub, full: title + (sub ? ', ' + sub : '') };
+          const full = (r.text && r.text.trim()) || (title + (sub ? ', ' + sub : ''));
+          return { title, sub, full };
         });
         active = -1;
         if (document.activeElement === input && input.value.trim().length >= 3) draw(); else close();
@@ -1441,30 +1442,55 @@
 
   async function geocode(q) {
     const clean = q.trim().replace(/\s+/g, ' ');
-    const variants = [clean];
+    const variants = [];
     const add = (v) => { v = (v || '').trim().replace(/\s+/g, ' '); if (v && variants.indexOf(v) === -1) variants.push(v); };
-    // Nominatim не находит адрес, если в строке указан микрорайон/мкр/район — пробуем без него
+    const districtPrefixes = ['микрорайон', 'мкр', 'мкр-н', 'район', 'р-н', 'жилой комплекс', 'жк', 'квартал', 'поселение', 'городской округ', 'территория', 'бывш'];
+    const stripDistricts = (s) => s.split(',').map(x => x.trim()).filter(Boolean).filter(p => { const lp = p.toLowerCase(); return !districtPrefixes.some(d => lp === d || lp.startsWith(d + ' ') || lp.startsWith(d + '.')); }).join(', ');
+    const addPair = (s) => {
+      s = (s || '').trim(); if (!s) return;
+      add(s); add(s.replace(/,\s*Россия\s*$/i, '')); add(s.replace(/ё/g, 'е'));
+      const d = stripDistricts(s);
+      if (d && d !== s) { add(d); add(d.replace(/,\s*Россия\s*$/i, '')); add(d.replace(/ё/g, 'е')); }
+    };
+    // «·» из подсказок Яндекса: заголовок · город · бывшее название
+    if (clean.indexOf('·') !== -1) {
+      const chunks = clean.split(/\s*·\s*/).filter(Boolean);
+      if (chunks.length >= 2) addPair(chunks[0] + ', ' + chunks[1]);
+      addPair(chunks[0]);
+    }
+    addPair(clean);
+    // если в начале строки название объекта/ТЦ — пробуем отбросить 1–2 первые части
     const parts = clean.split(',').map(x => x.trim()).filter(Boolean);
-    const districtPrefixes = ['микрорайон', 'мкр', 'мкр-н', 'район', 'р-н', 'жилой комплекс', 'жк', 'квартал', 'поселение', 'городской округ'];
-    const noDistrict = parts.filter(p => { const lp = p.toLowerCase(); return !districtPrefixes.some(d => lp === d || lp.startsWith(d + ' ') || lp.startsWith(d + '.')); }).join(', ');
-    if (noDistrict !== clean) add(noDistrict);
-    const noRu = clean.replace(/,\s*Россия\s*$/i, '');
-    add(noRu);
-    if (noDistrict !== clean) add(noDistrict.replace(/,\s*Россия\s*$/i, ''));
-    const yo = clean.replace(/ё/g, 'е');
-    add(yo);
-    if (noDistrict !== clean) add(noDistrict.replace(/ё/g, 'е'));
-    for (let i = 0; i < variants.length; i++) {
+    for (let cut = 1; cut <= 2 && parts.length - cut >= 2; cut++) addPair(parts.slice(cut).join(', '));
+    const nomVariants = variants.slice(0, 7);
+    for (let i = 0; i < nomVariants.length; i++) {
       if (i) await sleep(1000);
-      const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 9000);
+      const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 8000);
       try {
-        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(variants[i]);
+        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ru&accept-language=ru&q=' + encodeURIComponent(nomVariants[i]);
         const r = await fetch(url, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
         if (r.ok) { const j = await r.json(); if (j && j.length) return { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon) }; }
       } catch (e) {} finally { clearTimeout(tm); }
     }
+    // резервный геокодер (OSM Photon), если Nominatim не ответил или не нашёл
+    const phVariants = variants.slice(0, 5);
+    for (let i = 0; i < phVariants.length; i++) {
+      const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const url = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(phVariants[i]) + '&limit=1';
+        const r = await fetch(url, { signal: ctrl.signal });
+        if (r.ok) {
+          const j = await r.json();
+          const f = j.features && j.features[0];
+          if (f && f.geometry && f.geometry.coordinates) {
+            return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
+          }
+        }
+      } catch (e) {} finally { clearTimeout(tm); }
+    }
     return null;
   }
+
   async function osrmRouteKm(a, b) {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 10000);
     try {
