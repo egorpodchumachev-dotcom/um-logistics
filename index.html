@@ -269,6 +269,12 @@
   .wz-next:disabled { opacity: .55; cursor: default; }
   .wz-status { margin-top: 7px; min-height: 14px; font-size: 10.5px; font-weight: 700; line-height: 1.35; color: var(--red); }
   .wz-status.ok { color: #1a7f37; }
+  .consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 11px; font-size: 10.5px; line-height: 1.4; color: #444; cursor: pointer; }
+  .consent input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer; }
+  .consent a { color: inherit; text-decoration: underline; }
+  .calc-consent { margin-top: 10px; font-size: 10px; color: #555; }
+  .wz-consent { margin-top: 9px; font-size: 10px; color: #444; }
+  .wz-input.invalid { border-color: var(--red); background: #fff4f4; }
 
   /* CONTACTS */
   .contacts { padding: 78px 0 80px; }
@@ -485,13 +491,18 @@
           <div class="wz-price" id="wzPrice">—</div>
           <div class="wz-price-note" id="wzPriceNote">Подача по Москве и доставка включены</div>
         </div>
+        <div class="wz-row">
+          <div><label class="wz-label" for="wzName">Имя *</label><input class="wz-input" id="wzName" type="text" placeholder="Как к вам обращаться" autocomplete="name"></div>
+          <div><label class="wz-label" for="wzPhone">Телефон *</label><input class="wz-input" id="wzPhone" type="tel" inputmode="tel" placeholder="+799****9999" autocomplete="tel"></div>
+        </div>
         <label class="wz-label">Как удобнее оплатить</label>
         <div class="wz-pay" id="wzPay">
           <button type="button" data-pay="Наличные" class="active">Наличные</button>
           <button type="button" data-pay="Перевод">Перевод</button>
           <button type="button" data-pay="Онлайн">Онлайн</button>
         </div>
-        <div class="wz-hint">Точную стоимость и время подачи подтвердит менеджер.</div>
+        <label class="consent wz-consent" for="wzConsent"><input type="checkbox" id="wzConsent"><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой</a> *</span></label>
+        <div class="wz-hint">Заявка сразу уйдёт менеджеру на logistics@universalmotors.ru.</div>
       </div>
 
       <div class="wz-foot">
@@ -787,6 +798,7 @@
           <div><label for="calcHouse">Дом</label><input id="calcHouse" type="text" placeholder="22" autocomplete="off"></div>
           <div><label for="calcBuilding">Строение</label><input id="calcBuilding" type="text" placeholder="1" autocomplete="off"></div>
         </div>
+        <label class="consent calc-consent" for="calcConsent"><input type="checkbox" id="calcConsent"><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой</a> *</span></label>
         <button type="button" class="calc-main-btn" id="calcBtn">Рассчитать доставку</button>
         <div class="calc-result" id="calcResult">Укажите адрес доставки — покажем расстояние от МКАД и стоимость.</div>
       </div>
@@ -814,9 +826,10 @@
         <div class="field"><label for="f-moto">Мотоэвакуация</label><select id="f-moto" name="Мотоэвакуация"><option value="Нет">Нет</option><option value="Да">Да</option></select></div>
         <div class="field full"><label for="f-cargo">Комментарий</label><textarea id="f-cargo" name="Комментарий" placeholder="Адреса, особенности груза, пожелания"></textarea></div>
       </div>
+      <label class="consent" for="formConsent"><input type="checkbox" id="formConsent" required><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> *</span></label>
       <button type="submit" id="formBtn">Отправить заявку</button>
       <div class="form-status" id="formStatus" role="status"></div>
-      <div class="note">Отправляя заявку, вы соглашаетесь с <a href="privacy.html" style="text-decoration:underline">политикой конфиденциальности</a>. Данные передаются только менеджеру отдела логистики.</div>
+      <div class="note">Данные передаются только менеджеру отдела логистики.</div>
     </form>
   </div>
 </section>
@@ -896,6 +909,7 @@
   const calcBuilding = document.getElementById('calcBuilding');
   const calcBtn = document.getElementById('calcBtn');
   const calcResult = document.getElementById('calcResult');
+  const calcConsent = document.getElementById('calcConsent');
   const WEB3_KEY = '85adc6a5-a505-44d1-9ace-1960f7bc6274';
 
   function normalizePhone(raw) {
@@ -1098,6 +1112,11 @@
     return out;
   }
   async function calcDelivery() {
+    if (!calcConsent.checked) {
+      calcResult.textContent = 'Подтвердите согласие на обработку персональных данных.';
+      calcConsent.focus();
+      return;
+    }
     const city = calcCity.value.trim();
     const street = calcStreet.value.trim();
     const house = calcHouse.value.trim();
@@ -1199,6 +1218,11 @@
       calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
     });
   });
+  calcConsent.addEventListener('change', () => {
+    if (calcConsent.checked && calcResult.textContent.indexOf('согласие') !== -1) {
+      calcResult.textContent = 'Укажите адрес доставки — покажем расстояние от МКАД и стоимость.';
+    }
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1225,7 +1249,13 @@
     if (!phone) {
       phoneInput.classList.add('invalid');
       phoneInput.focus();
-      status.textContent = 'Укажите телефон полностью в формате +79999999999 — заявка не отправлена.';
+      status.textContent = 'Укажите телефон полностью в формате +799****9999 — заявка не отправлена.';
+      return;
+    }
+    const consentBox = document.getElementById('formConsent');
+    if (!consentBox.checked) {
+      consentBox.focus();
+      status.textContent = 'Подтвердите согласие на обработку персональных данных — заявка не отправлена.';
       return;
     }
     if (!WEB3_KEY) {
@@ -1267,6 +1297,7 @@
       'Грузчики': loaders,
       'Мотоэвакуация': moto,
       'Комментарий': cargo || '—',
+      'Согласие на обработку ПД': 'Да',
       botcheck: false
     };
     formBtn.disabled = true;
@@ -1315,12 +1346,15 @@
   const priceEl = document.getElementById('wzPrice');
   const priceNote = document.getElementById('wzPriceNote');
   const qtyVal = document.getElementById('wzQtyVal');
+  const wzNameInput = document.getElementById('wzName');
+  const wzPhoneInput = document.getElementById('wzPhone');
+  const wzConsent = document.getElementById('wzConsent');
   const today = new Date();
   const ymd = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   dateInput.min = ymd;
   if (!dateInput.value) dateInput.value = ymd;
   let step = 1;
-  const state = { type: '', cond: 'в сборе', qty: 1, pay: 'Наличные', from: '', to: '', a: null, b: null, routeKm: null, outside: false, mkadKm: null, width: 0, height: 0, oversized: false, price: null };
+  const state = { type: '', cond: 'в сборе', qty: 1, pay: 'Наличные', from: '', to: '', a: null, b: null, routeKm: null, outside: false, mkadKm: null, width: 0, height: 0, oversized: false, price: null, sent: false };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   function setStatus(msg, ok) { statusEl.textContent = msg || ''; statusEl.classList.toggle('ok', !!ok); }
   function parseNum(v) { return parseFloat(String(v || '').replace(',', '.').replace(/[^\d.]/g, '')); }
@@ -1396,6 +1430,9 @@
   document.getElementById('wzQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); qtyVal.textContent = state.qty; });
   document.getElementById('wzQtyPlus').addEventListener('click', () => { state.qty = Math.min(9, state.qty + 1); qtyVal.textContent = state.qty; });
   [widthInput, heightInput, dateInput, timeInput].forEach(el => el.addEventListener('input', () => setStatus('')));
+  [wzNameInput, wzPhoneInput].forEach(el => el.addEventListener('input', () => { el.classList.remove('invalid'); setStatus(''); }));
+  wzPhoneInput.addEventListener('blur', () => { const p = normalizePhone(wzPhoneInput.value); if (p) { wzPhoneInput.value = p; wzPhoneInput.classList.remove('invalid'); } });
+  wzConsent.addEventListener('change', () => setStatus(''));
 
   async function geocode(q) {
     const clean = q.trim().replace(/\s+/g, ' ');
@@ -1500,10 +1537,13 @@
     panels.forEach(p => p.classList.toggle('active', +p.dataset.step === step));
     stepsEls.forEach(s => { const n = +s.dataset.step; s.classList.toggle('active', n === step); s.classList.toggle('done', n < step); });
     backBtn.hidden = step === 1;
+    backBtn.disabled = state.sent;
+    if (step < 4) nextBtn.disabled = false;
     if (step === 1) nextBtn.textContent = 'Дальше — груз';
     else if (step === 2) nextBtn.textContent = 'Дальше — состояние';
     else if (step === 3) nextBtn.textContent = 'Показать стоимость';
-    else nextBtn.textContent = state.price ? ('Оставить заявку за ' + fmtRub(state.price)) : 'Показать стоимость';
+    else if (state.sent) { nextBtn.textContent = 'Заявка отправлена'; nextBtn.disabled = true; }
+    else { nextBtn.disabled = false; nextBtn.textContent = state.price ? ('Оставить заявку за ' + fmtRub(state.price)) : 'Показать стоимость'; }
   }
 
   async function step1Next() {
@@ -1559,17 +1599,16 @@
       nextBtn.disabled = false; render();
     }
   }
-  function prefillRequest() {
+  async function submitWizard() {
+    if (state.sent) return;
+    setStatus('');
+    const name = wzNameInput.value.trim();
+    const phone = normalizePhone(wzPhoneInput.value);
+    if (!name) { wzNameInput.classList.add('invalid'); wzNameInput.focus(); setStatus('Укажите имя — без него не сможем связаться.'); return; }
+    if (!phone) { wzPhoneInput.classList.add('invalid'); wzPhoneInput.focus(); setStatus('Укажите телефон полностью в формате +79999999999 — заявка не отправлена.'); return; }
+    if (!wzConsent.checked) { wzConsent.focus(); setStatus('Подтвердите согласие на обработку персональных данных — заявка не отправлена.'); return; }
     const dt = dateInput.value ? dateInput.value.split('-').reverse().join('.') : '';
     const tm = timeInput.value || '';
-    document.getElementById('f-from').value = state.from;
-    document.getElementById('f-to').value = state.to;
-    document.getElementById('f-vehicle').value = 'Sprinter — до 1 т';
-    document.getElementById('f-cargoType').value = 'Мототехника';
-    document.getElementById('f-moto').value = 'Да';
-    document.getElementById('f-date').value = dateInput.value;
-    const hour = parseInt((tm.split(':')[0] || '12'), 10);
-    document.getElementById('f-time').value = hour < 12 ? 'Утро 9:00–12:00' : (hour < 17 ? 'День 12:00–17:00' : 'Вечер 17:00–20:00');
     const summary = 'Расчёт с калькулятора: ' + state.type + ', ' + state.qty + ' шт., ' + state.cond
       + '; ширина ' + fmtNum(state.width) + ' м, высота ' + fmtNum(state.height) + ' м'
       + '; дата ' + dt + ' ' + tm
@@ -1577,16 +1616,52 @@
       + '; ' + (state.outside ? 'за МКАД ' + fmtKm(state.mkadKm) + ' км' : 'в пределах МКАД')
       + '; итого ' + fmtRub(state.price) + '; оплата: ' + state.pay
       + (state.oversized ? '; крупногабарит (>1,8 м высота или >1,4 м ширина)' : '');
-    document.getElementById('f-cargo').value = summary;
-    setStatus('Заявка перенесена в форму ниже — укажите имя и телефон.', true);
-    document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => { try { document.getElementById('f-name').focus({ preventScroll: true }); } catch (e) {} }, 650);
+    const payload = {
+      access_key: WEB3_KEY,
+      subject: 'Заявка с калькулятора мотоэвакуации — ' + name,
+      from_name: 'Сайт logistika.universalmotors.ru',
+      'Источник': 'Калькулятор мотоэвакуации на главной',
+      'Имя': name,
+      'Телефон': phone,
+      'Откуда': state.from,
+      'Куда': state.to,
+      'Дата': dt,
+      'Время': tm,
+      'Тип техники': state.type,
+      'Ширина, м': fmtNum(state.width),
+      'Высота, м': fmtNum(state.height),
+      'Состояние': state.cond,
+      'Количество': String(state.qty),
+      'Машина': 'Sprinter — до 1 т',
+      'Мотоэвакуация': 'Да',
+      'Маршрут, км': state.routeKm !== null ? fmtKm(state.routeKm) : '—',
+      'За МКАД, км': state.outside ? fmtKm(state.mkadKm) : '0',
+      'Тариф': state.oversized ? 'крупногабарит' : 'стандарт',
+      'Итого': fmtRub(state.price),
+      'Оплата': state.pay,
+      'Комментарий': summary,
+      'Согласие на обработку ПД': 'Да',
+      botcheck: false
+    };
+    nextBtn.disabled = true; nextBtn.textContent = 'Отправляем…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error('send');
+      state.sent = true;
+      setStatus('Спасибо! Заявка отправлена — менеджер свяжется с вами в рабочее время.', true);
+      render();
+    } catch (err) {
+      nextBtn.disabled = false;
+      setStatus('Не удалось отправить заявку. Попробуйте ещё раз или позвоните по телефону +7 (495) 068-10-05.');
+      render();
+    }
   }
   nextBtn.addEventListener('click', async () => {
     if (step === 1) await step1Next();
     else if (step === 2) step2Next();
     else if (step === 3) await step3Next();
-    else prefillRequest();
+    else await submitWizard();
   });
   backBtn.addEventListener('click', () => {
     if (step > 1) { step--; setStatus(''); render(); }
