@@ -222,7 +222,10 @@
   .wz-sub { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #5b5b5b; }
   .wz-badge { background: var(--ink); color: #fff; padding: 4px 7px; font-size: 8.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; white-space: nowrap; }
   .wz-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 14px 0 12px; }
-  .wz-step { border-top: 3px solid #ddd; padding-top: 5px; }
+  .wz-step { border-top: 3px solid #ddd; padding-top: 5px; cursor: pointer; user-select: none; transition: border-color .15s; }
+  .wz-step:hover { border-top-color: var(--red); }
+  .wz-step:hover span, .wz-step:hover b { color: var(--red); }
+  .wz-step:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   .wz-step b { display: block; font-size: 10px; line-height: 1; color: #aaa; }
   .wz-step span { display: block; margin-top: 3px; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #767676; }
   .wz-step.done { border-color: var(--ink); }
@@ -1353,7 +1356,7 @@
   const ymd = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   dateInput.min = ymd;
   if (!dateInput.value) dateInput.value = ymd;
-  let step = 1;
+  let step = 1, maxReached = 1;
   const state = { type: '', cond: 'в сборе', qty: 1, pay: 'Наличные', from: '', to: '', a: null, b: null, routeKm: null, outside: false, mkadKm: null, width: 0, height: 0, oversized: false, price: null, sent: false };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   function setStatus(msg, ok) { statusEl.textContent = msg || ''; statusEl.classList.toggle('ok', !!ok); }
@@ -1393,6 +1396,7 @@
     };
     input.addEventListener('input', () => {
       clearTimeout(timer);
+      maxReached = 1; state.price = null; state.sent = false;
       state.routeKm = null; state.b = null; state.mkadKm = null; routeInfo.textContent = '';
       const q = input.value.trim();
       if (q.length < 3) { close(); return; }
@@ -1429,7 +1433,8 @@
   }));
   document.getElementById('wzQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); qtyVal.textContent = state.qty; });
   document.getElementById('wzQtyPlus').addEventListener('click', () => { state.qty = Math.min(9, state.qty + 1); qtyVal.textContent = state.qty; });
-  [widthInput, heightInput, dateInput, timeInput].forEach(el => el.addEventListener('input', () => setStatus('')));
+  [dateInput, timeInput].forEach(el => el.addEventListener('input', () => setStatus('')));
+  [widthInput, heightInput].forEach(el => el.addEventListener('input', () => { setStatus(''); if (maxReached > 2) maxReached = 2; state.price = null; state.sent = false; }));
   [wzNameInput, wzPhoneInput].forEach(el => el.addEventListener('input', () => { el.classList.remove('invalid'); setStatus(''); }));
   wzPhoneInput.addEventListener('blur', () => { const p = normalizePhone(wzPhoneInput.value); if (p) { wzPhoneInput.value = p; wzPhoneInput.classList.remove('invalid'); } });
   wzConsent.addEventListener('change', () => setStatus(''));
@@ -1535,7 +1540,7 @@
 
   function render() {
     panels.forEach(p => p.classList.toggle('active', +p.dataset.step === step));
-    stepsEls.forEach(s => { const n = +s.dataset.step; s.classList.toggle('active', n === step); s.classList.toggle('done', n < step); });
+    stepsEls.forEach(s => { const n = +s.dataset.step; s.classList.toggle('active', n === step); s.classList.toggle('done', n < step); s.setAttribute('aria-current', n === step ? 'step' : 'false'); });
     backBtn.hidden = step === 1;
     backBtn.disabled = state.sent;
     if (step < 4) nextBtn.disabled = false;
@@ -1549,11 +1554,12 @@
   async function step1Next() {
     setStatus('');
     const from = fromInput.value.trim(), to = toInput.value.trim();
-    if (!from) { fromInput.classList.add('invalid'); fromInput.focus(); setStatus('Укажите адрес, откуда забрать технику.'); return; }
-    if (!to) { toInput.classList.add('invalid'); toInput.focus(); setStatus('Укажите адрес, куда везём.'); return; }
-    if (!dateInput.value || !timeInput.value) { setStatus('Выберите дату и время.'); return; }
+    if (!from) { fromInput.classList.add('invalid'); fromInput.focus(); setStatus('Укажите адрес, откуда забрать технику.'); return false; }
+    if (!to) { toInput.classList.add('invalid'); toInput.focus(); setStatus('Укажите адрес, куда везём.'); return false; }
+    if (!dateInput.value || !timeInput.value) { setStatus('Выберите дату и время.'); return false; }
     fromInput.classList.remove('invalid'); toInput.classList.remove('invalid');
     nextBtn.disabled = true; nextBtn.textContent = 'Считаем маршрут…';
+    let ok = false;
     try {
       const a = await geocode(from);
       if (!a) throw new Error('Не нашли адрес отправления. Уточните город, улицу и дом или выберите вариант из подсказок.');
@@ -1561,27 +1567,32 @@
       if (!b) throw new Error('Не нашли адрес доставки. Уточните город, улицу и дом или выберите вариант из подсказок.');
       let km = null;
       try { km = await osrmRouteKm(a, b); } catch (e) {}
-      state.from = from; state.to = to; state.a = a; state.b = b; state.routeKm = km; state.outside = !insideMkad(b.lon, b.lat); state.mkadKm = null;
+      state.from = from; state.to = to; state.a = a; state.b = b; state.routeKm = km; state.outside = !insideMkad(b.lon, b.lat); state.mkadKm = null; state.price = null; state.sent = false;
       routeInfo.innerHTML = (km !== null ? 'Маршрут: <b>' + fmtKm(km) + ' км</b> по OSM' : 'Маршрут рассчитает менеджер') + (state.outside ? ' · доставка за МКАД' : ' · в пределах МКАД');
-      step = 2; render();
+      maxReached = Math.max(maxReached, 2);
+      step = 2; render(); ok = true;
     } catch (err) {
       setStatus(err.message || 'Не удалось построить маршрут. Проверьте адреса или позвоните менеджеру.');
     } finally {
       nextBtn.disabled = false;
-      if (step !== 4) render(); else render();
+      render();
     }
+    return ok;
   }
   function step2Next() {
     setStatus('');
-    if (!state.type) { setStatus('Выберите, что забираем: мотоцикл, снегоход, квадроцикл и т.д.'); return; }
+    if (!state.type) { setStatus('Выберите, что забираем: мотоцикл, снегоход, квадроцикл и т.д.'); return false; }
     const w = parseNum(widthInput.value), h = parseNum(heightInput.value);
-    if (!(w > 0) || !(h > 0)) { setStatus('Укажите примерную ширину и высоту в метрах — например, 1,0 и 1,4.'); return; }
+    if (!(w > 0) || !(h > 0)) { setStatus('Укажите примерную ширину и высоту в метрах — например, 1,0 и 1,4.'); return false; }
     state.width = w; state.height = h;
+    maxReached = Math.max(maxReached, 3);
     step = 3; render();
+    return true;
   }
   async function step3Next() {
     setStatus('');
     nextBtn.disabled = true; nextBtn.textContent = 'Считаем стоимость…';
+    let ok = false;
     try {
       if (state.outside && state.mkadKm === null) state.mkadKm = await mkadKmTo(state.b.lat, state.b.lon);
       state.oversized = state.height > 1.8 || state.width > 1.4;
@@ -1592,12 +1603,14 @@
       state.price = Math.round(total);
       priceEl.textContent = fmtRub(state.price);
       priceNote.textContent = state.outside ? 'Подача по Москве и доставка за МКАД включены. Точную стоимость подтвердит менеджер.' : 'Подача и доставка в пределах МКАД включены. Точную стоимость подтвердит менеджер.';
-      step = 4; render();
+      maxReached = Math.max(maxReached, 4);
+      step = 4; render(); ok = true;
     } catch (err) {
       setStatus('Не удалось рассчитать расстояние от МКАД. Попробуйте ещё раз или позвоните менеджеру.');
     } finally {
       nextBtn.disabled = false; render();
     }
+    return ok;
   }
   async function submitWizard() {
     if (state.sent) return;
@@ -1665,6 +1678,28 @@
   });
   backBtn.addEventListener('click', () => {
     if (step > 1) { step--; setStatus(''); render(); }
+  });
+  async function goStep(target) {
+    if (target === step) return;
+    if (state.sent) { setStatus('Заявка уже отправлена. Для изменения данных обновите страницу.'); return; }
+    if (nextBtn.disabled) return;
+    if (target < step || target <= maxReached) { step = target; setStatus(''); render(); return; }
+    if (target === step + 1) {
+      if (step === 1) await step1Next();
+      else if (step === 2) step2Next();
+      else if (step === 3) await step3Next();
+      return;
+    }
+    setStatus('Сначала заполните предыдущие шаги.');
+  }
+  stepsEls.forEach(s => {
+    const n = +s.dataset.step;
+    const label = s.querySelector('span') ? s.querySelector('span').textContent.trim() : '';
+    s.setAttribute('role', 'button');
+    s.setAttribute('tabindex', '0');
+    s.setAttribute('aria-label', 'Шаг ' + n + ': ' + label);
+    s.addEventListener('click', () => goStep(n));
+    s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goStep(n); } });
   });
   render();
 })();
