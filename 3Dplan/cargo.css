@@ -117,3 +117,12 @@ input::placeholder { color: var(--dim) !important; }
 .mobile-tabs button.mob-select { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(233, 0, 28, 0.3) !important; }
 .level-switch { background: #14161a !important; border-color: var(--line) !important; }
 .level-label { color: var(--muted) !important; }
+/* мобильная HUD кузова: убрать наложение подсказки и полей */
+@media (max-width: 900px) {
+  .status-pill { display: none !important; }
+  .truck-hud { background: rgba(13, 14, 17, 0.94) !important; }
+  .truck-hud .th-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+  .truck-hud .th-controls label { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 10px; }
+  .truck-hud .th-controls input { width: 100%; }
+  .truck-hud .th-hint { display: none; }
+}
