@@ -114,3 +114,6 @@ input::placeholder { color: var(--dim) !important; }
 #toolSelect:hover, #toolHammer:hover, #btnPreview:hover { background: #c90018 !important; border-color: #c90018 !important; color: #fff !important; }
 #toolSelect.active, #toolHammer.active, #btnPreview.active { background: #fff !important; border-color: #fff !important; color: var(--red) !important; box-shadow: 0 0 0 2px rgba(233, 0, 28, 0.35) !important; }
 #toolSelect.active .ico, #toolHammer.active .ico, #btnPreview.active .ico { color: var(--red) !important; }
+.mobile-tabs button.mob-select { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(233, 0, 28, 0.3) !important; }
+.level-switch { background: #14161a !important; border-color: var(--line) !important; }
+.level-label { color: var(--muted) !important; }
