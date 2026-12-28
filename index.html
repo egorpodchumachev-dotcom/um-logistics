@@ -244,8 +244,8 @@
   .wz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .wz-row > * { min-width: 0; }
   .wz-input { box-sizing: border-box; }
-  .wz-input[type="date"], .wz-input[type="time"] { display: block; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
-  .wz-input[type="date"]::-webkit-date-and-time-value, .wz-input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+  .wz-input[type="date"], .wz-input[type="time"] { width: 100%; min-width: 0; max-width: 100%; }
+  .wz-input[type="date"]::-webkit-date-and-time-value, .wz-input[type="time"]::-webkit-date-and-time-value { text-align: center; }
   .wz-suggest-wrap { position: relative; }
   #wzFrom, #wzTo { height: 58px; font-size: 16.5px; padding: 0 17px; border-radius: 13px; }
   #wzFrom + .addr-suggest, #wzTo + .addr-suggest { font-size: 13px; }
