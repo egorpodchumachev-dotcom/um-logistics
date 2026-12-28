@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Юниверсал Моторс — 3D планирование</title>
+<link rel="icon" href="assets/logo-logistics.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#E9001C">
+<link rel="stylesheet" href="styles.css?v=20261228-terr2">
+</head>
+<body class="topbar-collapsed">
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-logistics.png" alt="Логотип Юниверсал Моторс">
+      <div>
+        <div class="brand-name">Юниверсал Моторс</div>
+        <div class="brand-sub" id="brandSub">Планировщик пространства · Build Mode</div>
+        <div class="view-badge" id="viewBadge" hidden>Режим просмотра</div>
+      </div>
+    </div>
+    <div class="toolbar-wrap">
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Инструменты">
+        <div class="level-switch" id="levelSwitch" role="group" aria-label="Этажи">
+          <span class="level-label">Этаж</span>
+          <button type="button" class="level-btn" id="lvlAll" data-level="all" hidden>Все</button>
+          <button type="button" class="level-btn active" id="lvl0" data-level="0">1 этаж</button>
+          <button type="button" class="level-btn" id="lvl1" data-level="1">2 этаж</button>
+          <button type="button" class="level-btn underlay-btn" id="btnUnderlay" hidden title="Показать контуры нижнего этажа">Подложка</button>
+        </div>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool catalog-toggle" id="catalogToggle" title="Открыть / скрыть каталог"><span class="ico">☰</span><span>Каталог</span></button>
+        <button type="button" class="tool calc-tool" id="btnCalc" title="Калькулятор материалов"><span class="ico">∑</span><span>Калькулятор</span></button>
+        <button type="button" class="tool help-tool" id="btnHelp" title="Как пользоваться сайтом — обучение"><span class="ico">?</span><span>Помощь</span></button>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool select-tool active" data-tool="select" id="toolSelect" title="Выбор (H)"><span class="ico">↖</span><span>Выбор</span></button>
+        <button type="button" class="tool" data-tool="wall" id="toolWall" title="Стена (B)"><span class="ico">▥</span><span>Стена</span></button>
+        <button type="button" class="tool" data-tool="floor" id="toolFloor" title="Пол (F)"><span class="ico">▦</span><span>Пол</span></button>
+        <button type="button" class="tool" data-tool="catalog" id="toolObject" title="Объект из каталога"><span class="ico">▣</span><span>Объект</span></button>
+        <button type="button" class="tool tape-tool" data-tool="tape" id="toolTape" title="Рулетка — измерить расстояние (M)"><span class="ico">⟷</span><span>Рулетка</span></button>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool" data-tool="eyedropper" id="toolEyedropper" title="Пипетка (E)"><span class="ico">◉</span><span>Пипетка</span></button>
+        <button type="button" class="tool hammer-tool" data-tool="hammer" id="toolHammer" title="Кувалда (K)"><span class="ico">✕</span><span>Кувалда</span></button>
+        <button type="button" class="tool" data-action="rotate" id="btnRotate" title="Повернуть на 90° (R)"><span class="ico">↻</span><span>Поворот</span></button>
+        <button type="button" class="tool" data-action="shiftall" id="btnShiftAll" title="Сдвинуть всю постройку целиком: тяните мышью по плану (Esc — выход)"><span class="ico">✥</span><span>Сдвиг плана</span></button>
+        <button type="button" class="tool" data-action="color" id="btnColor" title="Сменить цвет"><span class="ico">◐</span><span>Цвет</span></button>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool" data-action="undo" id="btnUndo" title="Отменить"><span class="ico">↶</span><span>Отменить</span></button>
+        <button type="button" class="tool" data-action="redo" id="btnRedo" title="Повторить"><span class="ico">↷</span><span>Повторить</span></button>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool" data-action="save" id="btnSave" title="Сохранить и получить ссылку"><span class="ico">▼</span><span>Сохранить</span></button>
+        <button type="button" class="tool share-tool" data-action="share" id="btnShare" title="Получить ссылку для просмотра"><span class="ico">🔗</span><span>Ссылка</span></button>
+        <button type="button" class="tool" data-action="load" id="btnLoad" title="Загрузить"><span class="ico">▲</span><span>Загрузить</span></button>
+        <button type="button" class="tool" data-action="export" id="btnExport" title="Экспорт проекта в PDF: план сверху + виды со всех 4 сторон"><span class="ico">⇩</span><span>Экспорт</span></button>
+        <button type="button" class="tool" data-action="import" id="btnImport" title="Импорт JSON"><span class="ico">⇧</span><span>Импорт</span></button>
+        <span class="toolbar-sep"></span>
+        <button type="button" class="tool" data-action="camera" id="btnCamera" title="Сбросить камеру"><span class="ico">⌂</span><span>Камера</span></button>
+        <button type="button" class="tool" data-action="top" id="btnTop" title="Вид сверху"><span class="ico">⬒</span><span>Сверху</span></button>
+        <button type="button" class="tool" data-action="dims" id="btnDims" title="Показать/скрыть размеры на плане"><span class="ico">↔</span><span>Размеры</span></button>
+        <button type="button" class="tool walk-tool" data-action="walk" id="btnWalk" title="Вид от первого лица — прогулка по объекту"><span class="ico">👁</span><span>3D-прогулка</span></button>
+        <button type="button" class="tool" data-action="projects" id="btnProjects" title="Мои проекты"><span class="ico">🗂</span><span>Проекты</span></button>
+        <button type="button" class="tool preview-tool" data-action="preview" id="btnPreview" title="Режим просмотра: все этажи, без редактирования"><span class="ico">▣</span><span>Просмотр</span></button>
+        <button type="button" class="tool" data-action="clear" id="btnClear" title="Очистить участок"><span class="ico">⌫</span><span>Очистить</span></button>
+      </div>
+    </div>
+  </header>
+  <button type="button" class="topbar-tab" id="topbarTab" aria-label="Показать панель инструментов" title="Панель инструментов — наведите мышь или нажмите"><span class="topbar-tab-grip"></span><span>Инструменты</span></button>
+
+  <div class="workspace" id="workspace">
+    <div id="viewport" aria-label="3D-участок"></div>
+    <div class="truck-hud" id="truckHud" hidden></div>
+
+    <aside class="panel catalog-panel" id="catalogPanel">
+      <div class="panel-head">
+        <div class="panel-head-title">
+          <button type="button" class="panel-back" id="catBack" aria-label="Назад к разделам" hidden>←</button>
+          <div>
+            <div class="kicker">Каталог</div>
+            <h2 id="catalogTitle">Разделы</h2>
+          </div>
+        </div>
+        <button type="button" class="panel-close" id="catalogClose" aria-label="Скрыть каталог">×</button>
+      </div>
+      <div class="catalog-menu" id="catalogMenu"></div>
+      <div class="catalog-sub" id="catalogSub" hidden>
+        <div class="search-wrap"><input type="search" id="catalogSearch" placeholder="Поиск в разделе…" autocomplete="off"></div>
+        <div class="cat-hint" id="catHint"></div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </aside>
+
+    <aside class="panel inspector-panel" id="inspectorPanel">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Инспектор</div>
+          <h2 id="inspectorTitle">Объект</h2>
+        </div>
+        <button type="button" class="panel-close" id="inspectorClose" aria-label="Закрыть инспектор">×</button>
+      </div>
+      <div id="inspectorEmpty" class="inspector-empty">
+        <div class="empty-icon">◇</div>
+        <p>Выберите объект на участке, чтобы изменить его положение, поворот, размер и цвет.</p>
+      </div>
+      <div id="inspectorBody" class="inspector-body" hidden>
+        <div class="field-row"><span>Тип</span><strong id="insKind">—</strong></div>
+        <div class="wall-dims" id="insRoomBlock" hidden>
+          <div class="field-block">Длина комнаты
+            <div class="dim-row"><input type="number" id="insRoomWM" min="1.2" max="45" step="0.05"><span>м</span><input type="number" id="insRoomWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Ширина комнаты
+            <div class="dim-row"><input type="number" id="insRoomDM" min="1.2" max="45" step="0.05"><span>м</span><input type="number" id="insRoomDCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Высота стен
+            <div class="dim-row"><input type="number" id="insRoomHM" min="1.8" max="5" step="0.05"><span>м</span><input type="number" id="insRoomHCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insWallBlock" hidden>
+          <div class="field-block">Длина стены
+            <div class="dim-row"><input type="number" id="insWallM" min="0" max="60" step="1"><span>м</span><input type="number" id="insWallCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <label class="field-block">Угол
+            <div class="dim-row"><input type="number" id="insWallAngle" min="0" max="359" step="0.1"><span>°</span></div>
+          </label>
+          <div class="field-block">Высота стены
+            <div class="dim-row"><input type="number" id="insWallHM" min="0.15" max="8" step="0.05"><span>м</span><input type="number" id="insWallHCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insFndBlock" hidden>
+          <div class="field-block">Длина фундамента
+            <div class="dim-row"><input type="number" id="insFndWM" min="0" max="45" step="1"><span>м</span><input type="number" id="insFndWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Ширина фундамента
+            <div class="dim-row"><input type="number" id="insFndDM" min="0" max="45" step="1"><span>м</span><input type="number" id="insFndDCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Высота фундамента
+            <div class="dim-row"><input type="number" id="insFndHM" min="0" max="5" step="1"><span>м</span><input type="number" id="insFndHCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insTerrBlock" hidden>
+          <div class="field-block">Ширина террасы
+            <div class="dim-row"><input type="number" id="insTerrWM" min="0" max="20" step="1"><span>м</span><input type="number" id="insTerrWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Глубина террасы
+            <div class="dim-row"><input type="number" id="insTerrDM" min="0" max="20" step="1"><span>м</span><input type="number" id="insTerrDCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Лестница
+            <div class="opt-row">
+              <button type="button" class="opt-btn" id="insTerrStF">Спереди</button>
+              <button type="button" class="opt-btn" id="insTerrStS">Сбоку</button>
+              <button type="button" class="opt-btn" id="insTerrStB">С двух сторон</button>
+            </div>
+          </div>
+          <div class="field-block">Материал
+            <div class="opt-row">
+              <button type="button" class="opt-btn" id="insTerrMatW">Доска</button>
+              <button type="button" class="opt-btn" id="insTerrMatT">Плитка</button>
+              <button type="button" class="opt-btn" id="insTerrMatC">Бетон</button>
+            </div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insWallFinishBlock" hidden>
+          <div class="field-block">Обои · 100 рисунков
+            <select id="insWallFinish" style="width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;"><option value="">Без обоев — цвет стены</option></select>
+          </div>
+        </div>
+        <div class="wall-dims" id="insOpeningBlock" hidden>
+          <div class="field-block">Ширина
+            <div class="dim-row"><input type="number" id="insOpeningWM" min="0" max="20" step="1"><span>м</span><input type="number" id="insOpeningWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Высота
+            <div class="dim-row"><input type="number" id="insOpeningHM" min="0" max="10" step="1"><span>м</span><input type="number" id="insOpeningHCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block" id="insOpenSwingBlock" hidden>Открывание
+            <div class="opt-row">
+              <button type="button" class="opt-btn" id="insOpenIn">Внутрь</button>
+              <button type="button" class="opt-btn" id="insOpenOut">Наружу</button>
+            </div>
+          </div>
+          <div class="field-block" id="insOpenHingeBlock" hidden>Петли
+            <div class="opt-row">
+              <button type="button" class="opt-btn" id="insHingeL">Слева</button>
+              <button type="button" class="opt-btn" id="insHingeR">Справа</button>
+            </div>
+          </div>
+          <button type="button" class="move-btn" id="insOpenToggle" hidden>Открыть</button>
+          <button type="button" class="move-btn" id="insOpeningMove">✥ Переместить</button>
+          <button type="button" class="move-btn" id="insOpeningFlip" hidden>⇄ На другую сторону стены</button>
+        </div>
+        <div class="wall-dims" id="insTransportBlock" hidden>
+          <div class="field-block">Длина
+            <div class="dim-row"><input type="number" id="insObjLM" min="0" max="20" step="1"><span>м</span><input type="number" id="insObjLCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block">Ширина
+            <div class="dim-row"><input type="number" id="insObjWM" min="0" max="10" step="1"><span>м</span><input type="number" id="insObjWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insStorageBlock" hidden>
+          <div class="field-block"><span id="insStorWLabel">Длина</span>
+            <div class="dim-row"><input type="number" id="insStorWM" min="0" max="15" step="1"><span>м</span><input type="number" id="insStorWCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block"><span id="insStorDLabel">Ширина</span>
+            <div class="dim-row"><input type="number" id="insStorDM" min="0" max="5" step="1"><span>м</span><input type="number" id="insStorDCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+          <div class="field-block"><span id="insStorHLabel">Высота</span>
+            <div class="dim-row"><input type="number" id="insStorHM" min="0" max="3" step="1"><span>м</span><input type="number" id="insStorHCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insRoofBlock" hidden>
+          <div class="field-block">Наклон крыши, °
+            <div class="dim-row"><input type="number" id="insRoofPitch" min="0" max="60" step="0.5"><span>°</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insWeightBlock" hidden>
+          <div class="field-block">Вес предмета
+            <div class="dim-row"><input type="number" id="insWeightKg" min="0" max="50000" step="1"><span>кг</span></div>
+          </div>
+        </div>
+        <div class="wall-dims" id="insElevBlock" hidden>
+          <div class="field-block">Высота над полом
+            <div class="dim-row"><input type="number" id="insElevM" min="0" max="3" step="1"><span>м</span><input type="number" id="insElevCm" min="0" max="99" step="1"><span>см</span></div>
+          </div>
+        </div>
+        <div class="field-grid" id="insPosFields">
+          <label>X (м)<input type="number" id="insX" min="-24.75" max="24.75" step="0.1"></label>
+          <label>Z (м)<input type="number" id="insZ" min="-24.75" max="24.75" step="0.1"></label>
+        </div>
+        <label class="field-block" id="insRotBlock">Поворот
+          <div class="rot-row">
+            <button type="button" id="insRotL">↺</button>
+            <input type="number" id="insRot" min="0" max="359" step="1" value="0">
+            <button type="button" id="insRotR">↻</button>
+          </div>
+        </label>
+        <label class="field-block" id="insScaleBlock">Масштаб <span id="insScaleLabel">1.0</span>
+          <input type="range" id="insScale" min="0.5" max="2" step="0.1" value="1">
+        </label>
+        <label class="field-block" id="insColorBlock">Цвет
+          <div class="color-row"><input type="color" id="insColor" value="#8b6a45"><span id="insColorText">#8b6a45</span></div>
+        </label>
+        <button type="button" class="move-btn" id="insDuplicate">⧉ Дублировать</button>
+        <button type="button" class="danger-btn" id="insDelete">Удалить</button>
+        <div class="ins-note" id="insNote">Перетаскивайте объект мышью или пальцем свободно. Колесо под предметом — поворот на любой угол, R — на 90°.</div>
+      </div>
+      <div class="inspector-stats" id="inspectorStats">Участок 50×50 · 0 стен · 0 объектов</div>
+    </aside>
+
+    <div class="mobile-tabs" id="mobileTabs">
+      <button type="button" id="mobCatalog">Каталог</button>
+      <button type="button" id="mobInspector">Объект</button>
+    </div>
+
+    <div class="wall-panel" id="wallPanel" hidden>
+      <div class="wp-title">Стена · точный размер</div>
+      <div class="wp-row"><label>Длина</label><input type="number" id="buildWallM" min="0" max="60" step="1"><span>м</span><input type="number" id="buildWallCm" min="0" max="99" step="1"><span>см</span></div>
+      <div class="wp-row"><label>Высота</label><input type="number" id="buildWallHM" min="0.15" max="8" step="1" value="2"><span>м</span><input type="number" id="buildWallHCm" min="0" max="99" step="1" value="50"><span>см</span></div>
+      <div class="wp-row"><label>Угол</label><input type="number" id="buildWallAngle" min="0" max="359" step="0.1" value="0"><span>°</span><button type="button" id="buildWallBtn">Построить</button></div>
+      <div class="wp-hint">Кликните вторую точку на плане или введите длину вручную.</div>
+    </div>
+    <div class="rot-wheel" id="rotWheel" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="43" fill="rgba(255,255,255,.94)" stroke="#E9001C" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(233,0,28,.35)" stroke-width="1.8" stroke-dasharray="3.5 4"/>
+        <path d="M50 10 A40 40 0 0 1 84 28" fill="none" stroke="#1f1e1c" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="86,26 78,25 83,34" fill="#1f1e1c"/>
+        <path d="M50 90 A40 40 0 0 1 16 72" fill="none" stroke="#1f1e1c" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="14,74 22,75 17,66" fill="#1f1e1c"/>
+        <circle cx="50" cy="50" r="7" fill="#E9001C"/>
+        <circle cx="50" cy="50" r="2.2" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="walk-hud" id="walkHud" hidden>
+      <div class="walk-crosshair"></div>
+      <div class="walk-tip"><b>WASD</b> — идти · <b>Мышь</b> — смотреть · <b>Shift</b> — быстрее · <b>Esc</b> — выйти</div>
+      <button type="button" class="walk-exit" id="walkExit">Выйти из прогулки</button>
+    </div>
+    <div class="status-pill" id="statusPill">Выбор</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <footer class="bottombar">
+    <span><b>ЛКМ</b> — выбрать / поставить</span>
+    <span><b>Alt + ЛКМ / СКМ</b> — вращать камеру</span>
+    <span><b>ПКМ</b> — сдвиг</span>
+    <span><b>Колесо</b> — зум</span>
+    <span><b>Колесо у предмета</b> — поворот</span>
+    <span><b>R</b> — поворот на 90°</span>
+    <span><b>Delete</b> — удалить</span>
+    <span><b>Esc</b> — отмена инструмента</span>
+    <span class="desk-keys"><b>H</b> выбор · <b>B</b> стена · <b>F</b> пол · <b>E</b> пипетка · <b>K</b> кувалда</span>
+    <span class="room-metrics" id="roomMetrics">Площадь помещения: <b>0,0 м²</b> · Периметр: <b>0,0 м</b></span>
+    <span class="autosave" id="autosave">Автосохранение включено</span>
+  </footer>
+</div>
+
+
+<div class="welcome" id="welcomeScreen" hidden>
+  <div class="wl-card" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+    <div class="wl-side" aria-hidden="true">
+      <svg class="wl-scene" viewBox="0 0 320 330" role="img" aria-label="Анимация: сборка комнаты в 3D-планировщике">
+        <defs>
+          <radialGradient id="wlGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#3a322c"/>
+            <stop offset="100%" stop-color="#15120f"/>
+          </radialGradient>
+          <linearGradient id="wlScreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3fe0cf"/>
+            <stop offset="100%" stop-color="#0f5c5c"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="160" cy="205" rx="140" ry="72" fill="url(#wlGlow)" opacity=".9"/>
+        <g class="w-scene">
+          <g class="w-floor">
+            <polygon points="40,190 160,128 280,190 160,252" fill="#282623" stroke="#5a5348" stroke-width="1.3"/>
+            <g stroke="#575046" stroke-width=".8" opacity=".55">
+              <line x1="64" y1="202.4" x2="184" y2="140.4"/>
+              <line x1="88" y1="214.8" x2="208" y2="152.8"/>
+              <line x1="112" y1="227.2" x2="232" y2="165.2"/>
+              <line x1="136" y1="239.6" x2="256" y2="177.6"/>
+              <line x1="64" y1="177.6" x2="184" y2="239.6"/>
+              <line x1="88" y1="165.2" x2="208" y2="227.2"/>
+              <line x1="112" y1="152.8" x2="232" y2="214.8"/>
+              <line x1="136" y1="140.4" x2="256" y2="202.4"/>
+            </g>
+          </g>
+          <g class="w-rug">
+            <polygon points="92.8,190 152.8,159 205.6,186.3 145.6,217.3" fill="#7c3a33" fill-opacity=".9" stroke="#a6544a" stroke-width="1"/>
+          </g>
+          <g class="w-walls">
+            <polygon class="w-wallL" points="40,190 160,128 160,58 40,120" fill="#3a3632" stroke="#6b6257" stroke-width="1.2"/>
+            <polygon class="w-wallR" points="160,128 280,190 280,120 160,58" fill="#302d29" stroke="#6b6257" stroke-width="1.2"/>
+          </g>
+          <polygon class="w-win" points="112,128.3 140.8,113.4 140.8,81.9 112,96.8" fill="#86b3c9" fill-opacity=".85" stroke="#d8e6ee" stroke-width="1"/>
+          <polygon class="w-door" points="196,146.6 217.6,157.8 217.6,107.4 196,96.2" fill="#47555c" stroke="#8fa0a6" stroke-width="1"/>
+          <g class="w-desk">
+            <polygon points="136,204.9 186.4,178.8 186.4,198.8 136,224.9" fill="#715639" stroke="#3a2c1c" stroke-width=".7"/>
+            <polygon points="186.4,178.8 160,165.2 160,185.2 186.4,198.8" fill="#5d452c" stroke="#3a2c1c" stroke-width=".7"/>
+            <polygon points="109.6,191.2 160,165.2 186.4,178.8 136,204.9" fill="#8a6a45" stroke="#4b3721" stroke-width=".8"/>
+          </g>
+          <g class="w-mon">
+            <polygon points="136,185 150.4,177.6 150.4,153.6 136,161" fill="url(#wlScreen)" stroke="#cfeee8" stroke-width=".8"/>
+          </g>
+          <g class="w-chair">
+            <polygon points="167.2,201.2 181.6,193.7 181.6,177.7 167.2,185.2" fill="#6a7078" stroke="#2f3338" stroke-width=".7"/>
+            <polygon points="181.6,208.6 196,201.2 196,215.2 181.6,222.6" fill="#474c52" stroke="#2f3338" stroke-width=".7"/>
+            <polygon points="196,201.2 181.6,193.7 181.6,207.7 196,215.2" fill="#3c4147" stroke="#2f3338" stroke-width=".7"/>
+            <polygon points="167.2,201.2 181.6,193.7 196,201.2 181.6,208.6" fill="#5e646b" stroke="#2f3338" stroke-width=".8"/>
+          </g>
+          <g class="w-sofa">
+            <polygon points="61.6,188.8 90.4,173.9 90.4,157.9 61.6,172.8" fill="#8a5a52" stroke="#40241f" stroke-width=".7"/>
+            <polygon points="83.2,199.9 112,185 112,203 83.2,217.9" fill="#5f3a35" stroke="#40241f" stroke-width=".7"/>
+            <polygon points="112,185 90.4,173.9 90.4,191.9 112,203" fill="#4d2f2b" stroke="#40241f" stroke-width=".7"/>
+            <polygon points="61.6,188.8 90.4,173.9 112,185 83.2,199.9" fill="#7b4d46" stroke="#40241f" stroke-width=".8"/>
+          </g>
+          <g class="w-dim">
+            <line class="w-dimline" x1="160" y1="268" x2="280" y2="206" pathLength="1" stroke="#E9001C" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+            <g class="w-dimticks" stroke="#E9001C" stroke-width="1.7" stroke-linecap="round">
+              <line x1="160" y1="261" x2="160" y2="275"/>
+              <line x1="280" y1="199" x2="280" y2="213"/>
+            </g>
+            <text class="w-dimlabel" x="220" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f3ece1" font-family="Segoe UI, Arial, sans-serif">4,2 м</text>
+          </g>
+          <circle class="w-ripple" cx="98" cy="188" r="10" fill="none" stroke="#E9001C" stroke-width="2.2"/>
+          <g transform="translate(248,296)">
+            <g class="w-cursor">
+              <path d="M0 0 L0 19 L5 15 L8.5 23 L11.5 21.5 L8 13.5 L14 13.5 Z" fill="#ffffff" stroke="#1a1917" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="wl-side-brand"><b>Юниверсал Моторс</b><br>Планировщик пространства</div>
+    </div>
+    <div class="wl-main">
+      <div class="wl-top">
+        <div class="wl-logo"><img src="assets/logo-logistics.png" alt=""><span>Юниверсал Моторс · Build Mode</span></div>
+        <button type="button" class="wl-skip" id="wlSkip">Пропустить</button>
+      </div>
+      <div class="wl-body" id="wlBody">
+        <div class="wl-kicker" id="wlKicker">Шаг 1 из 9</div>
+        <h1 class="wl-title" id="wlTitle">Планировщик пространства</h1>
+        <p class="wl-text" id="wlText"></p>
+        <ul class="wl-tips" id="wlTips"></ul>
+        <div class="wl-keys" id="wlKeys"></div>
+      </div>
+      <div class="wl-foot">
+        <div class="wl-dots" id="wlDots" role="tablist" aria-label="Шаги обучения"></div>
+        <div class="wl-nav">
+          <button type="button" class="wl-btn" id="wlPrev">← Назад</button>
+          <button type="button" class="wl-btn primary" id="wlNext">Далее →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="calcModal" hidden>
+  <div class="calc-modal" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+    <div class="calc-head">
+      <div>
+        <div class="kicker">Калькулятор</div>
+        <h2 id="calcTitle">Расчёт материалов для помещения</h2>
+      </div>
+      <button type="button" class="calc-close" id="calcClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="calc-body">
+      <div class="calc-grid">
+        <section class="calc-block">
+          <h3>1. Размеры помещения</h3>
+          <div class="calc-fields three">
+            <label>Длина, м<input type="number" id="calcLen" value="4" min="0.1" max="100" step="0.1"></label>
+            <label>Ширина, м<input type="number" id="calcWid" value="3" min="0.1" max="100" step="0.1"></label>
+            <label>Высота, м<input type="number" id="calcHeight" value="2.5" min="0.5" max="20" step="0.1"></label>
+          </div>
+          <button type="button" class="link-btn" id="calcFromPlan">Взять размеры из плана</button>
+          <div class="calc-room-info" id="calcRoomInfo"></div>
+        </section>
+        <section class="calc-block">
+          <h3>2. Материал</h3>
+          <div class="calc-material-tabs" role="tablist">
+            <button type="button" class="calc-mat active" data-mat="wallpaper">Обои</button>
+            <button type="button" class="calc-mat" data-mat="tile">Плитка</button>
+            <button type="button" class="calc-mat" data-mat="laminate">Ламинат</button>
+          </div>
+          <div class="calc-mat-fields" id="calcFieldsWallpaper">
+            <div class="calc-fields two">
+              <label>Ширина рулона, см<input type="number" id="calcWpW" value="53" min="1" max="500" step="1"></label>
+              <label>Длина рулона, см<input type="number" id="calcWpL" value="1005" min="10" max="5000" step="1"></label>
+            </div>
+            <label class="calc-pack">Рулонов в упаковке, шт<input type="number" id="calcWpPack" value="1" min="1" max="100" step="1"></label>
+          </div>
+          <div class="calc-mat-fields" id="calcFieldsTile" hidden>
+            <label class="calc-surface">Поверхность
+              <select id="calcTileSurface">
+                <option value="floor">Пол</option>
+                <option value="walls">Стены</option>
+                <option value="both">Пол и стены</option>
+              </select>
+            </label>
+            <div class="calc-fields two">
+              <label>Ширина плитки, см<input type="number" id="calcTileW" value="30" min="1" max="300" step="1"></label>
+              <label>Высота плитки, см<input type="number" id="calcTileH" value="60" min="1" max="300" step="1"></label>
+            </div>
+            <label class="calc-pack">Плиток в упаковке, шт<input type="number" id="calcTilePack" value="8" min="1" max="1000" step="1"></label>
+          </div>
+          <div class="calc-mat-fields" id="calcFieldsLaminate" hidden>
+            <div class="calc-fields two">
+              <label>Длина доски, см<input type="number" id="calcLamL" value="138" min="10" max="500" step="1"></label>
+              <label>Ширина доски, см<input type="number" id="calcLamW" value="19" min="1" max="200" step="1"></label>
+            </div>
+            <label class="calc-pack">Досок в упаковке, шт<input type="number" id="calcLamPack" value="8" min="1" max="100" step="1"></label>
+          </div>
+          <label class="calc-stock">Запас на подрезку, %<input type="number" id="calcStock" value="10" min="0" max="50" step="1"></label>
+        </section>
+      </div>
+      <div class="calc-result" id="calcResult" aria-live="polite"></div>
+    </div>
+    <div class="calc-foot">
+      <button type="button" class="calc-btn" id="calcReset">Сбросить</button>
+      <button type="button" class="calc-btn calc-primary" id="calcGo">Рассчитать</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="shareModal" hidden>
+  <div class="calc-modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="calc-head">
+      <div>
+        <div class="kicker">Ссылка на проект</div>
+        <h2 id="shareTitle">Отправить проект для просмотра</h2>
+      </div>
+      <button type="button" class="calc-close" id="shareClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="calc-body share-body">
+      <p class="share-desc">Получатель откроет проект в режиме просмотра: сможет вращать и масштабировать сцену, смотреть объекты и скачать PDF. Редактировать, перетаскивать и сохранять изменения он не сможет, а твой проект в браузере останется нетронутым.</p>
+      <textarea id="shareLink" readonly spellcheck="false" rows="4" aria-label="Ссылка на проект"></textarea>
+      <div class="share-info" id="shareInfo"></div>
+    </div>
+    <div class="calc-foot">
+      <button type="button" class="calc-btn" id="shareOpen">Открыть предпросмотр</button>
+      <div class="share-actions">
+        <button type="button" class="calc-btn" id="shareClose2">Закрыть</button>
+        <button type="button" class="calc-btn calc-primary" id="shareCopy">Копировать ссылку</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="projectsModal" hidden>
+  <div class="calc-modal projects-modal" role="dialog" aria-modal="true" aria-labelledby="projectsTitle">
+    <div class="calc-head">
+      <div>
+        <div class="kicker">Проекты</div>
+        <h2 id="projectsTitle">Мои проекты</h2>
+      </div>
+      <button type="button" class="calc-close" id="projectsClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="calc-body">
+      <div class="project-save-row">
+        <input type="text" id="projectName" placeholder="Название проекта (например, Офис на Зацепе)" autocomplete="off">
+        <button type="button" class="calc-btn calc-primary" id="projectSave">Сохранить текущий</button>
+      </div>
+      <div class="project-list" id="projectList"></div>
+      <div class="project-note" id="projectNote">Проекты хранятся в этом браузере. Текущая работа по-прежнему автосохраняется.</div>
+    </div>
+    <div class="calc-foot">
+      <button type="button" class="calc-btn" id="projectNew">Новый проект</button>
+      <button type="button" class="calc-btn" id="projectsClose2">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<input type="color" id="globalColor" class="visually-hidden" value="#E9001C" aria-label="Выбрать цвет">
+<input type="file" id="importFile" accept="application/json,.json" class="visually-hidden">
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script>window.PLANER_MODE = 'cargo';</script>
+<script type="module" src="app.js?v=20261228-terr2"></script>
+</body>
+</html>
